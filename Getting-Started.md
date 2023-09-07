@@ -1,4 +1,4 @@
-# Getting started
+# Getting Started
 
 *PowerThreadPool is available as [Nuget Package](https://www.nuget.org/packages/PowerThreadPool/) now.*
 
