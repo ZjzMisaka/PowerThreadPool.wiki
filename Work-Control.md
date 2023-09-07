@@ -1,4 +1,3 @@
-# Work Control
 Due to the unpredictable behavior caused by Thread.Abort, Thread.Suspend and Thread.Resume, they have been deprecated in newer versions of .NET, therefore the PowerThreadPool library also does not use these API to control a thread. Developers can insert PauseIfRequested(), StopIfRequested() or CheckIfRequestedStop() in their work logic (for example, in loops or at nodes of time-consuming logic). When the main thread calls the Pause, Resume, or Stop functions, the logic will pause, restart, or stop at the position expected by the developer. Developers can use the task ID as the argument for the Pause, Resume, or Stop functions, and in this case, other tasks will not be affected.  
 The threads stopped in this way will be preserved and reused in the future.  
 
