@@ -2,7 +2,7 @@
 
 ```csharp
 PowerPool powerPool = new PowerPool(new PowerPoolOption() { /* Some options */ });
-powerPool.QueueWorkItem(() => 
+string id = powerPool.QueueWorkItem(() => 
 {
     // DO SOMETHING
 });
