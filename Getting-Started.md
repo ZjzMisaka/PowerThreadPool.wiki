@@ -17,7 +17,7 @@ powerPool.QueueWorkItem(() =>
     return result;
 }, (res) => 
 {
-    // the callback of work
+    // Callback of the work
 });
 ```
 ### With option
