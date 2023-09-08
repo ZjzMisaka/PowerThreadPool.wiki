@@ -17,7 +17,7 @@ powerPool.QueueWorkItem(() =>
     return result;
 }, (res) => 
 {
-    // this callback of thread
+    // the callback of thread
     // running result: res.Result
 });
 ```
