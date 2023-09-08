@@ -33,8 +33,9 @@ powerPool.QueueWorkItem(() =>
 });
 ```
 
-The QueueWorkItem method in this thread pool API accepts a variety of task types, including Action and Func delegates. These delegates can be parameterized with different amounts of arguments, and can optionally include a callback function or a WorkOption object.
-The types of tasks that this thread pool API accepts are as follows:
+# Work types
+The QueueWorkItem function accepts a variety of work types, including Action and Func delegates. These delegates can be parameterized with different amounts of arguments, and can optionally include a callback function or a WorkOption object.
+The types of works that this thread pool API accepts are as follows:
 ```csharp
 Action<T1>
 Action<T1, T2>
