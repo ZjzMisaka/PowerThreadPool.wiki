@@ -40,8 +40,18 @@ powerPool.Stop(true);
 powerPool.Stop(workID, true);
 ```
 
+## Wait
+Developers can block the calling thread until all of the works terminates.
+Developers can use the work ID as the argument for the Wait, other works will not be affected.  
+```csharp
+powerPool.Wait();
+powerPool.Wait(workID);
+```
+
+
 ## Cancel
 Developers can use Cancel function to cancel a work which hasn't been started. 
+Developers can use the work ID as the argument for the Cancel, other works will not be affected.  
 ```csharp
 powerPool.Cancel();
 powerPool.Cancel(workID);
