@@ -1,4 +1,4 @@
-## [Home](Home)  
+## [PowerThreadPool Wiki](PowerThreadPool-Wiki)  
 ### [Getting Started](Getting-Started)  
 ### [Work Control](Work-Control)  
 ### [Work Dependency](Work-Dependency)  
