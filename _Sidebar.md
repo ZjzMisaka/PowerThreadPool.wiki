@@ -6,3 +6,8 @@
 ### [Priority](Priority)  
 ### [Timeout](Timeout)  
 ### [Callback](Callback)  
+### [API Summary](API-Summary)  
+- #### [PowerPool](PowerPool)  
+    - ##### [Properties](Properties)  
+    - ##### [Events](Events)  
+    - ##### [Methods](Methods)  
