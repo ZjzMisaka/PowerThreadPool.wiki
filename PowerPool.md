@@ -13,11 +13,11 @@ IEnumerable<string> RunningWorkList; // Get
 ```csharp
 event ThreadPoolStartEventHandler ThreadPoolStart;
 event ThreadPoolIdleEventHandler ThreadPoolIdle;
-event ThreadStartEventHandler ThreadStart;
-event ThreadEndEventHandler ThreadEnd;
+event WorkStartEventHandler WorkStart;
+event WorkEndEventHandler WorkEnd;
 event ThreadPoolTimeoutEventHandler ThreadPoolTimeout;
-event ThreadTimeoutEventHandler ThreadTimeout;
-event ThreadForceStopEventHandler ThreadForceStop;
+event WorkTimeoutEventHandler WorkTimeout;
+event ForceStopEventHandler ForceStop;
 ```
 ## Methods
 ```csharp
