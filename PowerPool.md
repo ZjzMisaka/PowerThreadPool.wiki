@@ -1,13 +1,15 @@
 ## Properties
 ```csharp
+PowerPoolOption PowerPoolOption; // Get, Set
+
 bool ThreadPoolRunning; // Get
 bool ThreadPoolStopping; // Get
-int IdleThreadCount; // Get
-PowerPoolOption ThreadPoolOption; // Get, Set
+bool ThreadPoolStopping; // Get
+int IdleWorkerCount; // Get
 int WaitingWorkCount; // Get
-IEnumerable<string> WaitingWorkerList; // Get
+IEnumerable<string> WaitingWorkList; // Get
 int RunningWorkerCount; // Get
-IEnumerable<string> RunningWorkList; // Get
+int AliveWorkerCount; // Get
 ```
 ## Events
 ```csharp
