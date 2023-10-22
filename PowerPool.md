@@ -2,9 +2,8 @@
 ```csharp
 PowerPoolOption PowerPoolOption; // Get, Set
 
-bool ThreadPoolRunning; // Get
-bool ThreadPoolStopping; // Get
-bool ThreadPoolStopping; // Get
+bool PoolRunning; // Get
+bool PoolStopping; // Get
 int IdleWorkerCount; // Get
 int WaitingWorkCount; // Get
 IEnumerable<string> WaitingWorkList; // Get
@@ -13,11 +12,11 @@ int AliveWorkerCount; // Get
 ```
 ## Events
 ```csharp
-event ThreadPoolStartEventHandler ThreadPoolStart;
-event ThreadPoolIdleEventHandler ThreadPoolIdle;
+event PoolStartEventHandler PoolStart;
+event PoolIdleEventHandler PoolIdle;
 event WorkStartEventHandler WorkStart;
 event WorkEndEventHandler WorkEnd;
-event ThreadPoolTimeoutEventHandler ThreadPoolTimeout;
+event PoolTimeoutEventHandler PoolTimeout;
 event WorkTimeoutEventHandler WorkTimeout;
 event ForceStopEventHandler ForceStop;
 ```
@@ -63,7 +62,7 @@ void PauseIfRequested();
 void StopIfRequested();
 bool CheckIfRequestedStop();
 void Pause();
-void Resume(bool resumeThreadPausedById = false);
+void Resume(bool resumeWorkPausedByID = false);
 bool Pause(string id);
 bool Resume(string id);
 void Cancel();
