@@ -1,46 +1,68 @@
 ## Properties
+**PowerPoolOption**
 ```csharp
 PowerPoolOption PowerPoolOption;
 ```
-[Get only]
+[Get only]  
+**If thread pool is running**
 ```csharp
 bool PoolRunning;
 ```
-[Get only]
+[Get only]  
+**If thread pool is stopping (when user call Stop(...)).**  
+**If thread pool idled, PoolStopping becomes false.**  
 ```csharp
 bool PoolStopping;
 ```
-[Get only]
+[Get only]  
+**Idle worker count**
 ```csharp
 int IdleWorkerCount;
 ```
-[Get only]
+[Get only]  
+**Waiting work count**
 ```csharp
 int WaitingWorkCount;
 ```
-[Get only]
+[Get only]  
+**ID list of waiting works**
 ```csharp
 IEnumerable<string> WaitingWorkList;
 ```
-[Get only]
+[Get only]  
+**Running work count**
 ```csharp
 int RunningWorkerCount;
 ```
-[Get only]
+[Get only]  
+**Alive work count**
 ```csharp
 int AliveWorkerCount;
 ```
 ## Events
 ```csharp
 event PoolStartEventHandler PoolStart;
+```
+```csharp
 event PoolIdleEventHandler PoolIdle;
+```
+```csharp
 event WorkStartEventHandler WorkStart;
+```
+```csharp
 event WorkEndEventHandler WorkEnd;
+```
+```csharp
 event PoolTimeoutEventHandler PoolTimeout;
+```
+```csharp
 event WorkTimeoutEventHandler WorkTimeout;
+```
+```csharp
 event ForceStopEventHandler ForceStop;
 ```
 ## Methods
+**Read the [API Summary](API-Summary) here.**
 ```csharp
 string QueueWorkItem(Action action, Action<ExcuteResult<object>> callBack = null);
 string QueueWorkItem(Action action, WorkOption option);
