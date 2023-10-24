@@ -10,7 +10,7 @@ bool PoolRunning;
 ```
 [Get only]  
 **If thread pool is stopping (when user call Stop(...)).**  
-**If thread pool idled, PoolStopping becomes false.**  
+**When thread pool idled, PoolStopping becomes false.**  
 ```csharp
 bool PoolStopping;
 ```
