@@ -1,14 +1,34 @@
 ## Properties
 ```csharp
-PowerPoolOption PowerPoolOption; // Get, Set
-
-bool PoolRunning; // Get
-bool PoolStopping; // Get
-int IdleWorkerCount; // Get
-int WaitingWorkCount; // Get
-IEnumerable<string> WaitingWorkList; // Get
-int RunningWorkerCount; // Get
-int AliveWorkerCount; // Get
+PowerPoolOption PowerPoolOption;
+```
+[Get only]
+```csharp
+bool PoolRunning;
+```
+[Get only]
+```csharp
+bool PoolStopping;
+```
+[Get only]
+```csharp
+int IdleWorkerCount;
+```
+[Get only]
+```csharp
+int WaitingWorkCount;
+```
+[Get only]
+```csharp
+IEnumerable<string> WaitingWorkList;
+```
+[Get only]
+```csharp
+int RunningWorkerCount;
+```
+[Get only]
+```csharp
+int AliveWorkerCount;
 ```
 ## Events
 ```csharp
