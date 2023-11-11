@@ -109,4 +109,5 @@ bool Pause(string id);
 bool Resume(string id);
 void Cancel();
 bool Cancel(string id);
+void Dispose()
 ```
