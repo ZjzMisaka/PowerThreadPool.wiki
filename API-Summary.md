@@ -18,3 +18,4 @@
 |Resume(string id)|Resume thread by id|If the work id exists|
 |Cancel()|Cancel all tasks that have not started running|-|
 |Cancel(string id)|Cancel the task by id if the task has not started running|is succeed|
+|Dispose()|Will try stop, force stop and kill all of the workers. ||
