@@ -3,6 +3,10 @@
 ```csharp
 PowerPoolOption PowerPoolOption;
 ```
+**Indicates whether to perform pool idle check**
+```csharp
+bool EnablePoolIdleCheck;
+```
 [Get only]  
 **Thread pool is running or not**
 ```csharp
