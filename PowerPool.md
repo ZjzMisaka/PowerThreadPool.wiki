@@ -34,6 +34,16 @@ int WaitingWorkCount;
 IEnumerable<string> WaitingWorkList;
 ```
 [Get only]  
+**Failed work count**
+```csharp
+int FailedWorkCount;
+```
+[Get only]  
+**ID list of failed works**
+```csharp
+IEnumerable<string> FailedWorkList;
+```
+[Get only]  
 **Running work count**
 ```csharp
 int RunningWorkerCount;
