@@ -16,6 +16,6 @@
 |Resume(bool resumeThreadPausedById = false)|Resume all threads|-|
 |Pause(string id)|Pause thread by id|If the work id exists|
 |Resume(string id)|Resume thread by id|If the work id exists|
-|Cancel()|Cancel all tasks that have not started running|-|
-|Cancel(string id)|Cancel the task by id if the task has not started running|is succeed|
+|Cancel()|Cancel all works that have not started running|-|
+|Cancel(string id)|Cancel the work by id if the work has not started running|is succeed|
 |Dispose()|Will try stop, force stop and kill all of the workers. ||
