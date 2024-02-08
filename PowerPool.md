@@ -44,14 +44,19 @@ int FailedWorkCount;
 IEnumerable<string> FailedWorkList;
 ```
 [Get only]  
-**Running work count**
+**Running worker count**
 ```csharp
 int RunningWorkerCount;
 ```
 [Get only]  
-**Alive work count**
+**Alive worker count**
 ```csharp
 int AliveWorkerCount;
+```
+[Get only]  
+**Long running worker count**
+```csharp
+int LongRunningWorkerCount;
 ```
 ## Events
 ```csharp
