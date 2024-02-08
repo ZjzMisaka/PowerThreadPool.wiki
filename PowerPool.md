@@ -113,12 +113,16 @@ string QueueWorkItem<TResult>(Func<object[], TResult> function, object[] param, 
 string QueueWorkItem<TResult>(Func<object[], TResult> function, object[] param, WorkOption option);
 void Wait();
 bool Wait(string id);
+List<string> Wait(IEnumerable<string> idList);
 async Task WaitAsync();
 async Task<bool> WaitAsync(string id);
+async Task<IEnumerable<string>> WaitAsync(IEnumerable<string> idList);
 bool Stop(bool forceStop = false);
 async Task<bool> StopAsync(bool forceStop = false);
 bool Stop(string id, bool forceStop = false);
 async Task<bool> StopAsync(string id, bool forceStop = false);
+List<string> Stop(IEnumerable<string> idList, bool forceStop = false);
+async Task<IEnumerable<string>> StopAsync(IEnumerable<string> idList, bool forceStop = false);
 void PauseIfRequested();
 void StopIfRequested();
 bool CheckIfRequestedStop();
@@ -126,7 +130,10 @@ void Pause();
 void Resume(bool resumeWorkPausedByID = false);
 bool Pause(string id);
 bool Resume(string id);
+List<string> Pause(IEnumerable<string> idList);
+List<string> Resume(IEnumerable<string> idList);
 void Cancel();
 bool Cancel(string id);
+List<string> Cancel(IEnumerable<string> idList);
 void Dispose();
 ```
