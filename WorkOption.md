@@ -23,7 +23,7 @@ ThreadPriority ThreadPriority;
 ```csharp
 ConcurrentSet<string> Dependents;
 ```
-**Is long running work.**
+**Is [long running work](Thread-Pool-Sizing#thread-starvation).**
 ```csharp
 bool LongRunning;
 ```
