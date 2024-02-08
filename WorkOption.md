@@ -23,3 +23,7 @@ ThreadPriority ThreadPriority;
 ```csharp
 ConcurrentSet<string> Dependents;
 ```
+**Is long running work.**
+```csharp
+bool LongRunning;
+```
