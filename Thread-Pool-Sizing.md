@@ -10,4 +10,4 @@ PowerPool powerPool = new PowerPool(new PowerPoolOption()
 });
 ```
 
-If there are long running works, the maximum number of threads in the thread pool will be MaxThreads + the number of long running tasks.
+If there are long-running tasks (i.e., tasks where WorkOption.LongRunning is true), the maximum number of threads in the thread pool will be MaxThreads plus the number of long-running tasks.
