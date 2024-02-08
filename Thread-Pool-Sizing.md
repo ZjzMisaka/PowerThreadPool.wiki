@@ -10,4 +10,4 @@ PowerPool powerPool = new PowerPool(new PowerPoolOption()
 });
 ```
 
-If there are long-running tasks (i.e., tasks where WorkOption.LongRunning is true), the maximum number of threads in the thread pool will be MaxThreads plus the number of long-running tasks.
+If there are long-running tasks (i.e., tasks where WorkOption.LongRunning is true), the maximum number of threads in the thread pool will be MaxThreads plus the number of long-running tasks. This design specifically addresses thread starvation by allowing long-running tasks to operate on additional threads, ensuring that short-term tasks retain access to the thread pool and can be processed without undue delay.
