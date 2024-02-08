@@ -9,3 +9,5 @@ PowerPool powerPool = new PowerPool(new PowerPoolOption()
     DestroyThreadOption = new DestroyThreadOption() { MinThreads = 4, KeepAliveTime = 3000 }
 });
 ```
+
+If there are long running works, the maximum number of threads in the thread pool will be MaxThreads + the number of long running tasks.
