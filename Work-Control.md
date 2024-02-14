@@ -17,10 +17,13 @@ string workID = powerPool.QueueWorkItem(() =>
 ```csharp
 powerPool.Pause();
 powerPool.Pause(workID);
+powerPool.Pause(workIDList);
 powerPool.Resume();
 powerPool.Resume(workID);
+powerPool.Resume(workIDList);
 powerPool.Stop();
 powerPool.Stop(workID);
+powerPool.Stop(workIDList);
 ```
 
 ### Force Stop
@@ -40,6 +43,7 @@ string workID = powerPool.QueueWorkItem(() =>
 ```csharp
 powerPool.Stop(true);
 powerPool.Stop(workID, true);
+powerPool.Stop(workIDList, true);
 ```
 
 ## Wait
@@ -48,6 +52,7 @@ Developers can use the work ID as the argument for the Wait, other works will no
 ```csharp
 powerPool.Wait();
 powerPool.Wait(workID);
+powerPool.Wait(workIDList);
 ```
 
 
@@ -57,4 +62,5 @@ Developers can use the work ID as the argument for the Cancel, other works will 
 ```csharp
 powerPool.Cancel();
 powerPool.Cancel(workID);
+powerPool.Cancel(workIDList);
 ```
