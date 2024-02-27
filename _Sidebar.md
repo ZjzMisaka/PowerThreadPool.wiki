@@ -8,7 +8,7 @@
 ### [Callback](Callback)  
 ### [API Summary](API-Summary)  
 - #### [PowerPool](PowerPool)  
-- #### [ExecuteResult](ExcuteResult)  
+- #### [ExecuteResult](ExecuteResult)  
 - #### [PowerPoolOption](PowerPoolOption)  
 - #### [DestroyThreadOption](DestroyThreadOption)  
 - #### [WorkOption](WorkOption)  
