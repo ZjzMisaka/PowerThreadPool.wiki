@@ -84,7 +84,7 @@ string QueueWorkItem<TResult>(Func<object[], TResult> function, object[] param, 
 ## APIs
 ### [API Summary](API-Summary)  
 - #### [PowerPool](PowerPool)  
-- #### [ExcuteResult](ExcuteResult)  
+- #### [ExecuteResult](ExecuteResult)  
 - #### [PowerPoolOption](PowerPoolOption)  
 - #### [DestroyThreadOption](DestroyThreadOption)  
 - #### [WorkOption](WorkOption)  
