@@ -34,12 +34,14 @@ int WaitingWorkCount;
 IEnumerable<string> WaitingWorkList;
 ```
 [Get only]  
-**Failed work count**
+**Failed work count**  
+Will be reset to zero when the thread pool starts again
 ```csharp
 int FailedWorkCount;
 ```
 [Get only]  
-**ID list of failed works**
+**ID list of failed works**  
+Will be cleared when the thread pool starts again
 ```csharp
 IEnumerable<string> FailedWorkList;
 ```
