@@ -19,3 +19,5 @@ new WorkOption()
     Dependents = new ConcurrentSet<string>() { id0, id1 }
 });
 ```
+
+The thread pool will only log works that have failed, and the log of failed works will be cleared when the thread pool enters the Idle state and is restarted. If a work begins execution when its dependent works may already be complete, to prevent the loss of failure logs leading to the thread pool erroneously allowing the work to start, one can use [PowerPool.EnablePoolIdleCheck](https://github.com/ZjzMisaka/PowerThreadPool/wiki/PowerPool) to temporarily halt the thread pool's idle check until this work has been added to the thread pool.
