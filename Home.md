@@ -32,6 +32,7 @@ Support: Net46+ | Net5.0+
 - [Error Handling](Callback)
 - [Runtime Status](PowerPool#properties)
 - [Load Balancing](https://en.wikipedia.org/wiki/Work_stealing)
+- [Lock-Free](https://en.wikipedia.org/wiki/Non-blocking_algorithm)
 
 ## Getting started
 ### Simple example: run a work
