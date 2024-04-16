@@ -30,6 +30,7 @@ Support: Net45+ | Net5.0+ | netstandard2.0+
 - [Work Timeout | Cumulative Work Timeout](Timeout)
 - [Work Callback | Default Callback](Callback)
 - [Error Handling](Callback)
+- [Events](PowerPool#events)
 - [Runtime Status](PowerPool#properties)
 - [Load Balancing](https://en.wikipedia.org/wiki/Work_stealing)
 - [Lock-Free](https://en.wikipedia.org/wiki/Non-blocking_algorithm)
