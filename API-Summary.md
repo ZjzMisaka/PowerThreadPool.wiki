@@ -24,4 +24,5 @@
 |Resume(IEnumerable<string> idList)|Resume threads by id list|Return a list of IDs for work that doesn't exist|
 |Cancel()|Cancel all works that have not started running|-|
 |Cancel(string id)|Cancel the work by id if the work has not started running|is succeed|
-|Dispose()|Will try stop, force stop and kill all of the workers. ||
+|GetGroupMemberList()|Get all members of a group|Work id list|
+|Dispose()|Will try stop, force stop and kill all of the workers.||
