@@ -8,7 +8,7 @@
 ![GitHub Workflow Status (with event)](https://img.shields.io/github/actions/workflow/status/ZjzMisaka/PowerThreadPool/test.yml?style=for-the-badge)
 ![Codecov](https://img.shields.io/codecov/c/github/ZjzMisaka/PowerThreadPool?style=for-the-badge)
 
-Offers an comprehensive and efficient thread pool with granular work control, flexible concurrency, and robust error handling, alongside an easy-to-use API for diverse task submissions.  
+An comprehensive and efficient lock-free thread pool with granular work control, flexible concurrency, and robust error handling, alongside an easy-to-use API for diverse task submissions.  
 
 ## Download
 PowerThreadPool is available as [Nuget Package](https://www.nuget.org/packages/PowerThreadPool/) now.  
@@ -26,6 +26,7 @@ Support: Net45+ | Net5.0+ | netstandard2.0+
 - [Thread Pool Sizing](Thread-Pool-Sizing)
     - [Idle Thread Scheduled Destruction](DestroyThreadOption)
     - [Thread Starvation Countermeasures (Long-running Task Support)](Thread-Pool-Sizing#thread-starvation)
+- [Work Group](Work-Group)
 - [Work Priority | Thread Priority](Priority)
 - [Work Timeout | Cumulative Work Timeout](Timeout)
 - [Work Callback | Default Callback](Callback)
