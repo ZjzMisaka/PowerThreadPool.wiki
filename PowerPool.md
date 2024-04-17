@@ -137,5 +137,6 @@ List<string> Resume(IEnumerable<string> idList);
 void Cancel();
 bool Cancel(string id);
 List<string> Cancel(IEnumerable<string> idList);
+IEnumerable<string> GetGroupMemberList(string groupName);
 void Dispose();
 ```
