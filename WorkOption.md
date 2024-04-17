@@ -3,6 +3,10 @@
 ```csharp
 string CustomWorkID;
 ```
+**The group name of the work.**
+```csharp
+string Group;
+```
 **The maximum amount of time the work is allowed to run before it is terminated.**
 ```csharp
 TimeoutOption Timeout;
