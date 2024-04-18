@@ -6,7 +6,6 @@
 ### [Priority](Priority)  
 ### [Timeout](Timeout)  
 ### [Callback](Callback)  
-### [Events](PowerPool#events)
 ### [API Summary](API-Summary)  
 - #### [PowerPool](PowerPool)  
 - #### [ExecuteResult](ExecuteResult)  
