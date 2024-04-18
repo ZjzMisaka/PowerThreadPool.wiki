@@ -11,11 +11,23 @@ TResult Result;
 ```csharp
 Status Status;
 ```
-[Get only] **If failed, Exception will be setted here.**
+[Get only] **queue datetime.**
 ```csharp
 Exception Exception;
 ```
+[Get only] **start datetime.**
+```csharp
+DateTime QueueDateTime;
+```
+[Get only] **If failed, Exception will be setted here.**
+```csharp
+public DateTime StartDateTime;
+```
+[Get only] **end datetime.**
+```csharp
+public DateTime EndDateTime;
+```
 ## Status
 ```csharp
-enum Status { Succeed, Failed }
+enum Status { Succeed, Failed, Canceled, Stopped, ForceStopped }
 ```
