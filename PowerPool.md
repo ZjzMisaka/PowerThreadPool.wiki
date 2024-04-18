@@ -62,25 +62,28 @@ int LongRunningWorkerCount;
 ```
 ## Events
 ```csharp
-event PoolStartEventHandler PoolStart;
+event PoolStartedEventHandler PoolStarted;
 ```
 ```csharp
-event PoolIdleEventHandler PoolIdle;
+event PoolIdledEventHandler PoolIdled;
 ```
 ```csharp
-event WorkStartEventHandler WorkStart;
+event WorkStartedEventHandler WorkStarted;
 ```
 ```csharp
-event WorkEndEventHandler WorkEnd;
+event WorkEndedEventHandler WorkEnded;
 ```
 ```csharp
-event PoolTimeoutEventHandler PoolTimeout;
+event PoolTimedOutEventHandler PoolTimedOut;
 ```
 ```csharp
-event WorkTimeoutEventHandler WorkTimeout;
+event WorkTimedOutEventHandler WorkTimedOut;
 ```
 ```csharp
-event ForceStopEventHandler ForceStop;
+event WorkStoppedEventHandler WorkStopped;
+```
+```csharp
+event WorkCanceledEventHandler WorkCanceled;
 ```
 ## Methods
 **Read the [API Summary](API-Summary) here.**
