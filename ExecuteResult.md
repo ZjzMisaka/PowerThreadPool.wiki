@@ -11,15 +11,15 @@ TResult Result;
 ```csharp
 Status Status;
 ```
-[Get only] **queue datetime.**
+[Get only] **If failed, Exception will be setted here.**
 ```csharp
 Exception Exception;
 ```
-[Get only] **start datetime.**
+[Get only] **queue datetime.**
 ```csharp
 DateTime QueueDateTime;
 ```
-[Get only] **If failed, Exception will be setted here.**
+[Get only] **start datetime.**
 ```csharp
 public DateTime StartDateTime;
 ```
