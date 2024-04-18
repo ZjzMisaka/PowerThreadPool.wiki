@@ -7,7 +7,7 @@ string ID;
 ```csharp
 TResult Result;
 ```
-[Get only] **Succeed or failed.**
+[Get only] **Status of the work.**
 ```csharp
 Status Status;
 ```
@@ -15,15 +15,15 @@ Status Status;
 ```csharp
 Exception Exception;
 ```
-[Get only] **queue datetime.**
+[Get only] **Queue datetime.**
 ```csharp
 DateTime QueueDateTime;
 ```
-[Get only] **start datetime.**
+[Get only] **Start datetime.**
 ```csharp
 public DateTime StartDateTime;
 ```
-[Get only] **end datetime.**
+[Get only] **End datetime.**
 ```csharp
 public DateTime EndDateTime;
 ```
