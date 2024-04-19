@@ -1,15 +1,12 @@
-## [Home](Home)  
-### [Getting Started](Getting-Started)  
-### [Work Control](Work-Control)  
-### [Work Dependency](Work-Dependency)  
-### [Thread Pool Sizing](Thread-Pool-Sizing)  
-### [Priority](Priority)  
-### [Timeout](Timeout)  
-### [Callback](Callback)  
 ### [API Summary](API-Summary)  
+**Core**
 - #### [PowerPool](PowerPool)  
+**Results**
 - #### [ExecuteResult](ExecuteResult)  
+- #### [RetryInfo](RetryInfo)  
+**Options**
 - #### [PowerPoolOption](PowerPoolOption)  
 - #### [DestroyThreadOption](DestroyThreadOption)  
 - #### [WorkOption](WorkOption)  
 - #### [TimeoutOption](TimeoutOption)  
+- #### [RetryOption](RetryOption)  
