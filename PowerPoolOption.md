@@ -27,3 +27,7 @@ bool StartSuspended;
 ```csharp
 QueueType QueueType;
 ```
+## Enums
+```csharp
+enum QueueType { FIFO, LIFO };
+```
