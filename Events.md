@@ -1,4 +1,4 @@
-PowerThreadPool supports many events, making it convenient to manage the entire thread pool or individual tasks.  
+PowerThreadPool supports many events, making it convenient to manage the entire thread pool or individual works.  
 ```csharp
 event PoolStartedEventHandler PoolStarted;
 ```
