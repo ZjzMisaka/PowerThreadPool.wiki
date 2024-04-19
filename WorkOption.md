@@ -31,3 +31,7 @@ ConcurrentSet<string> Dependents;
 ```csharp
 bool LongRunning;
 ```
+**Retry the work if execute failed.**
+```csharp
+RetryOption RetryOption;
+```
