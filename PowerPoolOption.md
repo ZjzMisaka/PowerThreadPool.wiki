@@ -19,3 +19,11 @@ TimeoutOption DefaultWorkTimeout;
 ```csharp
 Action<ExecuteResult<object>> DefaultCallback;
 ```
+**Indicates whether the pool should begin in a suspended state.**
+```csharp
+bool StartSuspended;
+```
+**FIFO or LIFO.**
+```csharp
+QueueType QueueType;
+```
