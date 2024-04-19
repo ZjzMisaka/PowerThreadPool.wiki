@@ -15,6 +15,20 @@ string workID = powerPool.QueueWorkItem(() =>
 });
 ```
 ```csharp
+string workID = powerPool.QueueWorkItem(() =>
+{
+    while (true)
+    {
+        if (powerPool.CheckIfRequestedStop())
+        {
+            // Do something before return
+            return;
+        }
+        // Do something
+    }
+});
+```
+```csharp
 powerPool.Pause();
 powerPool.Pause(workID);
 powerPool.Pause(workIDList);
