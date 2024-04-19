@@ -27,6 +27,10 @@ public DateTime StartDateTime;
 ```csharp
 public DateTime EndDateTime;
 ```
+[Get only] **Retry information.**
+```csharp
+public RetryInfo RetryInfo;
+```
 ## Status
 ```csharp
 enum Status { Succeed, Failed, Canceled, Stopped, ForceStopped }
