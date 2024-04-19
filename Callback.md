@@ -4,6 +4,9 @@ The callback feature allows developers to set callbacks for tasks using the para
 **Result**: Represents the result of the work.  
 **Status**: Indicates whether the work succeeded or failed.  
 **Exception**: If the work failed, this property contains the associated exception.  
+**QueueDateTime**: Queue datetime.  
+**StartDateTime**: Start datetime.  
+**EndDateTime**: End datetime.  
 
 ```csharp
 powerPool.QueueWorkItem(() =>
