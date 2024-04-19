@@ -33,7 +33,7 @@ Support: Net45+ | Net5.0+ | netstandard2.0+
 - [Events](Events)
 - [Error Handling](Error-Handling)
     - [Retry](Retry)
-- [Queue Type](Queue-Type)
+- [Queue Type (FIFO | LIFO)](Queue-Type)
 - [Runtime Status](Runtime-Status)
 - [Load Balancing](https://en.wikipedia.org/wiki/Work_stealing)
 - [Lock-Free](https://en.wikipedia.org/wiki/Non-blocking_algorithm)
