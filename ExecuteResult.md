@@ -33,5 +33,5 @@ public RetryInfo RetryInfo;
 ```
 ## Enums
 ```csharp
-enum Status { Succeed, Failed, Canceled, Stopped, ForceStopped }
+enum Status { Succeed, Failed, Canceled, Stopped, ForceStopped };
 ```
