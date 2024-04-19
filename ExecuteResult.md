@@ -31,7 +31,7 @@ public DateTime EndDateTime;
 ```csharp
 public RetryInfo RetryInfo;
 ```
-## Status
+## Enums
 ```csharp
 enum Status { Succeed, Failed, Canceled, Stopped, ForceStopped }
 ```
