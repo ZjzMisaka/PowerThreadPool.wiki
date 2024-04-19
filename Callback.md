@@ -7,6 +7,7 @@ The callback feature allows developers to set callbacks for tasks using the para
 **QueueDateTime**: Queue datetime.  
 **StartDateTime**: Start datetime.  
 **EndDateTime**: End datetime.  
+**RetryInfo**: Retry information.  
 
 ```csharp
 powerPool.QueueWorkItem(() =>
