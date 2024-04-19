@@ -1,7 +1,7 @@
 If a work throws an exception and fails to execute, the thrown exception will be recorded. This information can be accessed in callbacks or in WorkEnded event.  
 
 **callbacks**
-```scharp
+```csharp
 powerPool.QueueWorkItem(() =>
 {
     throw new Exception("Message");
@@ -14,7 +14,7 @@ powerPool.QueueWorkItem(() =>
 });
 ```
 **WorkEnded event**
-```scharp
+```csharp
 powerPool.WorkEnded += (s, e) =>
 {
     if (!e.Succeed)
