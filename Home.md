@@ -10,8 +10,8 @@
 
 An comprehensive and efficient lock-free thread pool with granular work control, flexible concurrency, and robust error handling, alongside an easy-to-use API for diverse task submissions.  
 
-## Download
-PowerThreadPool is available as [Nuget Package](https://www.nuget.org/packages/PowerThreadPool/) now.  
+## Installation
+If you want to include PowerThreadPool in your project, you can [install it directly from NuGet](https://www.nuget.org/packages/PowerThreadPool/).  
 Support: Net45+ | Net5.0+ | netstandard2.0+  
 
 ## Features
