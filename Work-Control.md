@@ -1,7 +1,7 @@
 ## Pause Resume Stop
 Due to the unpredictable behavior caused by Thread.Abort, Thread.Suspend and Thread.Resume, they have been deprecated in newer versions of .NET, therefore the PowerThreadPool library also does not use these API to control a thread.  
-Developers can insert PauseIfRequested(), StopIfRequested() or CheckIfRequestedStop() in their work logic (for example, in loops or at nodes of time-consuming logic). When developer calls the Pause, Resume, or Stop functions, the logic will pause, restart, or stop at the position expected by the developer. Developers can use the work ID as the argument for the Pause, Resume, or Stop functions, and in this case, other works will not be affected.  
-The threads stopped in this way will be preserved and reused in the future.  
+PowerThreadPool encapsulates operations of CancellationTokenSource and ManualResetEvent, implementing cooperative thread pool and work control.  
+PauseIfRequested(), StopIfRequested(), or CheckIfRequestedStop() can be inserted into work logic (for example, in loops or at nodes of time-consuming logic) to manage execution flow. When Pause, Resume, or Stop functions are called, the logic will pause, restart, or stop at the desired position. Specifying the work ID as the argument for these functions ensures that other tasks are not affected.   
 
 ```csharp
 string workID = powerPool.QueueWorkItem(() =>
@@ -61,8 +61,8 @@ powerPool.Stop(workIDList, true);
 ```
 
 ## Wait
-Developers can block the calling thread until all of the works terminates.
-Developers can use the work ID as the argument for the Wait, other works will not be affected.  
+The calling thread can be blocked until all of the works terminate.  
+The work ID can be used as the argument for the Wait, ensuring that other works are not affected.  
 ```csharp
 powerPool.Wait();
 powerPool.Wait(workID);
@@ -71,8 +71,8 @@ powerPool.Wait(workIDList);
 
 
 ## Cancel
-Developers can use Cancel function to cancel a work which hasn't been started. 
-Developers can use the work ID as the argument for the Cancel, other works will not be affected.  
+The Cancel function can be used to cancel a work which hasn't been started.  
+The work ID can be used as the argument for the Cancel, ensuring that other works are not affected.  
 ```csharp
 powerPool.Cancel();
 powerPool.Cancel(workID);
