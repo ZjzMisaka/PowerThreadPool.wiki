@@ -69,7 +69,6 @@ powerPool.Wait(workID);
 powerPool.Wait(workIDList);
 ```
 
-
 ## Cancel
 The Cancel function can be used to cancel a work which hasn't been started.  
 The work ID can be used as the argument for the Cancel, ensuring that other works are not affected.  
