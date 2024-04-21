@@ -14,30 +14,6 @@ An comprehensive and efficient lock-free thread pool with granular work control,
 If you want to include PowerThreadPool in your project, you can [install it directly from NuGet](https://www.nuget.org/packages/PowerThreadPool/).  
 Support: Net45+ | Net5.0+ | netstandard2.0+  
 
-## Features
-- [Pool Control | Work Control](Work-Control)
-    - [Stop](Work-Control#pause-resume-stop)
-    - [Pause](Work-Control#pause-resume-stop)
-    - [Resume](Work-Control#pause-resume-stop)
-    - [Force Stop](Work-Control#force-stop)
-    - [Wait](Work-Control#wait)
-    - [Cancel](Work-Control#cancel)
-- [Work Dependency](Work-Dependency)
-- [Thread Pool Sizing](Thread-Pool-Sizing)
-    - [Idle Thread Scheduled Destruction](DestroyThreadOption)
-    - [Thread Starvation Countermeasures (Long-running Task Support)](Thread-Pool-Sizing#thread-starvation)
-- [Work Group](Work-Group)
-- [Work Priority | Thread Priority](Priority)
-- [Work Timeout | Cumulative Work Timeout](Timeout)
-- [Work Callback | Default Callback](Callback)
-- [Events](Events)
-- [Error Handling](Error-Handling)
-    - [Retry](Retry)
-- [Queue Type (FIFO | LIFO)](Queue-Type)
-- [Runtime Status](Runtime-Status)
-- [Load Balancing](https://en.wikipedia.org/wiki/Work_stealing)
-- [Lock-Free](https://en.wikipedia.org/wiki/Non-blocking_algorithm)
-
 ## Getting started
 ### Simple example: run a work
 ```csharp
