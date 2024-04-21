@@ -1,7 +1,7 @@
 ## Pause Resume Stop
 Due to the unpredictable behavior caused by Thread.Abort, Thread.Suspend and Thread.Resume, they have been deprecated in newer versions of .NET, therefore the PowerThreadPool library also does not use these API to control a thread.  
-PowerThreadPool encapsulates operations of CancellationTokenSource and ManualResetEvent, implementing cooperative thread pool and work control.  
-PauseIfRequested(), StopIfRequested(), or CheckIfRequestedStop() can be inserted into work logic (for example, in loops or at nodes of time-consuming logic) to manage execution flow. When Pause, Resume, or Stop functions are called, the logic will pause, restart, or stop at the desired position. Specifying the work ID as the argument for these functions ensures that other tasks are not affected.   
+PowerThreadPool encapsulates operations of `CancellationTokenSource` and `ManualResetEvent`, implementing cooperative thread pool and work control.  
+`PauseIfRequested()`, `StopIfRequested()`, or `CheckIfRequestedStop()` can be inserted into work logic (for example, in loops or at nodes of time-consuming logic) to manage execution flow. When Pause, Resume, or Stop functions are called, the logic will pause, restart, or stop at the desired position. Specifying the work ID as the argument for these functions ensures that other tasks are not affected.   
 
 ```csharp
 string workID = powerPool.QueueWorkItem(() =>
@@ -41,7 +41,7 @@ powerPool.Stop(workIDList);
 ```
 
 ### Force Stop
-When the Stop function accepts a boolean argument (i.e., forceStop) as true, it can stop the thread even if StopIfRequested() is not inserted into the work logic, because the Thread.Interrupt() and Thread.Join() will be called. The thread pool will immediately terminate the thread after catching a ThreadInterruptedException.  
+When the Stop function accepts a boolean argument (i.e., forceStop) as true, it can stop the thread even if `StopIfRequested()` is not inserted into the work logic, because the `Thread.Interrupt()` and `Thread.Join()` will be called. The thread pool will immediately terminate the thread after catching a ThreadInterruptedException.  
 Although this approach is safer than Thread.Abort, from the perspective of the business logic of the work logic, it can still potentially lead to unpredictable results and cannot guarantee the time consumption of exiting the thread.  
 The threads stopped in this way will be destroyed and not preserved.  
 
