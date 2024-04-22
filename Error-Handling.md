@@ -26,7 +26,7 @@ powerPool.WorkEnded += (s, e) =>
 ```
 **ErrorOccurred event**  
 Will be invoked after any exception is thrown in the work logic, callbacks, or events (except `ErrorOccurred` itself). The event parameters include the information of thrown exception.  
-Just as there is no "recycle bin for the recycle bin," users must catch exceptions thrown in `ErrorOccurred` themselves. Otherwise, the thread pool will crash.  
+Just as there is no "recycle bin for the recycle bin," users must catch exceptions thrown in `ErrorOccurred` themselves. Otherwise, the thread pool will **crash**.  
 ```csharp
 powerPool.ErrorOccurred += (s, e) =>
 {
