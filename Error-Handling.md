@@ -36,3 +36,20 @@ powerPool.ErrorOccurred += (s, e) =>
     }
 };
 ```
+**ErrorFrom**
+```csharp
+enum ErrorFrom
+{
+    Callback,
+    DefaultCallback,
+    PoolStarted,
+    PoolIdled,
+    WorkStarted,
+    WorkEnded,
+    PoolTimedOut,
+    WorkTimedOut,
+    WorkStopped,
+    WorkCanceled,
+    WorkLogic,
+}
+```
