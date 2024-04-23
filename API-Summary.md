@@ -10,12 +10,9 @@
 |WaitAsync()|Blocks the calling thread until all of the works terminates.|Task|
 |WaitAsync(string id)|Blocks the calling thread until the work terminates.|(Task) Return false if the work isn't running|
 |WaitAsync(IEnumerable<string> idList)|Blocks the calling thread until the work terminates.|(Task) Return a list of ID for work that doesn't running|
-|Stop(bool forceStop = false)|Stop all works. If forceStop is true, Thread.Interrupt() and Thread.Join() will be called.|Return false if no thread running|
-|Stop(string id, bool forceStop = false)|Stop work by id. If forceStop is true, Thread.Interrupt() and Thread.Join() will be called.|Return false if the work does not exist or has been done|
-|Stop(IEnumerable<string> idList, bool forceStop = false)|Stop works by id list. If forceStop is true, Thread.Interrupt() and Thread.Join() will be called.|Return a list of ID for work that either doesn't exist or hasn't been done|
-|StopAsync(bool forceStop = false)|Stop all works. If forceStop is true, Thread.Interrupt() and Thread.Join() will be called.|(Task) Return false if no thread running|
-|StopAsync(string id, bool forceStop = false)|Stop work by id. If forceStop is true, Thread.Interrupt() and Thread.Join() will be called.|(Task) Return false if the work does not exist or has been done|
-|StopAsync(IEnumerable<string> idList, bool forceStop = false)|Stop works by id list. If forceStop is true, Thread.Interrupt() and Thread.Join() will be called.|(Task) Return a list of ID for work that either doesn't exist or hasn't been done|
+|Stop(bool forceStop = false)|Stop all works. If forceStop is true, Thread.Interrupt() will be called.|Return false if no thread running|
+|Stop(string id, bool forceStop = false)|Stop work by id. If forceStop is true, Thread.Interrupt() will be called.|Return false if the work does not exist or has been done|
+|Stop(IEnumerable<string> idList, bool forceStop = false)|Stop works by id list. If forceStop is true, Thread.Interrupt() will be called.|Return a list of ID for work that either doesn't exist or hasn't been done|
 |Pause()|Pause all threads|-|
 |Pause(string id)|Pause thread by id|If the work id exists|
 |Pause(IEnumerable<string> idList)|Pause threads by id list|Return a list of IDs for work that doesn't exist|
