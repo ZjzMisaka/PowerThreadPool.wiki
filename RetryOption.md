@@ -8,7 +8,7 @@ RetryBehavior RetryBehavior;
 RetryPolicy RetryPolicy;
 ```
 **Max retry count.**
-**Enable id RetryPolicy is Limited.**
+**Enable if RetryPolicy is Limited.**
 ```csharp
 int MaxRetryCount;
 ```
