@@ -1,6 +1,10 @@
+The thread count adjusts dynamically based on the workload experienced by the threads in the pool.  
+
 Maximum number of threads can be setted through PowerPoolOption.MaxThreads (the default value is the number of processor cores * 2), at which point the number of threads maintained by the thread pool will stabilize at this count, until the [DestroyThreadOption](DestroyThreadOption) property is set.
 
-In DestroyThreadOption, you can set the minimum number of threads and the time a thread is kept idle. If it still has not been assigned a work after this time, the thread will be released.
+After setting the DestroyThreadOption, the initial number of threads in the thread pool will be set to DestroyThreadOption.MinThreads. When all threads are busy and a new work is added, new threads will be created until the number reaches PowerPoolOption.MaxThreads. 
+
+However, when a thread becomes idle, it will remain idle and wait for new works until the wait time exceeds DestroyThreadOption.KeepAliveTime. After this time, the thread will be released unless the current number of threads is equal to DestroyThreadOption.MinThreads.
 
 ```csharp
 PowerPool powerPool = new PowerPool(new PowerPoolOption()
