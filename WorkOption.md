@@ -23,6 +23,10 @@ int WorkPriority;
 ```csharp
 ThreadPriority ThreadPriority;
 ```
+**Get/Set backgroundness of thread in thread pool.**
+```csharp
+bool IsBackground;
+```
 **A set of works that this work depends on. This work will not start until all dependent works have completed execution.**
 ```csharp
 ConcurrentSet<string> Dependents;
