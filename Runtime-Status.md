@@ -54,37 +54,37 @@ int LongRunningWorkerCount;
 ```
 [Get only]  
 **The total time spent in the queue (ms).**  
-**Will be reset when the thread pool starts again.**
+Will be reset when the thread pool starts again.
 ```csharp
 long TotalQueueTime;
 ```
 [Get only]  
 **The total time taken for execution (ms).**  
-**Will be reset when the thread pool starts again.**
+Will be reset when the thread pool starts again.
 ```csharp
 long TotalExecuteTime;
 ```
 [Get only]  
 **The average time spent in the queue (ms).**  
-**Will be reset when the thread pool starts again.**
+Will be reset when the thread pool starts again.
 ```csharp
 long AverageQueueTime;
 ```
 [Get only]  
 **The average time taken for execution (ms).**  
-**Will be reset when the thread pool starts again.**
+Will be reset when the thread pool starts again.
 ```csharp
 long AverageExecuteTime;
 ```
 [Get only]  
 **The average elapsed time from start queue to finish (ms).**  
-**Will be reset when the thread pool starts again.**
+Will be reset when the thread pool starts again.
 ```csharp
 long AverageElapsedTime;
 ```
 [Get only]  
 **The total elapsed time from start queue to finish (ms).**  
-**Will be reset when the thread pool starts again.**
+Will be reset when the thread pool starts again.
 ```csharp
 long TotalElapsedTime;
 ```
