@@ -78,7 +78,7 @@ powerPool.Wait(workIDList);
 
 ## Fetch
 After calling, the [execution result](ExecuteResult) will be returned after the work is completed.  
-WorkID or workIDList parameter is necessary. 
+WorkID or workIDList parameter is necessary.  
 Its asynchronous version is `FetchAsync`.  
 ```csharp
 powerPool.Fetch(workID);
