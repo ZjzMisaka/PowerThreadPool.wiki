@@ -19,6 +19,10 @@ powerPool.Wait(powerPool.GetGroupMemberList("GroupName"));
 |---|---|---|
 |Wait()|Wait until all the work belonging to the group is done.||
 |WaitAsync()|Wait until all the work belonging to the group is done.||
+|Fetch<TResult>()|Fetch the work result.|Return a list of work result|
+|Fetch()|Fetch the work result.|Return a list of work result|
+|FetchAsync<TResult>()|Fetch the work result.|Return a list of work result|
+|FetchAsync()|Fetch the work result.|Return a list of work result|
 |Stop(bool forceStop = false)|Stop all the work belonging to the group.|Return false if no thread running|
 |Pause()|Pause all the work belonging to the group.|Return a list of IDs for work that doesn't exist|
 |Resume()|Resume all the work belonging to the group.|Return a list of IDs for work that doesn't exist|
