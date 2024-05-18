@@ -7,6 +7,7 @@
     - [Resume](Work-Control#pause-resume-stop)
     - [Force Stop](Work-Control#force-stop)
     - [Wait](Work-Control#wait)
+    - [Fetch](Work-Control#fetch)
     - [Cancel](Work-Control#cancel)
 - [Work Dependency](Work-Dependency)
 - [Thread Pool Sizing](Thread-Pool-Sizing)
