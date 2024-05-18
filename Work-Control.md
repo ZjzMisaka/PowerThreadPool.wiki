@@ -69,10 +69,20 @@ powerPool.Stop(workIDList, true);
 ## Wait
 The calling thread can be blocked until all of the works terminate.  
 The work ID can be used as the argument for the Wait, ensuring that other works are not affected.  
+Its asynchronous version is `WaitAsync`.  
 ```csharp
 powerPool.Wait();
 powerPool.Wait(workID);
 powerPool.Wait(workIDList);
+```
+
+## Fetch
+After calling, the execution result will be returned after the task is completed.  
+workID or workIDList parameter is necessary. 
+Its asynchronous version is `FetchAsync`.  
+```csharp
+powerPool.Fetch(workID);
+powerPool.Fetch(workIDList);
 ```
 
 ## Cancel
