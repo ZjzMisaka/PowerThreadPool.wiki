@@ -10,6 +10,14 @@
 |WaitAsync()|Blocks the calling thread until all of the works terminates.|Task|
 |WaitAsync(string id)|Blocks the calling thread until the work terminates.|(Task) Return false if the work isn't running|
 |WaitAsync(IEnumerable<string> idList)|Blocks the calling thread until the work terminates.|(Task) Return a list of ID for work that doesn't running|
+|Fetch<TResult>(string id)|Fetch the work result.|Work result|
+|Fetch(string id)|Fetch the work result.|Work result|
+|Fetch<TResult>(IEnumerable<string> idList)|Fetch the work result.|Work result|
+|Fetch(IEnumerable<string> idList)|Fetch the work result.|Work result|
+|FetchAsync<TResult>(string id)|Fetch the work result.|(Task) Work result|
+|FetchAsync(string id)|Fetch the work result.|(Task) Work result|
+|FetchAsync<TResult>(IEnumerable<string> idList)|Fetch the work result.|(Task) Work result|
+|FetchAsync(IEnumerable<string> idList)|Fetch the work result.|(Task) Work result|
 |Stop(bool forceStop = false)|Stop all works. If forceStop is true, Thread.Interrupt() will be called.|Return false if no thread running|
 |Stop(string id, bool forceStop = false)|Stop work by id. If forceStop is true, Thread.Interrupt() will be called.|Return false if the work does not exist or has been done|
 |Stop(IEnumerable<string> idList, bool forceStop = false)|Stop works by id list. If forceStop is true, Thread.Interrupt() will be called.|Return a list of ID for work that either doesn't exist or hasn't been done|
