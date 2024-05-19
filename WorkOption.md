@@ -39,3 +39,7 @@ bool LongRunning;
 ```csharp
 RetryOption RetryOption;
 ```
+**Should storage the work result.**
+```csharp
+bool StorageResult;
+```
