@@ -27,6 +27,14 @@ bool StartSuspended;
 ```csharp
 QueueType QueueType;
 ```
+**Determines whether to clear the result storage when the pool starts.**
+```csharp
+bool ClearResultStorageWhenPoolStart;
+```
+**Determines whether to clear the records of failed work when the pool starts.**
+```csharp
+bool ClearFailedWorkRecordWhenPoolStart;
+```
 ## Enums
 ```csharp
 enum QueueType { FIFO, LIFO };
