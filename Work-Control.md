@@ -79,6 +79,8 @@ powerPool.Wait(workIDList);
 ## Fetch
 After calling, the [execution result](ExecuteResult) will be returned after the work is completed.  
 WorkID or workIDList parameter is necessary.  
+Using `Fetch` cannot retrieve the results of works that have already completed because, to prevent memory overflow, the thread pool does not save the results of work execution by default, unless the `WorkOption.StorageResult` setting is set to true.  
+When `WorkOption.StorageResult` is set to true, the thread pool will save the results of work execution. Depending on the setting of `PowerPoolOption.ClearResultStorageWhenPoolStart`, it can determine the method of clearing the saved results. Thus, the results of works that have already completed can be retrieved by calling `Fetch`.  
 Its asynchronous version is `FetchAsync`.  
 ```csharp
 powerPool.Fetch(workID);
