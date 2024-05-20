@@ -80,7 +80,7 @@ powerPool.Wait(workIDList);
 After calling, the [execution result](ExecuteResult) will be returned after the work is completed.  
 WorkID or workIDList parameter is necessary.  
 Generally, the `Fetch` function is used to retrieve the results of works that have not started or are in progress.  
-If you want to obtain the results of completed works, you can set the work option `WorkOption.StorageResult` to true, allowing the thread pool to save the results after work completion.  
+If you want to obtain the results of completed works, you can set the `WorkOption.StorageResult` to true, allowing the thread pool to save the results after work completion.  
 By default, to prevent memory overflow, the thread pool does not save the results of work execution.  
 Its asynchronous version is `FetchAsync`.  
 ```csharp
