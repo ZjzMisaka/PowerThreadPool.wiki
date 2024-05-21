@@ -47,7 +47,7 @@ powerPool.Stop(workIDList);
 ```
 
 ### Force Stop
-When the Stop function accepts a boolean argument (i.e., forceStop) as true, it can stop the thread even if `StopIfRequested()` is not inserted into the work logic, because the `Thread.Interrupt()` will be called. The thread pool will immediately terminate the thread after catching a ThreadInterruptedException.  
+When the `Stop` function accepts a boolean argument (i.e., forceStop) as true, it can stop the thread even if `StopIfRequested()` is not inserted into the work logic, because the `Thread.Interrupt()` will be called. The thread pool will immediately terminate the thread after catching a ThreadInterruptedException.  
 Although this approach is safer than Thread.Abort, from the perspective of the business logic of the work logic, it can still potentially lead to unpredictable results and cannot guarantee the time consumption of exiting the thread.  
 The threads stopped in this way will be destroyed and not preserved.  
 
@@ -77,7 +77,7 @@ powerPool.Wait(workIDList);
 ```
 
 ## Fetch
-The `Fetch` function is used to get the results of work. After calling, the [ExecuteResult](ExecuteResult) will be returned upon completion of the work.  
+The `Fetch` function can be used to get the results of work. After calling, the [ExecuteResult](ExecuteResult) will be returned upon completion of the work.  
 A `WorkID` or `workIDList` parameter is required.  
 Typically, the `Fetch` function is used to get the results of work that has either not started or is currently in progress.  
 This function is blocking, meaning that it will halt the execution of the calling thread until the specified work items are completed and their results are returned.  
@@ -90,7 +90,7 @@ powerPool.Fetch(workIDList);
 ```
 
 ## Cancel
-The Cancel function can be used to cancel a work which hasn't been started.  
+The `Cancel` function can be used to cancel a work which hasn't been started.  
 The work ID can be used as the argument for the Cancel, ensuring that other works are not affected.  
 ```csharp
 powerPool.Cancel();
