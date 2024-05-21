@@ -82,14 +82,19 @@ A `workID` or `workIDList` parameter is required.
 Typically, the `Fetch` function is used to get the results of work that has either not started or is currently in progress.  
 This function is blocking, meaning that it will halt the execution of the calling thread until the specified work items are completed and their results are returned.  
 For non-blocking behavior, the `FetchAsync` function can be used. This function allows the results of the work to be obtained asynchronously, without interrupting the execution of the calling thread.  
-By default, to prevent memory overflow, the thread pool does not store the results of work executions. If you wish to retain the results of completed work, you should set the `WorkOption.StorageResult` to true, which instructs the thread pool to save the results after work completion.  
-There are two ways to clear saved execution results:  
-One way is to set `PowerPoolOption.ClearResultStorageWhenPoolStart` to true. This will clear the saved execution results when the thread pool enters the running state again. Another way is to set the optional parameter to true (`Fetch(workID, true)`), then the execution result of the work corresponding to the workID will be cleared when `Fetch` is called.  
 The asynchronous counterpart to `Fetch` is `FetchAsync`.  
 ```csharp
 powerPool.Fetch(workID);
 powerPool.Fetch(workIDList);
 ```
+
+### Get results of completed work
+By default, to prevent memory overflow, the thread pool does not store the results of work executions. If you wish to retain the results of completed work, you should set the `WorkOption.StorageResult` to true, which instructs the thread pool to save the results after work completion.  
+
+### Clear the saved execution results
+There are two ways to clear saved execution results.  
+- Set `PowerPoolOption.ClearResultStorageWhenPoolStart` to true. This will clear the saved execution results when the thread pool enters the running state again.  
+- Set the optional parameter to true (`Fetch(workID, true)`), then the execution result of the work corresponding to the workID will be cleared when `Fetch` is called.  
 
 ## Cancel
 The `Cancel` function can be used to cancel a work which hasn't been started.  
