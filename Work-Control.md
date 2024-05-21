@@ -1,6 +1,8 @@
 ## Pause Resume Stop
 Due to the unpredictable behavior caused by Thread.Abort, Thread.Suspend and Thread.Resume, they have been deprecated in newer versions of .NET, therefore the PowerThreadPool library also does not use these API to control a thread.  
 PowerThreadPool encapsulates operations of `CancellationTokenSource` and `ManualResetEvent`, implementing cooperative thread pool and work control.  
+
+### Cooperative control
 `PauseIfRequested()`, `StopIfRequested()`, or `CheckIfRequestedStop()` can be inserted into work logic (for example, in loops or at nodes of time-consuming logic) to manage execution flow. When Pause, Resume, or Stop functions are called, the logic will pause, restart, or stop at the desired position. Specifying the work ID as the argument for these functions ensures that other works are not affected.   
 - **PauseIfRequested()**: Call this function inside the work logic where you want to pause when user call Pause(...)
 - **StopIfRequested()**: Call this function inside the work logic where you want to stop when user call Stop(...)  
@@ -9,6 +11,7 @@ If you do not want to exit the logic in this way (for example, if you have some 
 - **CheckIfRequestedStop()**: Call this function inside the work logic where you want to check if requested stop (if user call Stop(...))  
 When returning true, you can perform some pre operations (such as releasing unmanaged resources) and then safely exit the logic. You can even choose to ignore the stop request depending on the situation.  
 Stopping the work in this manner will not trigger the `WorkStopped` event, but will instead be regarded as the work having been completed normally.
+
 ```csharp
 string workID = powerPool.QueueWorkItem(() =>
 {
@@ -95,6 +98,13 @@ By default, to prevent memory overflow, the thread pool does not store the resul
 There are two ways to clear saved execution results.  
 - Set `PowerPoolOption.ClearResultStorageWhenPoolStart` to true. This will clear the saved execution results when the thread pool enters the running state again.  
 - Set the optional parameter to true (`Fetch(workID, true)`), then the execution result of the work corresponding to the workID will be cleared when `Fetch` is called.  
+```csharp
+PowerPool powerPool = new PowerPool(new PowerPoolOption() { ClearResultStorageWhenPoolStart = true });
+```
+```csharp
+powerPool.Fetch(workID, true);
+powerPool.Fetch(workIDList, true);
+```
 
 ## Cancel
 The `Cancel` function can be used to cancel a work which hasn't been started.  
