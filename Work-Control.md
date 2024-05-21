@@ -69,7 +69,7 @@ powerPool.Stop(workIDList, true);
 ## Wait
 The calling thread can be blocked until all of the works terminate.  
 The work ID can be used as the argument for the Wait, ensuring that other works are not affected.  
-Its asynchronous version is `WaitAsync`.  
+The asynchronous counterpart to `Wait` is `WaitAsync`.  
 ```csharp
 powerPool.Wait();
 powerPool.Wait(workID);
@@ -77,13 +77,13 @@ powerPool.Wait(workIDList);
 ```
 
 ## Fetch
-After calling, the [execution result](ExecuteResult) will be returned after the work is completed.  
-WorkID or workIDList parameter is necessary.  
-Generally, the Fetch function is used to retrieve the results of works that have not started or are in progress.  
-This function is blocking, meaning that it will halt the execution of the calling thread until the specified works are completed and their results are returned.  
-For non-blocking behavior, you can use the `FetchAsync` function, which allows the results of the works to be obtained asynchronously without interrupting the execution of the calling thread.  
-By default, to prevent memory overflow, the thread pool does not save the results of work execution. So if you want to obtain the results of completed works, you can set the `WorkOption.StorageResult` to true, allowing the thread pool to save the results after work completion.  
-Its asynchronous version is `FetchAsync`.  
+After calling, the [execution result](ExecuteResult) will be returned upon completion of the work.  
+A `WorkID` or `workIDList` parameter is required.  
+Typically, the `Fetch` function is used to retrieve the results of work that has either not started or is currently in progress.  
+This function is blocking, meaning that it will halt the execution of the calling thread until the specified work items are completed and their results are returned.  
+For non-blocking behavior, the `FetchAsync` function can be used. This function allows the results of the work to be obtained asynchronously, without interrupting the execution of the calling thread.  
+By default, to prevent memory overflow, the thread pool does not store the results of work executions. If you wish to retain the results of completed work, you should set the `WorkOption.StorageResult` to true, which instructs the thread pool to save the results after work completion.  
+The asynchronous counterpart to `Fetch` is `FetchAsync`.  
 ```csharp
 powerPool.Fetch(workID);
 powerPool.Fetch(workIDList);
