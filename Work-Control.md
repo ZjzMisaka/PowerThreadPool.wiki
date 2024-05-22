@@ -1,10 +1,10 @@
 ## Summary
 **Pause(...)**: Pause the pool or works, `work id(s)` can be used as a parameter.  
 **Resume(...)**: Resume the pool or works, `work id(s)` can be used as a parameter.  
-**Stop(...)**: Stop the pool or works, `work id(s)` and `force stop flag` can be used as a parameter.  
-**Wait\[Async\](...)**: Block and wait the pool or works to complete, `work id(s)` can be used as a parameter.  
-**Fetch\[Async\](...)**: Block and get the result of work, `work id(s)` and `remove result from storage after fetch flag` can be used as a parameter.  
-**Cancel(...)**: Cancel the work which hasn't been started, `work id(s)` can be used as a parameter.  
+**Stop(...)**: Stop the pool or works, `work id(s)` and `force stop flag` can be used as parameters.  
+**Wait\[Async\](...)**: Block and wait for the pool or works to complete, `work id(s)` can be used as a parameter.  
+**Fetch\[Async\](...)**: Block and get the result of work, `work id(s)` and `remove result from storage after fetch flag` can be used as parameters.  
+**Cancel(...)**: Cancel the works which hasn't been started, `work id(s)` can be used as a parameter.  
 **PauseIfRequested()**: Insert a pause point into the work logic.  
 **StopIfRequested()**: Insert a stop point into the work logic.  
 **CheckIfRequestedStop()**: Insert a check point into the work logic to see if a stop has been requested by calling Stop(...).  
@@ -124,7 +124,7 @@ powerPool.ClearResultStorage(workIDList);
 ```
 
 ## Cancel
-The `Cancel` function can be used to cancel the work which hasn't been started.  
+The `Cancel` function can be used to cancel the works which hasn't been started.  
 The work ID can be used as the argument for the Cancel, ensuring that other works are not affected.  
 ```csharp
 powerPool.Cancel();
