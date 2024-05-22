@@ -190,6 +190,7 @@ IEnumerable<string> GetGroupMemberList(string groupName);
 void ClearResultStorage()
 void ClearResultStorage(string workID)
 void ClearResultStorage(IEnumerable<string> workIDList)
+void ClearFailedWorkRecord()
 
 void Dispose();
 ```
