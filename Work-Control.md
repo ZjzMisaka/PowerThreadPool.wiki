@@ -1,4 +1,6 @@
-## Summary
+## Quick Start
+
+### Summary
 **Pause(...)**: Pause the pool or works, `work id(s)` can be used as a parameter.  
 **Resume(...)**: Resume the pool or works, `work id(s)` can be used as a parameter.  
 **Stop(...)**: Stop the pool or works, `work id(s)` and `force stop flag` can be used as parameters.  
@@ -8,6 +10,47 @@
 **PauseIfRequested()**: Insert a pause point into the work logic.  
 **StopIfRequested()**: Insert a stop point into the work logic.  
 **CheckIfRequestedStop()**: Insert a check point into the work logic to see if a stop has been requested by calling Stop(...).  
+
+### Example Code
+```csharp
+PowerPool powerPool = new PowerPool();
+string id0 = powerPool.QueueWorkItem(() =>
+{
+    while (true)
+    {
+        powerPool.PauseIfRequested();
+        if (powerPool.CheckIfRequestedStop())
+        {
+            return true;
+        }
+        // Do something
+    }
+});
+Task<ExecuteResult<bool>> resultTask = powerPool.FetchAsync<bool>(id0);
+powerPool.Pause();
+powerPool.Resume();
+powerPool.Stop();
+powerPool.Wait();
+ExecuteResult<bool> result = await resultTask;
+
+string id1 = powerPool.QueueWorkItem(() =>
+{
+    while (true)
+    {
+        powerPool.PauseIfRequested();
+        powerPool.StopIfRequested();
+        // Do something
+    }
+});
+powerPool.Pause(id1);
+powerPool.Resume(id1);
+powerPool.Stop(id1);
+powerPool.Wait(id1);
+```
+
+----------------------------------------------------
+----------------------------------------------------
+----------------------------------------------------
 
 ## Pause Resume Stop
 Due to the unpredictable behavior caused by Thread.Abort, Thread.Suspend and Thread.Resume, they have been deprecated in newer versions of .NET, therefore the PowerThreadPool library also does not use these API to control a thread.  
