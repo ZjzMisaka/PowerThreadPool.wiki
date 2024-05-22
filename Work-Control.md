@@ -1,3 +1,14 @@
+## Summary
+**Pause(...)**: Pause the pool or works, `work id(s)` can be used as a parameter.  
+**Resume(...)**: Resume the pool or works, `work id(s)` can be used as a parameter.  
+**Stop(...)**: Stop the pool or works, `work id(s)` and `force stop flag` can be used as a parameter.  
+**Wait\[Async\](...)**: Block and wait the pool or works to complete, `work id(s)` can be used as a parameter.  
+**Fetch\[Async\](...)**: Block and get the result of work, `work id(s)` and `remove result from storage after fetch flag` can be used as a parameter.  
+**Cancel(...)**: Cancel the work which hasn't been started, `work id(s)` can be used as a parameter.  
+**PauseIfRequested()**: Insert a pause point into the work logic.  
+**StopIfRequested()**: Insert a stop point into the work logic.  
+**CheckIfRequestedStop()**: Insert a check point into the work logic to see if a stop has been requested by calling Stop(...).  
+
 ## Pause Resume Stop
 Due to the unpredictable behavior caused by Thread.Abort, Thread.Suspend and Thread.Resume, they have been deprecated in newer versions of .NET, therefore the PowerThreadPool library also does not use these API to control a thread.  
 PowerThreadPool encapsulates operations of `CancellationTokenSource` and `ManualResetEvent`, implementing cooperative thread pool and work control.  
@@ -80,11 +91,11 @@ powerPool.Wait(workIDList);
 ```
 
 ## Fetch
-The `Fetch` function can be used to get the results of work. After calling, the [ExecuteResult](ExecuteResult) will be returned upon completion of the work.  
+The `Fetch` function can be used to get the result of work. After calling, the [ExecuteResult](ExecuteResult) will be returned upon completion of the work.  
 A `workID` or `workIDList` parameter is required.  
-Typically, the `Fetch` function is used to get the results of work that has either not started or is currently in progress.  
+Typically, the `Fetch` function is used to get the result of work that has either not started or is currently in progress.  
 This function is blocking, meaning that it will halt the execution of the calling thread until the specified work items are completed and their results are returned.  
-For non-blocking behavior, the `FetchAsync` function can be used. This function allows the results of the work to be obtained asynchronously, without interrupting the execution of the calling thread.  
+For non-blocking behavior, the `FetchAsync` function can be used. This function allows the result of the work to be obtained asynchronously, without interrupting the execution of the calling thread.  
 The asynchronous counterpart to `Fetch` is `FetchAsync`.  
 ```csharp
 powerPool.Fetch(workID);
@@ -113,7 +124,7 @@ powerPool.ClearResultStorage(workIDList);
 ```
 
 ## Cancel
-The `Cancel` function can be used to cancel a work which hasn't been started.  
+The `Cancel` function can be used to cancel the work which hasn't been started.  
 The work ID can be used as the argument for the Cancel, ensuring that other works are not affected.  
 ```csharp
 powerPool.Cancel();
