@@ -50,7 +50,7 @@ powerPool.Wait(id1);
 
 ----------------------------------------------------
 ## Detailed Explanations  
-*The following sections provide detailed explanations and advanced usage guidelines for each method. Feel free to skip this part if you're only looking for a quick start. You can return to these detailed sections when you need more in-depth information.*  
+*Feel free to skip this part if you're only looking for a quick start. You can return to these detailed sections when you need more in-depth information.*  
 
 ### Pause Resume Stop
 Due to the unpredictable behavior caused by Thread.Abort, Thread.Suspend and Thread.Resume, they have been deprecated in newer versions of .NET, therefore the PowerThreadPool library also does not use these API to control a thread.  
