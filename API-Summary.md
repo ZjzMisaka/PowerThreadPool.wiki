@@ -30,10 +30,9 @@
 |Cancel()|Cancel all works that have not started running|-|
 |Cancel(string id)|Cancel the work by id if the work has not started running|is succeed|
 |GetGroup()|Get group object|Group object|
-
-|GetGroup()|Get group object|Group object|
-|GetGroup()|Get group object|Group object|
-|GetGroup()|Get group object|Group object|
-
+|ClearResultStorage()|Clear result storage||
+|ClearResultStorage(string workID)|Clear result storage||
+|ClearResultStorage(IEnumerable<string> workIDList)|Clear result storage||
+|ClearFailedWorkRecord()|Clear failed work record||
 |GetGroupMemberList()|Get all members of a group|Work id list|
 |Dispose()|Will try stop, force stop and kill all of the workers.||
