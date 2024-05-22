@@ -97,15 +97,15 @@ By default, to prevent memory overflow, the thread pool does not store the resul
 ### Clear the saved execution results
 There are three ways to clear saved execution results.  
 - Set `PowerPoolOption.ClearResultStorageWhenPoolStart` to true. This will clear the saved execution results when the thread pool enters the running state again.  
-- Set the optional parameter to true (`Fetch(workID, true)`), then the execution result of the work corresponding to the workID will be cleared when `Fetch` is called.  
-- Call `PowerPool.ClearResultStorage(...)` directly.  
 ```csharp
 PowerPool powerPool = new PowerPool(new PowerPoolOption() { ClearResultStorageWhenPoolStart = true });
 ```
+- Set the optional parameter to true (`Fetch(workID, true)`), then the execution result of the work corresponding to the workID will be cleared when `Fetch` is called.  
 ```csharp
 powerPool.Fetch(workID, true);
 powerPool.Fetch(workIDList, true);
 ```
+- Call `PowerPool.ClearResultStorage(...)` directly.  
 ```csharp
 powerPool.ClearResultStorage();
 powerPool.ClearResultStorage(workID);
