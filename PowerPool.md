@@ -186,5 +186,10 @@ bool Cancel(string id);
 List<string> Cancel(IEnumerable<string> idList);
 Group GetGroup(string groupName);
 IEnumerable<string> GetGroupMemberList(string groupName);
+
+void ClearResultStorage()
+void ClearResultStorage(string workID)
+void ClearResultStorage(IEnumerable<string> workIDList)
+
 void Dispose();
 ```
