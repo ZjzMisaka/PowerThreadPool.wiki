@@ -95,15 +95,21 @@ powerPool.Fetch(workIDList);
 By default, to prevent memory overflow, the thread pool does not store the results of work executions. If you wish to retain the results of completed work, you should set the `WorkOption.StorageResult` to true, which instructs the thread pool to save the results after work completion.  
 
 ### Clear the saved execution results
-There are two ways to clear saved execution results.  
+There are three ways to clear saved execution results.  
 - Set `PowerPoolOption.ClearResultStorageWhenPoolStart` to true. This will clear the saved execution results when the thread pool enters the running state again.  
 - Set the optional parameter to true (`Fetch(workID, true)`), then the execution result of the work corresponding to the workID will be cleared when `Fetch` is called.  
+- Call `PowerPool.ClearResultStorage(...)` directly.  
 ```csharp
 PowerPool powerPool = new PowerPool(new PowerPoolOption() { ClearResultStorageWhenPoolStart = true });
 ```
 ```csharp
 powerPool.Fetch(workID, true);
 powerPool.Fetch(workIDList, true);
+```
+```csharp
+powerPool.ClearResultStorage();
+powerPool.ClearResultStorage(workID);
+powerPool.ClearResultStorage(workIDList);
 ```
 
 ## Cancel
