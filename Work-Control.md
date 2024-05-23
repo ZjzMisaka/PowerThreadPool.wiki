@@ -1,23 +1,23 @@
 ## Quick Start
 
 ### Summary
-- **Pause(...)**  
+**Pause(...)**  
 Pause the pool or works, `work id(s)` can be used as a parameter.  
-- **Resume(...)**  
+**Resume(...)**  
 Resume the pool or works, `work id(s)` can be used as a parameter.  
-- **Stop(...)**  
+**Stop(...)**  
 Stop the pool or works, `work id(s)` and `force stop flag` can be used as parameters.  
-- **Wait\[Async\](...)**  
+**Wait\[Async\](...)**  
 Block and wait for the pool or works to complete, `work id(s)` can be used as a parameter.  
-- **Fetch\[Async\](...)**  
+**Fetch\[Async\](...)**  
 Block and get the result of work, `work id(s)` and `remove result from storage after fetch flag` can be used as parameters.  
-- **Cancel(...)**  
+**Cancel(...)**  
 Cancel the works which hasn't been started, `work id(s)` can be used as a parameter.  
-- **PauseIfRequested()**  
+**PauseIfRequested()**  
 Insert a pause point into the work logic.  
-- **StopIfRequested()**  
+**StopIfRequested()**  
 Insert a stop point into the work logic.  
-- **CheckIfRequestedStop()**  
+**CheckIfRequestedStop()**  
 Insert a check point into the work logic to see if a stop has been requested by calling Stop(...).  
 
 ### Example Code
