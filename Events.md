@@ -33,7 +33,7 @@ This event is fired when a work item times out.
 event EventHandler<WorkTimedOutEventArgs>WorkTimedOut;
 ```
 ### WorkStopped
-This event occurs when a work item is stopped before completion. It can be used to handle cases where works need to be forcibly terminated.  
+This event occurs when a work item is stopped before completion. It can be used to handle cases where works need to be terminated.  
 ```csharp
 event EventHandler<WorkStoppedEventArgs> WorkStopped;
 ```
