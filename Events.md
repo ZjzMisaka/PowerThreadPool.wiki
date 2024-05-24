@@ -47,5 +47,3 @@ This event is raised when an error occurs within the thread pool or during the e
 ```csharp
 event EventHandler<ErrorOccurredEventArgs> ErrorOccurred;
 ```
-
-By utilizing these events, you can effectively manage the lifecycle and behavior of the thread pool and its individual works, ensuring robust and responsive applications.
