@@ -12,7 +12,7 @@
 - [Work Dependency](Work-Dependency)
 - [Thread Pool Sizing](Thread-Pool-Sizing)
     - [Idle Thread Scheduled Destruction](DestroyThreadOption)
-    - [Thread Starvation Countermeasures (Long-running Task Support)](Thread-Pool-Sizing#thread-starvation)
+    - [Thread Starvation Countermeasures (Long-running Work Support)](Thread-Pool-Sizing#thread-starvation)
 - [Work Group](Work-Group)
 - [Work Priority | Thread Priority](Priority)
 - [Work Timeout | Cumulative Work Timeout](Timeout)
