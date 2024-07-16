@@ -1,4 +1,3 @@
-## Group Relation
 Group relation allows establishing parent-child relationships between groups. When performing operations on a parent group, the operations will also include the child groups.
 
 ### Setting Group Relations
