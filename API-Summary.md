@@ -31,6 +31,9 @@
 |Cancel(string id)|Cancel the work by id if the work has not started running|is succeed|
 |GetGroup()|Get group object|Group object|
 |GetGroupMemberList()|Get all members of a group|Work id list|
+|SetGroupRelation(string parentGroup, string childGroup)|Set group relation||
+|RemoveGroupRelation(string parentGroup, string childGroup = null)|Remove group relation|is succeed|
+|ResetGroupRelation()|Reset group relation||
 |ClearResultStorage()|Clear result storage||
 |ClearResultStorage(string workID)|Clear result storage||
 |ClearResultStorage(IEnumerable<string> workIDList)|Clear result storage||
