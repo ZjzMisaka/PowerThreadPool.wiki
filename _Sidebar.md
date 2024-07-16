@@ -19,6 +19,8 @@
 - [Work Timeout | Cumulative Work Timeout](Timeout)
 - [Work Dependency](Work-Dependency)
 - [Work Group](Work-Group)
+    - [Group Control](Work-Group#group-control)
+    - [Group Relation](Group-Relation)
 - [Events](Events)
 - [Runtime Status](Runtime-Status)
 - [Queue Type (FIFO | LIFO)](Queue-Type)
