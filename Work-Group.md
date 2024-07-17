@@ -15,6 +15,12 @@ powerPool.Wait(powerPool.GetGroupMemberList("GroupName"));
 ```
 ### Group Object
 `PowerPool.GetGroup(string groupName)` will return a group object, which have funcions for control the works belonging to the group.  
+### Properties
+[Get only]  
+**Group name**
+```csharp
+string Name;
+```
 ### Group Control
 The group object has the following functions for group control, similar to the pool and work control.  
 |name|summary|result|
