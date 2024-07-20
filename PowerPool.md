@@ -126,6 +126,7 @@ event EventHandler<ErrorOccurredEventArgs> ErrorOccurred;
 ```
 ## Methods
 **Read the [API Summary](API-Summary) here.**
+### QueueWorkItem
 ```csharp
 string QueueWorkItem<T1>(Action<T1> action, T1 param1, Action<ExcuteResult<object>> callBack = null);
 string QueueWorkItem<T1>(Action<T1> action, T1 param1, WorkOption option);
@@ -155,6 +156,9 @@ string QueueWorkItem<TResult>(Func<TResult> function, Action<ExcuteResult<TResul
 string QueueWorkItem<TResult>(Func<TResult> function, WorkOption option);
 string QueueWorkItem<TResult>(Func<object[], TResult> function, object[] param, Action<ExcuteResult<TResult>> callBack = null);
 string QueueWorkItem<TResult>(Func<object[], TResult> function, object[] param, WorkOption option);
+```
+### Control
+```csharp
 void PauseIfRequested();
 void StopIfRequested();
 bool CheckIfRequestedStop();
@@ -184,11 +188,25 @@ List<string> Resume(IEnumerable<string> idList);
 void Cancel();
 bool Cancel(string id);
 List<string> Cancel(IEnumerable<string> idList);
+```
+### Group
+```csharp
 Group GetGroup(string groupName);
 IEnumerable<string> GetGroupMemberList(string groupName);
 void SetGroupRelation(string parentGroup, string childGroup);
 bool RemoveGroupRelation(string parentGroup, string childGroup = null);
 void ResetGroupRelation();
+```
+### Parallel
+```csharp
+Group For(int start, int end, Action<int> body, int step = 1, string groupName = null);
+Group For<TSource>(int start, int end, IList<TSource> source, Action<TSource> body, int step = 1, string groupName = null);
+Group For<TSource>(int start, int end, IList<TSource> source, Action<TSource, int> body, int step = 1, string groupName = null);
+Group ForEach<TSource>(IEnumerable<TSource> source, Action<TSource> body, string groupName = null);
+Group ForEach<TSource>(IEnumerable<TSource> source, Action<TSource, int> body, string groupName = null);
+```
+### Other
+```csharp
 void ClearResultStorage();
 void ClearResultStorage(string workID);
 void ClearResultStorage(IEnumerable<string> workIDList);
