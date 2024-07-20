@@ -34,6 +34,11 @@
 |SetGroupRelation(string parentGroup, string childGroup)|Set group relation||
 |RemoveGroupRelation(string parentGroup, string childGroup = null)|Remove group relation|is succeed|
 |ResetGroupRelation()|Reset group relation||
+|For(int start, int end, Action<int> body, int step = 1, string groupName = null)|Creates a parallel loop that executes iterations from start to end.|Group object|
+|For<TSource>(int start, int end, IList<TSource> source, Action<TSource> body, int step = 1, string groupName = null)|Creates a parallel loop that executes iterations from start to end.|Group object|
+|For<TSource>(int start, int end, IList<TSource> source, Action<TSource, int> body, int step = 1, string groupName = null)|Creates a parallel loop that executes iterations from start to end.|Group object|
+|ForEach<TSource>(IEnumerable<TSource> source, Action<TSource> body, string groupName = null)|Creates a parallel loop that executes a specified action for each element in the source collection.|Group object|
+|ForEach<TSource>(IEnumerable<TSource> source, Action<TSource, int> body, string groupName = null)|Creates a parallel loop that executes a specified action for each element in the source collection.|Group object|
 |ClearResultStorage()|Clear result storage||
 |ClearResultStorage(string workID)|Clear result storage||
 |ClearResultStorage(IEnumerable<string> workIDList)|Clear result storage||
