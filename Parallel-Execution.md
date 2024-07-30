@@ -35,7 +35,7 @@ Allows for the efficient execution of loops in parallel using multiple threads. 
 - `groupName` (optional): The optional name for the group. Default is null.
 
 ### Returns
-- Group object
+- [Group object](https://github.com/ZjzMisaka/PowerThreadPool/wiki/Work-Group#group-control)
 
 ## ForEach
 `ForEach` is designed to iterate over a collection in parallel, applying a specified action to each element. It is suitable for scenarios where the loop needs to process elements of a collection concurrently.
@@ -62,4 +62,4 @@ Allows for the efficient execution of loops in parallel using multiple threads. 
 - `groupName` (optional): The optional name for the group. Default is null.
 
 ### Returns
-- Group object
+- [Group object](https://github.com/ZjzMisaka/PowerThreadPool/wiki/Work-Group#group-control)
