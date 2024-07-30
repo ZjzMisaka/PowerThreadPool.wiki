@@ -22,7 +22,7 @@ powerPool.Wait(powerPool.GetGroupMemberList("GroupName"));
 string Name;
 ```
 ### Group Control
-The group object has the following functions for group control, similar to the pool and work control.  
+The group object has the following functions for group control, similar to the [pool and work control](Work-Control).  
 |name|summary|result|
 |---|---|---|
 |Wait()|Wait until all the work belonging to the group is done.||
