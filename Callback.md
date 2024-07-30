@@ -12,6 +12,7 @@ The callback returns an ExecuteResult<TResult> object with the following propert
 **RetryInfo**: Retry information.  
 
 ### Examples
+**Work callback**
 ```csharp
 powerPool.QueueWorkItem(() =>
 {
@@ -25,6 +26,8 @@ powerPool.QueueWorkItem(() =>
     // Do something
 });
 ```
+
+**Default callback**
 ```csharp
 powerPool.PowerPoolOption = new PowerPoolOption()
 {
