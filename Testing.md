@@ -1,7 +1,7 @@
 ## Unit Testing
 
 - 100% test coverage
-- Extensive use of Assert.Xxx and run-time checks
+- Extensive use of Assert
 
 ## Benchmark
 
