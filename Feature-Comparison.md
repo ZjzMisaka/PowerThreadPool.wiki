@@ -19,5 +19,5 @@
 | Events | Yes | Yes |  |  |
 | Runtime Status | Yes | Yes |  | Limited |
 | FIFO/LIFO Queue | Yes | Yes |  |  |
-| Work Stealing | Yes |  | Yes |  |
+| Work Stealing | Yes |  | Yes | Yes (After .NET Framework 4.0) |
 | Lock-Free Algorithm | Yes |  |  |  |
