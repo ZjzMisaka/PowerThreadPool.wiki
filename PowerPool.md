@@ -193,6 +193,8 @@ List<string> Cancel(IEnumerable<string> idList);
 ```csharp
 Group GetGroup(string groupName);
 IEnumerable<string> GetGroupMemberList(string groupName);
+bool AddWorkToGroup(string groupName, string workID);
+bool RemoveWorkFromGroup(string groupName, string workID);
 void SetGroupRelation(string parentGroup, string childGroup);
 bool RemoveGroupRelation(string parentGroup, string childGroup = null);
 void ResetGroupRelation();
