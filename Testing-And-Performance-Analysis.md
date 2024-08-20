@@ -2,7 +2,7 @@
 
 This thread pool has been meticulously tested, achieving 
 
-- 100% test coverage  
+- \> 99.5% test coverage  
 - Extensive use of Assert  
 
 to ensure robustness and reliability in various scenarios.
