@@ -26,7 +26,7 @@
     - [Group Relation](Group-Relation)
 - [Events](Events)
 - [Runtime Status](Runtime-Status)
-- [Queue Type (FIFO | LIFO)](Queue-Type)
+- [Queue Type (FIFO | LIFO | Custom)](Queue-Type)
 - [Load Balancing](https://en.wikipedia.org/wiki/Work_stealing)
 - [Lock-Free](https://en.wikipedia.org/wiki/Non-blocking_algorithm)
  
