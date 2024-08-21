@@ -35,6 +35,10 @@ bool ClearResultStorageWhenPoolStart;
 ```csharp
 bool ClearFailedWorkRecordWhenPoolStart;
 ```
+**A factory function that creates instances of `IStealablePriorityCollection<T>` of type `string`.**
+```csharp
+Func<IStealablePriorityCollection<string>> CustomQueueFactory;
+```
 ## Enums
 ```csharp
 enum QueueType { FIFO, LIFO };
