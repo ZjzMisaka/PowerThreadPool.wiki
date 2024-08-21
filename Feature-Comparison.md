@@ -19,5 +19,6 @@
 | Events | Yes | Yes |  |  |
 | Runtime Status | Yes | Yes |  | Limited |
 | FIFO/LIFO Queue | Yes | Yes |  |  |
+| Custom Queue Type | Yes |  |  |  |
 | Work Stealing | Yes |  | Yes | Yes (Net40+) |
 | Lock-Free Algorithm | Yes |  |  |  |
