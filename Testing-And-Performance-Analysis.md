@@ -20,11 +20,11 @@ Intel Core i7-8700 CPU 3.20GHz (Coffee Lake), 1 CPU, 12 logical and 6 physical c
   DefaultJob : .NET 8.0.0 (8.0.23.53103), X64 RyuJIT AVX2
 
 ```
-| Method               | Mean     | Error     | StdDev    |
-|--------------------- |---------:|----------:|----------:|
-| TestDotnetThreadPool | 4.622 ms | 0.1274 ms | 0.3717 ms |
-| TestSmartThreadPool  | 6.329 ms | 0.0747 ms | 0.0662 ms |
-| TestPowerThreadPool  | 6.618 ms | 0.0444 ms | 0.0415 ms |
+| Method               | Mean     | Error     | StdDev    | Gen0     | Gen1     | Allocated  |
+|--------------------- |---------:|----------:|----------:|---------:|---------:|-----------:|
+| TestDotnetThreadPool | 4.581 ms | 0.1256 ms | 0.3685 ms |        - |        - |   31.46 KB |
+| TestSmartThreadPool  | 6.433 ms | 0.1271 ms | 0.2193 ms |  85.9375 |  31.2500 |  554.73 KB |
+| TestPowerThreadPool  | 6.555 ms | 0.0752 ms | 0.0703 ms | 265.6250 | 148.4375 | 1650.76 KB |
 
 - The .NET ThreadPool has the fastest mean execution time
 - The SmartThreadPool shows comparable performance, though slightly faster than PowerThreadPool.
