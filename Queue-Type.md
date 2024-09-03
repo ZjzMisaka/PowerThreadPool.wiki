@@ -17,7 +17,7 @@ The custom queue type must inherit from the `IStealablePriorityCollection<string
 void Set(T item, int priority);
 ```
 **Retrieves and removes the highest priority item from the collection.**  
-**The method is typically called by the owner thread to fetch the next task.**  
+**The method is typically called by the owner thread to fetch the next work.**  
 ```csharp
 T Get();
 ```
