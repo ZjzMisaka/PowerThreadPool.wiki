@@ -107,7 +107,10 @@ TimeSpan PoolRuntimeDuration;
 event EventHandler<EventArgs> PoolStarted;
 ```
 ```csharp
-event EventHandler<EventArgs> PoolIdled;
+event EventHandler<PoolIdledEventArgs> PoolIdled;
+```
+```csharp
+event <RunningWorkerCountChangedEventArgs> RunningWorkerCountChanged;
 ```
 ```csharp
 event EventHandler<WorkStartedEventArgs> WorkStarted;
