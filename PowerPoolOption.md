@@ -15,6 +15,10 @@ TimeoutOption Timeout;
 ```csharp
 TimeoutOption DefaultWorkTimeout;
 ```
+**After setting, it will be triggered regularly when the pool is in the running state.**
+```csharp
+RunningTimerOption RunningTimerOption;
+```
 **The default callback function that is called when a work finishes execution.**
 ```csharp
 Action<ExecuteResult<object>> DefaultCallback;
