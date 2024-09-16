@@ -90,6 +90,7 @@ long TotalElapsedTime;
 ```
 [Get only]  
 **Pool runtime duration.**  
+Will be reset when the thread pool starts again.  
 ```csharp
 TimeSpan PoolRuntimeDuration;
 ```
