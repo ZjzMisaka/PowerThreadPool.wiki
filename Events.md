@@ -9,7 +9,12 @@ event EventHandler<EventArgs> PoolStarted;
 ### PoolIdled
 This event is fired when the thread pool becomes idle. It indicates that there are no active works and the pool is waiting for new work.  
 ```csharp
-event EventHandler<EventArgs> PoolIdled;
+event EventHandler<PoolIdledEventArgs> PoolIdled;
+```
+### RunningWorkerCountChanged
+This event is fired when the running worker count changed.  
+```csharp
+event EventHandler<RunningWorkerCountChangedEventArgs> RunningWorkerCountChanged;
 ```
 ### PoolTimedOut
 This event is raised when the thread pool times out.  
