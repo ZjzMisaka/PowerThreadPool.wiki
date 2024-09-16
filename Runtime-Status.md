@@ -88,3 +88,8 @@ Will be reset when the thread pool starts again.
 ```csharp
 long TotalElapsedTime;
 ```
+[Get only]  
+**Pool runtime duration.**  
+```csharp
+TimeSpan PoolRuntimeDuration;
+```
