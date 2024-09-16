@@ -91,15 +91,15 @@ Will be reset when the thread pool starts again.
 long AverageElapsedTime;
 ```
 [Get only]  
-**Pool runtime duration.**  
-```csharp
-TimeSpan PoolRuntimeDuration;
-```
-[Get only]  
 **The total elapsed time from start queue to finish (ms).**  
 Will be reset when the thread pool starts again.
 ```csharp
 long TotalElapsedTime;
+```
+[Get only]  
+**Pool runtime duration.**  
+```csharp
+TimeSpan PoolRuntimeDuration;
 ```
 ## Events
 ```csharp
