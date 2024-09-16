@@ -44,3 +44,4 @@
 - [WorkOption](WorkOption)  
 - [TimeoutOption](TimeoutOption)  
 - [RetryOption](RetryOption)  
+- [RunningTimerOption](RunningTimerOption)  
