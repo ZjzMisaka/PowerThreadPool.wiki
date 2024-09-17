@@ -5,5 +5,5 @@ double Interval;
 ```
 **Occurs when the interval elapses, but only if the thread pool is in the Running state.**
 ```csharp
-Action<ElapsedEventArgs> Elapsed;
+Action<RunningTimerElapsedEventArgs> Elapsed;
 ```
