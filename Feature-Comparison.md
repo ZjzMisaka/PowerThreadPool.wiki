@@ -18,6 +18,7 @@
 | Work Grouping | Yes |  |  |  |
 | Events | Yes | Yes |  |  |
 | Runtime Status | Yes | Yes |  | Limited |
+| Running Timer | Yes |  |  |  |
 | FIFO/LIFO Queue | Yes | Yes |  |  |
 | Custom Queue Type | Yes |  |  |  |
 | Work Stealing | Yes |  | Yes | Yes (Net40+) |
