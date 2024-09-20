@@ -11,7 +11,7 @@ TResult Result;
 ```csharp
 Status Status;
 ```
-[Get only] **If failed, Exception will be setted here.**
+[Get only] **If failed, the exception will be stored here.**
 ```csharp
 Exception Exception;
 ```
