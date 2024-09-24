@@ -18,6 +18,7 @@
 |FetchAsync(string id, bool removeAfterFetch = false)|Fetch the work result.|(Task) Work result|
 |FetchAsync<TResult>(IEnumerable<string> idList, bool removeAfterFetch = false)|Fetch the work result.|(Task) Work result|
 |FetchAsync(IEnumerable<string> idList, bool removeAfterFetch = false)|Fetch the work result.|(Task) Work result|
+|List<ExecuteResult<TResult>> Fetch<TResult>(Func<ExecuteResult<TResult>, bool> predicate, bool removeAfterFetch = false)|Fetch the work result.|Return a list of work result|
 |Stop(bool forceStop = false)|Stop all works. If forceStop is true, Thread.Interrupt() will be called.|Return false if no thread running|
 |Stop(string id, bool forceStop = false)|Stop work by id. If forceStop is true, Thread.Interrupt() will be called.|Return false if the work does not exist or has been done|
 |Stop(IEnumerable<string> idList, bool forceStop = false)|Stop works by id list. If forceStop is true, Thread.Interrupt() will be called.|Return a list of ID for work that either doesn't exist or hasn't been done|
