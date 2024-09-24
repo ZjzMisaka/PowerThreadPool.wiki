@@ -181,6 +181,7 @@ ExecuteResult<TResult> Fetch<TResult>(string id, bool removeAfterFetch = false);
 ExecuteResult<object> Fetch(string id, bool removeAfterFetch = false);
 List<ExecuteResult<TResult>> Fetch<TResult>(IEnumerable<string> idList, bool removeAfterFetch = false);
 List<ExecuteResult<object>> Fetch(IEnumerable<string> idList, bool removeAfterFetch = false);
+List<ExecuteResult<TResult>> Fetch<TResult>(Func<ExecuteResult<TResult>, bool> predicate, bool removeAfterFetch = false);
 async Task<ExecuteResult<TResult>> FetchAsync<TResult>(string id, bool removeAfterFetch = false);
 async Task<ExecuteResult<object>> FetchAsync(string id, bool removeAfterFetch = false);
 async Task<List<ExecuteResult<TResult>>> FetchAsync<TResult>(IEnumerable<string> idList, bool removeAfterFetch = false);
