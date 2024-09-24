@@ -10,7 +10,7 @@ Stop the pool or works, `work id(s)` and `force stop flag` can be used as parame
 **Wait\[Async\](...)**  
 Block and wait for the pool or works to complete, `work id(s)` can be used as a parameter.  
 **Fetch\[Async\](...)**  
-Block and get the result of work, `work id(s)` and `remove result from storage after fetch flag` can be used as parameters.  
+Block and get the result of work, `work id(s)` or `predicate function` and `remove result from storage after fetch flag` can be used as parameters.  
 **Cancel(...)**  
 Cancel the works which hasn't been started, `work id(s)` can be used as a parameter.  
 **PauseIfRequested()**  
@@ -152,6 +152,7 @@ The asynchronous counterpart to `Fetch` is `FetchAsync`.
 ```csharp
 powerPool.Fetch(workID);
 powerPool.Fetch(workIDList);
+powerPool.Fetch<int>(x => x.Result >= 3);
 ```
 
 #### Get results of completed work
