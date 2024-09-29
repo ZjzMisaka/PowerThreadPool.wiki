@@ -31,6 +31,7 @@ The group object has the following functions for group control, similar to the [
 |WaitAsync()|Wait until all the work belonging to the group is done.||
 |Fetch<TResult>(bool removeAfterFetch = false)|Fetch the work result.|Return a list of work result|
 |Fetch(bool removeAfterFetch = false)|Fetch the work result.|Return a list of work result|
+|Fetch<TResult>(Func<ExecuteResult<TResult>, bool> predicate, bool removeAfterFetch = false)|Fetch the work result.|Return a list of work result|
 |FetchAsync<TResult>(bool removeAfterFetch = false)|Fetch the work result.|Return a list of work result|
 |FetchAsync(bool removeAfterFetch = false)|Fetch the work result.|Return a list of work result|
 |Stop(bool forceStop = false)|Stop all the work belonging to the group.|Return false if no thread running|
