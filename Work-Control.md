@@ -66,7 +66,7 @@ Due to the unpredictable behavior caused by Thread.Abort, Thread.Suspend and Thr
 PowerThreadPool encapsulates operations of `CancellationTokenSource` and `ManualResetEvent`, implementing cooperative thread pool and work control.  
 
 #### Cooperative control
-`PauseIfRequested()`, `StopIfRequested()`, or `CheckIfRequestedStop()` can be inserted into work logic (for example, in loops or at nodes of time-consuming logic) to manage execution flow. When Pause, Resume, or Stop functions are called, the logic will pause, resume, or stop at the desired position. Specifying the work ID as the argument for these functions ensures that other works are not affected.   
+`PauseIfRequested()`, `StopIfRequested(...)`, or `CheckIfRequestedStop()` can be inserted into work logic (for example, in loops or at nodes of time-consuming logic) to manage execution flow. When Pause, Resume, or Stop functions are called, the logic will pause, resume, or stop at the desired position. Specifying the work ID as the argument for these functions ensures that other works are not affected.   
 - **PauseIfRequested()**: Call this function inside the work logic where you want to pause when user call Pause(...)
 - **StopIfRequested(Func\<bool\> beforeStop = null)**: Call this function inside the work logic where you want to stop when user call Stop(...)  
 To exit the logic, the function will throw a `PowerThreadPool.Exceptions.WorkStopException`. WorkStopException is only used to stop the work, do not catch it because PowerThreadPool will handle it.  
@@ -136,7 +136,7 @@ powerPool.Stop(workIDList);
 ```
 
 #### Force Stop
-When the `Stop` function accepts a boolean argument (i.e., forceStop) as true, it can stop the thread even if `StopIfRequested()` is not inserted into the work logic, because the `Thread.Interrupt()` will be called. The thread pool will immediately terminate the thread after catching a ThreadInterruptedException.  
+When the `Stop` function accepts a boolean argument (i.e., forceStop) as true, it can stop the thread even if `StopIfRequested(...)` is not inserted into the work logic, because the `Thread.Interrupt()` will be called. The thread pool will immediately terminate the thread after catching a ThreadInterruptedException.  
 Although this approach is safer than Thread.Abort, from the perspective of the business logic, it can still potentially lead to unpredictable results and cannot guarantee the time consumption of exiting the thread, therefore you should **avoid using force stop** as much as possible.  
 The threads stopped in this way will be destroyed and not preserved.  
 
