@@ -15,8 +15,8 @@ Block and get the result of work, `work id(s)` or `predicate function` and `remo
 Cancel the works which hasn't been started, `work id(s)` can be used as a parameter.  
 **PauseIfRequested()**  
 Insert a pause point into the work logic.  
-**StopIfRequested()**  
-Insert a stop point into the work logic.  
+**StopIfRequested(...)**  
+Insert a stop point into the work logic, `function that is executed before the stop process` can be used as a parameter.  
 **CheckIfRequestedStop()**  
 Insert a check point into the work logic to see if a stop has been requested by calling Stop(...).  
 
@@ -68,9 +68,10 @@ PowerThreadPool encapsulates operations of `CancellationTokenSource` and `Manual
 #### Cooperative control
 `PauseIfRequested()`, `StopIfRequested()`, or `CheckIfRequestedStop()` can be inserted into work logic (for example, in loops or at nodes of time-consuming logic) to manage execution flow. When Pause, Resume, or Stop functions are called, the logic will pause, resume, or stop at the desired position. Specifying the work ID as the argument for these functions ensures that other works are not affected.   
 - **PauseIfRequested()**: Call this function inside the work logic where you want to pause when user call Pause(...)
-- **StopIfRequested()**: Call this function inside the work logic where you want to stop when user call Stop(...)  
+- **StopIfRequested(Func\<bool\> beforeStop = null)**: Call this function inside the work logic where you want to stop when user call Stop(...)  
 To exit the logic, the function will throw a `PowerThreadPool.Exceptions.WorkStopException`. WorkStopException is only used to stop the work, do not catch it because PowerThreadPool will handle it.  
-If you do not want to exit the logic in this way (for example, if you have some unmanaged resources that need to be released before exiting), it is recommended to use CheckIfRequestedStop.
+If you want to do something before stop (for example, if you have some unmanaged resources that need to be released before exiting), it is recommended to use param `beforeStop`.  
+If you do not want to exit the logic in this way , it is you can also use `CheckIfRequestedStop`.  
 - **CheckIfRequestedStop()**: Call this function inside the work logic where you want to check if requested stop (if user call Stop(...))  
 When returning true, you can perform some pre operations (such as releasing unmanaged resources) and then safely exit the logic. You can even choose to ignore the stop request depending on the situation.  
 Stopping the work in this manner will not trigger the `WorkStopped` event, but will instead be regarded as the work having been completed normally.
@@ -82,6 +83,28 @@ string workID = powerPool.QueueWorkItem(() =>
     {
         powerPool.PauseIfRequested();
         powerPool.StopIfRequested();
+        // Do something
+    }
+});
+```
+```csharp
+string workID = powerPool.QueueWorkItem(() =>
+{
+    while (true)
+    {
+        powerPool.PauseIfRequested();
+        powerPool.StopIfRequested(() =>
+        {
+            // Do something before return
+            if (/* You want to continue stopping */)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        });
         // Do something
     }
 });
@@ -114,7 +137,7 @@ powerPool.Stop(workIDList);
 
 #### Force Stop
 When the `Stop` function accepts a boolean argument (i.e., forceStop) as true, it can stop the thread even if `StopIfRequested()` is not inserted into the work logic, because the `Thread.Interrupt()` will be called. The thread pool will immediately terminate the thread after catching a ThreadInterruptedException.  
-Although this approach is safer than Thread.Abort, from the perspective of the business logic, it can still potentially lead to unpredictable results and cannot guarantee the time consumption of exiting the thread.  
+Although this approach is safer than Thread.Abort, from the perspective of the business logic, it can still potentially lead to unpredictable results and cannot guarantee the time consumption of exiting the thread, therefore you should **avoid using force stop** as much as possible.  
 The threads stopped in this way will be destroyed and not preserved.  
 
 ```csharp
