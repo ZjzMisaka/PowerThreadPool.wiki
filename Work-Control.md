@@ -70,7 +70,7 @@ PowerThreadPool encapsulates operations of `CancellationTokenSource` and `Manual
 - **PauseIfRequested()**: Call this function inside the work logic where you want to pause when user call Pause(...)
 - **StopIfRequested(Func\<bool\> beforeStop = null)**: Call this function inside the work logic where you want to stop when user call Stop(...)  
 To exit the logic, the function will throw a `PowerThreadPool.Exceptions.WorkStopException`. WorkStopException is only used to stop the work, do not catch it because PowerThreadPool will handle it.  
-If you want to do something before stop (for example, if you have some unmanaged resources that need to be released before exiting), it is recommended to use param `beforeStop`.  
+If you want to do something before stop (for example, if you have some unmanaged resources that need to be released before exiting) or prevent stopping in some case, it is recommended to use param `beforeStop`.  
 If you do not want to exit the logic in this way , it is you can also use `CheckIfRequestedStop`.  
 - **CheckIfRequestedStop()**: Call this function inside the work logic where you want to check if requested stop (if user call Stop(...))  
 When returning true, you can perform some pre operations (such as releasing unmanaged resources) and then safely exit the logic. You can even choose to ignore the stop request depending on the situation.  
