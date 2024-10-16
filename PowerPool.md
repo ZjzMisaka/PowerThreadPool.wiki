@@ -169,7 +169,7 @@ string QueueWorkItem<TResult>(Func<object[], TResult> function, object[] param, 
 ### Control
 ```csharp
 void PauseIfRequested();
-void StopIfRequested();
+void StopIfRequested(Func<bool> beforeStop = null);
 bool CheckIfRequestedStop();
 void Wait();
 bool Wait(string id);
