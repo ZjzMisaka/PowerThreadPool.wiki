@@ -144,10 +144,18 @@ powerPool.Wait(workIDList);
 
 ### Fetch
 The `Fetch` function can be used to get the result of work. After calling, the [ExecuteResult](ExecuteResult) will be returned upon completion of the work.  
+
+#### Fetch by work id(s)
 A `workID` or `workIDList` parameter is required.  
 Typically, the `Fetch` function is used to get the result of work that has either not started or is currently in progress.  
 This function is blocking, meaning that it will halt the execution of the calling thread until the specified work items are completed and their results are returned.  
 For non-blocking behavior, the `FetchAsync` function can be used. This function allows the result of the work to be obtained asynchronously, without interrupting the execution of the calling thread.  
+
+#### Fetch by predicate function
+A `predicate function` parameter is required. 
+It will search for a collection of matching results from the already existing results based on the predicate function. The predicate function is a function that takes an `ExecuteResult<TResult>` as a parameter and returns a `bool` value, similar to `Where` in LINQ.  
+Since it filters from pre-existing results, it will not cause blocking, and therefore, there is no asynchronous version.  
+
 The asynchronous counterpart to `Fetch` is `FetchAsync`.  
 ```csharp
 powerPool.Fetch(workID);
