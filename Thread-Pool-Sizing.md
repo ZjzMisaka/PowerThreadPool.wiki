@@ -16,9 +16,9 @@ PowerPool powerPool = new PowerPool(new PowerPoolOption()
 ```
 
 ### Automatically destroy idle threads
-After setting the DestroyThreadOption, the initial number of threads in the thread pool will be set to DestroyThreadOption.MinThreads. When all threads are busy and a new work is added, new threads will be created until the number reaches PowerPoolOption.MaxThreads. 
+After setting the `DestroyThreadOption`, the initial number of threads in the thread pool will be set to `DestroyThreadOption.MinThreads`. When all threads are busy and a new work is added, new threads will be created until the number reaches `PowerPoolOption.MaxThreads`. 
 
-When a thread becomes idle, it will remain idle and wait for new works until the wait time exceeds DestroyThreadOption.KeepAliveTime. After this time, the thread will be released unless the current number of threads is equal to DestroyThreadOption.MinThreads.
+When a thread becomes idle, it will remain idle and wait for new works until the wait time exceeds `DestroyThreadOption.KeepAliveTime`. After this time, the thread will be released unless the current number of threads is equal to `DestroyThreadOption.MinThreads`.
 
 ```csharp
 PowerPool powerPool = new PowerPool(new PowerPoolOption()
@@ -29,7 +29,7 @@ PowerPool powerPool = new PowerPool(new PowerPoolOption()
 ```
 
 ### Thread starvation
-If there are long-running works (i.e., works where WorkOption.LongRunning is true), the maximum number of threads in the thread pool will be MaxThreads plus the number of long-running works. This design specifically addresses thread starvation by allowing long-running works to operate on additional threads, ensuring that short-term works retain access to the thread pool and can be processed without undue delay.
+If there are long-running works (i.e., works where `WorkOption.LongRunning` is true), the maximum number of threads in the thread pool will be MaxThreads plus the number of long-running works. This design specifically addresses thread starvation by allowing long-running works to operate on additional threads, ensuring that short-term works retain access to the thread pool and can be processed without undue delay.
 
 ```csharp
 // Thread count == 8
