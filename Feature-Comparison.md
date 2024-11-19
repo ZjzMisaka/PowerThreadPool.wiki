@@ -5,7 +5,7 @@
 | Resume | Yes |  |  |  |
 | Fetch | Yes |  |  |  |
 | Cancel | Yes | Yes | Yes |  |
-| Wait| Yes | Yes | Yes |  |
+| Wait | Yes | Yes | Yes |  |
 | Idle Thread Destruction | Yes | Yes | Yes | Yes |
 | Thread Starvation Handling | Yes |  |  |  |
 | Work/Default Callback | Yes | Yes | Yes |  |
