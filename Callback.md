@@ -1,7 +1,7 @@
 The callback feature allows to set callbacks for tasks using the parameters of QueueWorkItem or WorkOption. The default callback can be set using `PowerPoolOption.DefaultCallback`.  
 The callback returns an `ExecuteResult<TResult>` object with the following properties:
 
-### properties
+### Properties
 **ID**: Represents the ID of the work.  
 **Result**: Represents the result of the work.  
 **Status**: Indicates whether the work succeeded or failed.  
