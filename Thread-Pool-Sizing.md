@@ -1,7 +1,7 @@
 The thread count adjusts dynamically based on the workload experienced by the threads in the pool.  
 
 ### Max threads 
-Maximum number of threads can be setted through PowerPoolOption. MaxThreads (the default value is the number of processor cores * 2), at which point the number of threads maintained by the thread pool will stabilize at this count, unless the [DestroyThreadOption](DestroyThreadOption) property is set.
+Maximum number of threads can be setted through PowerPoolOption.MaxThreads (the default value is the number of processor cores * 2), at which point the number of threads maintained by the thread pool will stabilize at this count, unless the [DestroyThreadOption](DestroyThreadOption) property is set.
 
 ```csharp
 // MaxThreads == the number of processor cores * 2
