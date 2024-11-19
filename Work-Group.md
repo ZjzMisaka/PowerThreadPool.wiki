@@ -1,4 +1,4 @@
-A Group can be set for a work using [WorkOption.Group](https://github.com/ZjzMisaka/PowerThreadPool/wiki/WorkOption).  
+A Group can be set for a work using [WorkOption.Group](WorkOption).  
 ```csharp
 powerPool.QueueWorkItem(() =>
 {
