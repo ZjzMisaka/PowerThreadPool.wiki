@@ -195,7 +195,7 @@ There are three ways to clear saved execution results.
 ```csharp
 PowerPool powerPool = new PowerPool(new PowerPoolOption() { ClearResultStorageWhenPoolStart = true });
 ```
-- Set the optional parameter to true (`Fetch(workID, true)`), then the execution result of the work corresponding to the workID will be cleared when `Fetch` is called.  
+- Set the optional parameter of `Fetch` function to true (`Fetch(workID, true)`), then the execution result of the work corresponding to the workID will be cleared when `Fetch` is called.  
 ```csharp
 powerPool.Fetch(workID, true);
 powerPool.Fetch(workIDList, true);
