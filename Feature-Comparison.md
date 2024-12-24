@@ -1,25 +1,25 @@
 | Feature | PowerThreadPool | SmartThreadPool | TPL | .NET ThreadPool |
 | --- | --- | --- | --- | --- |
-| Stop | ã | ã (NET Framework Only) |  |  |
-| Pause | ã | |  |  |
-| Resume | ã |  |  |  |
-| Fetch | ã |  |  |  |
-| Cancel | ã | ã | ã |  |
-| Wait | ã | ã | ã |  |
-| Idle Thread Destruction | ã | ã | ã | ã |
-| Thread Starvation Handling | ã |  |  |  |
-| Work/Default Callback | ã | ã | ã |  |
-| Parallel For/ForEach | ã |  | ã |  |
-| Work Priority | ã | ã |  |  |
-| Thread Priority | ã | ã |  | ã |
-| Retry on Error | ã |  |  |  |
-| Work/Cumulative Timeout | ã | ã |  |  |
-| Work Dependency | ã |  |  |  |
-| Work Grouping | ã |  |  |  |
-| Events | ã | ã |  |  |
-| Runtime Status | ã | ã |  | Limited |
-| Running Timer | ã |  |  |  |
-| FIFO/LIFO Queue | ã | ã |  |  |
-| Custom Queue Type | ã |  |  |  |
-| Work Stealing | ã |  | ã | ã (Net40+) |
-| Lock-Free Algorithm | ã |  |  |  |
+| Stop | âˆš | âˆš (NET Framework Only) |  |  |
+| Pause | âˆš | |  |  |
+| Resume | âˆš |  |  |  |
+| Fetch | âˆš |  |  |  |
+| Cancel | âˆš | âˆš | âˆš |  |
+| Wait | âˆš | âˆš | âˆš |  |
+| Idle Thread Destruction | âˆš | âˆš | âˆš | âˆš |
+| Thread Starvation Handling | âˆš |  |  |  |
+| Work/Default Callback | âˆš | âˆš | âˆš |  |
+| Parallel For/ForEach | âˆš |  | âˆš |  |
+| Work Priority | âˆš | âˆš |  |  |
+| Thread Priority | âˆš | âˆš |  | âˆš |
+| Retry on Error | âˆš |  |  |  |
+| Work/Cumulative Timeout | âˆš | âˆš |  |  |
+| Work Dependency | âˆš |  |  |  |
+| Work Grouping | âˆš |  |  |  |
+| Events | âˆš | âˆš |  |  |
+| Runtime Status | âˆš | âˆš |  | Limited |
+| Running Timer | âˆš |  |  |  |
+| FIFO/LIFO Queue | âˆš | âˆš |  |  |
+| Custom Queue Type | âˆš |  |  |  |
+| Work Stealing | âˆš |  | âˆš | âˆš (Net40+) |
+| Lock-Free Algorithm | âˆš |  |  |  |
