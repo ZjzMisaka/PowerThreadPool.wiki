@@ -3,6 +3,7 @@
 PowerThreadPool has been [meticulously tested](https://app.codecov.io/gh/ZjzMisaka/PowerThreadPool), achieving 
 
 - \> 99.5% test coverage  
+    [![Codecov](https://img.shields.io/codecov/c/github/ZjzMisaka/PowerThreadPool)](https://app.codecov.io/gh/ZjzMisaka/PowerThreadPool)  
 - Extensive use of Assert  
 
 to ensure robustness and reliability in various scenarios.
