@@ -16,6 +16,7 @@
 - [Parallel Execution](Parallel-Execution)
     - [For](Parallel-Execution#For)
     - [ForEach](Parallel-Execution#ForEach)
+    - [Watch](Parallel-Execution#Watch)
 - [Work Priority | Thread Priority](Priority)
 - [Error Handling](Error-Handling)
     - [Retry](Retry)
