@@ -69,7 +69,7 @@ Allows for the efficient execution of loops in parallel using multiple threads. 
 When the collection changes, all elements within the collection will be extracted and passed to the user's action for processing. If the work is canceled, stopped, or an exception occurs, the elements will be added back to the collection.  
 
 ### Overloads
-1. `Watch<TSource>(ConcurrentObservableCollection<TSource> source, Action<TSource> body, string groupName = null)`
+1. `Watch<TSource>(ConcurrentObservableCollection<TSource> source, Action<TSource> body, bool addBackWhenWorkCanceled = true, bool addBackWhenWorkStopped = true, bool addBackWhenWorkFailed = true, string groupName = null)`
     Watches an observable collection for changes and processes each element in the collection using the specified action. 
     ```csharp
     // Do something before watch
@@ -82,6 +82,12 @@ When the collection changes, all elements within the collection will be extracte
   The observable collection (`ConcurrentObservableCollection<TSource>`) of elements to be monitored and processed.
 - **`body`**:  
   The action (`Action<TSource>`) to execute for each element in the collection. This function defines the logic to be applied to individual items.
+- **`addBackWhenWorkCanceled`** _(optional)_:  
+  If the work is canceled, the elements will be added back to the collection. Default is `true`.
+- **`addBackWorkStopped`** _(optional)_:  
+  If the work is stopped, the elements will be added back to the collection. Default is `true`.
+- **`addBackWhenWorkFailed`** _(optional)_:  
+  If an exception occurs, the elements will be added back to the collection. Default is `true`.
 - **`groupName`** _(optional)_:  
   A string representing the name of the group. If not provided, a unique identifier will be generated automatically. Default is `null`.
 
