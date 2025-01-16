@@ -1,4 +1,4 @@
-Allows for the efficient execution of loops in parallel using multiple threads. This functionality supports both indexed loops (`For`) and collection-based loops (`ForEach`), enabling improved performance through concurrent work execution.
+Allows for the efficient execution of loops in parallel using multiple threads. This functionality supports both indexed loops (`For`) and collection-based loops (`ForEach`), And monitoring of the `ConcurrentObservableCollection` (`Watch`) enabling improved performance through concurrent work execution.
 
 ## For
 `For` designed to execute a loop in parallel, iterating over a specified range of indices. It can handle different types of collections and provides flexibility with various overloads.
@@ -63,3 +63,45 @@ Allows for the efficient execution of loops in parallel using multiple threads. 
 
 ### Returns
 - [Group object](Work-Group#group-control)
+
+## Watch
+`Watch` monitors an observable collection for changes and processes each element using a specified action. This method is particularly useful when you need to handle dynamic collections and perform operations on their elements as changes occur.
+
+### Overloads
+1. `Watch<TSource>(ConcurrentObservableCollection<TSource> source, Action<TSource> body, string groupName = null)`
+    Watches an observable collection for changes and processes each element in the collection using the specified action. 
+    ```csharp
+    // Do something before watch
+    powerPool.Watch(list, (i) => Dosomething(i));
+    // Do something after watch
+    ```
+
+### Parameters
+- **`source`**:  
+  The observable collection (`ConcurrentObservableCollection<TSource>`) of elements to be monitored and processed.
+- **`body`**:  
+  The action (`Action<TSource>`) to execute for each element in the collection. This function defines the logic to be applied to individual items.
+- **`groupName`** _(optional)_:  
+  A string representing the name of the group. If not provided, a unique identifier will be generated automatically. Default is `null`.
+
+### Returns
+- [Group object](Work-Group#group-control)
+
+## StopWatching
+`StopWatching` stops monitoring an observable collection for changes. This method is useful when you no longer need to process updates to a collection or when the associated tasks should be halted.
+
+### Overloads
+1. `StopWatching<TSource>(ConcurrentObservableCollection<TSource> source, bool keepRunning = false, bool forceStop = false)`
+    Stops watching the observable collection for changes.
+    ```csharp
+    // After watching
+    powerPool.StopWatching(list);
+    ```
+
+### Parameters
+- **`source`**:  
+  The observable collection (`ConcurrentObservableCollection<TSource>`) whose monitoring should be stopped.
+- **`keepRunning`** _(optional)_:  
+  A boolean indicating whether to allow existing tasks to continue running. Default is `false`.
+- **`forceStop`** _(optional)_:  
+  A boolean indicating whether to forcibly stop all ongoing tasks. Default is `false`.
