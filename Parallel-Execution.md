@@ -65,7 +65,8 @@ Allows for the efficient execution of loops in parallel using multiple threads. 
 - [Group object](Work-Group#group-control)
 
 ## Watch
-`Watch` monitors an observable collection for changes and processes each element using a specified action. This method is particularly useful when you need to handle dynamic collections and perform operations on their elements as changes occur.
+`Watch` monitors an observable collection for changes and processes each element using a specified action. This method is particularly useful when you need to handle dynamic collections and perform operations on their elements as changes occur.  
+When the collection changes, all elements within the collection will be extracted and passed to the user's action for processing. If the task is canceled, stopped, or an exception occurs, the elements will be placed back into the collection.  
 
 ### Overloads
 1. `Watch<TSource>(ConcurrentObservableCollection<TSource> source, Action<TSource> body, string groupName = null)`
