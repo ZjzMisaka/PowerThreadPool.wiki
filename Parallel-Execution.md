@@ -78,17 +78,17 @@ When the collection changes, all elements within the collection will be extracte
     ```
 
 ### Parameters
-- **`source`**:  
+- `source`:  
   The observable collection (`ConcurrentObservableCollection<TSource>`) of elements to be monitored and processed.
-- **`body`**:  
+- `body`:  
   The action (`Action<TSource>`) to execute for each element in the collection. This function defines the logic to be applied to individual items.
-- **`addBackWhenWorkCanceled`** (optional):  
+- `addBackWhenWorkCanceled` (optional):  
   If the work is canceled, the elements will be added back to the collection. Default is `true`.
-- **`addBackWorkStopped`** (optional):  
+- `addBackWorkStopped` (optional):  
   If the work is stopped, the elements will be added back to the collection. Default is `true`.
-- **`addBackWhenWorkFailed`** (optional):  
+- `addBackWhenWorkFailed` (optional):  
   If an exception occurs, the elements will be added back to the collection. Default is `true`.
-- **`groupName`** (optional):  
+- `groupName` (optional):  
   A string representing the name of the group. If not provided, a unique identifier will be generated automatically. Default is `null`.
 
 ### Returns
@@ -106,9 +106,9 @@ When the collection changes, all elements within the collection will be extracte
     ```
 
 ### Parameters
-- **`source`**:  
+- `source`:  
   The observable collection (`ConcurrentObservableCollection<TSource>`) whose monitoring should be stopped.
-- **`keepRunning`** (optional):  
+- `keepRunning` (optional):  
   A boolean indicating whether to allow existing tasks to continue running. Default is `false`.
-- **`forceStop`** (optional):  
+- `forceStop` (optional):  
   A boolean indicating whether to forcibly stop all ongoing tasks. Default is `false`.
