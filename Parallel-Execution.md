@@ -1,4 +1,4 @@
-Allows for the efficient execution of loops in parallel using multiple threads. This functionality supports both indexed loops (`For`) and collection-based loops (`ForEach`), And monitoring of the `ConcurrentObservableCollection` (`Watch`) enabling improved performance through concurrent work execution.
+Allows for the efficient execution of loops in parallel using multiple threads. This functionality supports indexed loops (`For`), collection-based loops (`ForEach`), and monitoring of the `ConcurrentObservableCollection` (`Watch`).
 
 ## For
 `For` designed to execute a loop in parallel, iterating over a specified range of indices. It can handle different types of collections and provides flexibility with various overloads.
