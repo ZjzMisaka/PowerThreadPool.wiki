@@ -10,6 +10,7 @@
 | Thread Starvation Handling | √ |  |  |  |
 | Work/Default Callback | √ | √ | √ |  |
 | Parallel For/ForEach | √ |  | √ |  |
+| Parallel Watch | √ |  |  |  |
 | Work Priority | √ | √ |  |  |
 | Thread Priority | √ | √ |  | √ |
 | Retry on Error | √ |  |  |  |
