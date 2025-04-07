@@ -187,7 +187,7 @@ powerPool.Fetch<int>(x => x.Result >= 3);
 ```
 
 #### Get results of completed work
-By default, to prevent memory overflow, the thread pool does not store the results of work executions. If you wish to retain the results of completed work, you should set the `WorkOption.ShouldStoreResult` to true, which instructs the thread pool to save the results after work completion.  
+By default, to prevent memory leak, the thread pool does not store the results of work executions. If you wish to retain the results of completed work, you should set the `WorkOption.ShouldStoreResult` to true, which instructs the thread pool to save the results after work completion.  
 
 #### Clear the saved execution results
 There are three ways to clear saved execution results.  
