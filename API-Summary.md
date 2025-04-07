@@ -42,6 +42,7 @@
 |For<TSource>(int start, int end, IList<TSource> source, Action<TSource, int> body, int step = 1, string groupName = null)|Creates a parallel loop that executes iterations from start to end.|Group object|
 |ForEach<TSource>(IEnumerable<TSource> source, Action<TSource> body, string groupName = null)|Creates a parallel loop that executes a specified action for each element in the source collection.|Group object|
 |ForEach<TSource>(IEnumerable<TSource> source, Action<TSource, int> body, string groupName = null)|Creates a parallel loop that executes a specified action for each element in the source collection.|Group object|
+|Start()|Start the pool, but only if PowerPoolOption.StartSuspended is set to true||
 |ClearResultStorage()|Clear result storage||
 |ClearResultStorage(string workID)|Clear result storage||
 |ClearResultStorage(IEnumerable<string> workIDList)|Clear result storage||
