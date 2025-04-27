@@ -43,7 +43,13 @@ bool ClearFailedWorkRecordWhenPoolStart;
 ```csharp
 Func<IStealablePriorityCollection<string>> CustomQueueFactory;
 ```
+**The type of work ID to be used.**
+```csharp
+WorkIDType WorkIDType;
+```
+
 ## Enums
 ```csharp
 enum QueueType { FIFO, LIFO };
+enum WorkIDType { LongIncrement, Guid };
 ```
