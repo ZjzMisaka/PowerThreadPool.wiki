@@ -84,7 +84,7 @@ When the collection changes, all elements within the collection will be extracte
   The action (`Action<TSource>`) to execute for each element in the collection. This function defines the logic to be applied to individual items.
 - `addBackWhenWorkCanceled` (optional):  
   If the work is canceled, the elements will be added back to the collection. Default is `true`.
-- `addBackWorkStopped` (optional):  
+- `addBackWhenWorkStopped` (optional):  
   If the work is stopped, the elements will be added back to the collection. Default is `true`.
 - `addBackWhenWorkFailed` (optional):  
   If an exception occurs, the elements will be added back to the collection. Default is `true`.
