@@ -1,4 +1,4 @@
-## [Home](Home) 
+## [Home](Home) | [DeepWiki](https://deepwiki.com/ZjzMisaka/PowerThreadPool/)
 
 ### Features
 - [Pool Control | Work Control](Work-Control)
