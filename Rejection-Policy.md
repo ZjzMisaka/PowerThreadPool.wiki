@@ -55,7 +55,7 @@ The following rejection policies are supported:
 
 ## Policy Configuration
 
-The rejection strategy is set through the `RejectOption` property of the thread pool options (typically via `PowerPoolOption.RejectOption`).  
+The rejection strategy is set through the `PowerPoolOption.RejectOption` property of the thread pool options.  
 It includes:
 
 - `ThreadQueueLimit` (int):  
