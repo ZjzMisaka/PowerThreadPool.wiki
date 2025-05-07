@@ -9,7 +9,7 @@ The following rejection policies are supported:
 | **AbortPolicy**           | The pool rejects the new work and throws an `WorkRejectedException`.                                   |
 | **CallerRunsPolicy**      | The calling thread runs the work synchronously.                                          |
 | **DiscardPolicy**         | The new work is simply discarded and lost.                                               |
-| **DiscardOldestPolicy**   | The oldest task in the worker queue is discarded to make space for the new task.         |
+| **DiscardOldestPolicy**   | The oldest task in the thread queue is discarded to make space for the new task.         |
 
 ---
 
@@ -45,7 +45,7 @@ The following rejection policies are supported:
 ### 4. DiscardOldestPolicy
 
 - **Behavior:**  
-  The oldest work item in the worker queue is removed (discarded), and the new work is inserted in its place.
+  The oldest work item in the thread queue is removed (discarded), and the new work is inserted in its place.
 - **Typical Use Case:**  
   Useful when newer tasks are more relevant than older ones, such as updating UI state or the latest sensor values.
 - **Effect:**  
@@ -59,7 +59,7 @@ The rejection strategy is set through the `PowerPoolOption.RejectOption` propert
 It includes:
 
 - `ThreadQueueLimit` (int):  
-  The maximum number of queued tasks per worker before the rejection policy is triggered.
+  The maximum number of queued tasks per thread before the rejection policy is triggered.
 - `RejectType` (`AbortPolicy`, `CallerRunsPolicy`, `DiscardPolicy`, `DiscardOldestPolicy`):  
   Specifies which rejection policy to apply.
 
