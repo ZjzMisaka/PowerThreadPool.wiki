@@ -9,6 +9,7 @@
 | Idle Thread Destruction | √ | √ | √ | √ |
 | Thread Starvation Handling | √ |  |  |  |
 | Work/Default Callback | √ | √ | √ |  |
+| Rejection Policy | √ |   |   |  |
 | Parallel For/ForEach | √ |  | √ |  |
 | Parallel Watch | √ |  |  |  |
 | Work Priority | √ | √ |  |  |
