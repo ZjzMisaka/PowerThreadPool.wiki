@@ -48,3 +48,4 @@
 - [TimeoutOption](TimeoutOption)  
 - [RetryOption](RetryOption)  
 - [RunningTimerOption](RunningTimerOption)  
+- [RejectOption](RejectOption)  
