@@ -1,5 +1,5 @@
 ## Properties
-**Thread queue limit.**
+**Thread queue limit.**  
 **If the queue is full, the reject policy will be used.**
 ```csharp
 int ThreadQueueLimit;
