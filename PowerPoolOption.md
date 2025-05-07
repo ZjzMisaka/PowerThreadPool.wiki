@@ -47,6 +47,10 @@ Func<IStealablePriorityCollection<string>> CustomQueueFactory;
 ```csharp
 WorkIDType WorkIDType;
 ```
+**Reject policy.**
+```csharp
+RejectOption RejectOption;
+```
 
 ## Enums
 ```csharp
