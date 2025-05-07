@@ -13,6 +13,7 @@
     - [Idle Thread Scheduled Destruction](DestroyThreadOption)
     - [Thread Starvation Countermeasures (Long-running Work Support)](Thread-Pool-Sizing#thread-starvation)
 - [Work Callback | Default Callback](Callback)
+- [Rejection Policy](Rejection-Policy)
 - [Parallel Execution](Parallel-Execution)
     - [For](Parallel-Execution#For)
     - [ForEach](Parallel-Execution#ForEach)
