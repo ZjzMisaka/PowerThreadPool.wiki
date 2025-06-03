@@ -26,3 +26,7 @@ T Get();
 ```csharp
 T Steal();
 ```
+**Discard the lowest priority item from the collection.**
+```csharp
+T Discard();
+```
