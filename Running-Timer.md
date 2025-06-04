@@ -1,5 +1,3 @@
-# T
-
 After setting [WorkOption.RunningTimerOption](RunningTimerOption), `Action<RunningTimerElapsedEventArgs> Elapsed` will occur when the interval elapses, but only if the thread pool is in the Running state.  
 
 ## RunningTimerElapsedEventArgs
