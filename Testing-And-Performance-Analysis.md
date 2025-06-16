@@ -12,7 +12,7 @@ to ensure robustness and reliability in various scenarios.
 ## Benchmark
 
 ### Sync Report
-Run 50 tasks, each task contains three `await Task.Delay(10);`  
+Run 1,000 tasks, each task performs 100,000 square root calculations  
 ```
 
 BenchmarkDotNet v0.14.0, Windows 11 (10.0.26100.4061)
@@ -29,7 +29,7 @@ Unknown processor
 | TestPowerThreadPool  | 2.842 ms | 0.0061 ms | 0.0057 ms | 39.0625 | 11.7188 | 499.08 KB |
 
 ### Async Report
-Run 1,000 tasks, each task performs 100,000 square root calculations  
+Run 50 tasks, each task contains three `await Task.Delay(10);`  
 ```
 
 BenchmarkDotNet v0.14.0, Windows 11 (10.0.26100.4349)
