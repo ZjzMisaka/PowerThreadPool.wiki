@@ -1,6 +1,7 @@
 ## [Home](Home) | [DeepWiki](https://deepwiki.com/ZjzMisaka/PowerThreadPool/)
 
 ### Features
+- [Sync | Async](Sync-Async)
 - [Pool Control | Work Control](Work-Control)
     - [Stop](Work-Control#pause-resume-stop)
     - [Pause](Work-Control#pause-resume-stop)
