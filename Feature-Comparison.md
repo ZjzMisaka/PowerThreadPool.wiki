@@ -1,5 +1,6 @@
 | Feature | PowerThreadPool | SmartThreadPool | TPL | .NET ThreadPool |
 | --- | --- | --- | --- | --- |
+| Sync/Async | √ |  | √ |  |
 | Stop | √ | √ (NET Framework Only) |  |  |
 | Pause | √ | |  |  |
 | Resume | √ |  |  |  |
