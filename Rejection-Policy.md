@@ -101,3 +101,5 @@ var pool = new PowerPool(options);
 ## Related Events
 
 If a handler is attached, the `WorkRejected` event will be triggered whenever a work item is rejected, regardless of policy. This allows for logging or other custom handling of rejections.
+
+If a work is discarded, the `WorkDiscarded` event will be triggered.
