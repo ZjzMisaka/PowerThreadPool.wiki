@@ -52,6 +52,11 @@ This event is triggered when a work item is rejected.
 ```csharp
 event EventHandler<WorkRejectedEventArgs> WorkRejected;
 ```
+### WorkDiscarded
+This event is triggered when a work item is discarded.  
+```csharp
+event EventHandler<WorkDiscardedEventArgs> WorkDiscarded;
+```
 ### ErrorOccurred
 This event is raised when an error occurs within the thread pool or during the execution of a work item. It provides details about the error.  
 ```csharp
