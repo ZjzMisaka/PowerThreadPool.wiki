@@ -18,6 +18,7 @@ powerPool.QueueWorkItemAsync(async () =>
 });
 ```
 PowerThreadPool integrates asynchronous tasks into the unified management system of the thread pool, including scheduling, waiting, grouping, result collection, cancellation, pausing, resuming, and exception handling. This greatly simplifies the complexity of multithreading and asynchronous scenarios in .NET, allowing developers to focus on business logic without worrying about async details.  
+
 All features available to synchronous tasks are also fully supported for asynchronous tasks. PowerThreadPool’s unified management of asynchronous tasks does not sacrifice the essential characteristics of asynchrony; instead, it brings their scheduling and lifecycle under unified thread pool management, achieving "unified entry and control." However, under this unified management, the "thread-independence" of async tasks is preserved—they will not be executed synchronously nor forcibly placed into thread pool threads.  
 
 ### Mixed Execution
