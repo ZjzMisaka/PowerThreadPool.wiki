@@ -5,21 +5,21 @@
 |PauseIfRequested()|Call this function inside the work logic where you want to pause when user call Pause(...)|-|
 |StopIfRequested(Func<bool> beforeStop = null)|Call this function inside the work logic where you want to stop when user call Stop(...)<br>To exit the logic, the function will throw a PowerThreadPool.Exceptions.WorkStopException. Do not catch it.<br>If you do not want to exit the logic in this way (for example, if you have some unmanaged resources that need to be released before exiting), it is recommended to use CheckIfRequestedStop.|-|
 |CheckIfRequestedStop()|Call this function inside the work logic where you want to check if requested stop (if user call Stop(...))<br>When returning true, you can perform some pre operations (such as releasing unmanaged resources) and then safely exit the logic.|Requested stop or not|
-|Wait()|Blocks the calling thread until all of the works terminates.|-|
-|Wait(string id)|Blocks the calling thread until the work terminates.|Return false if the work isn't running|
-|Wait(IEnumerable<string> idList)|Blocks the calling thread until the work terminates.|Return a list of ID for work that doesn't running|
-|WaitAsync()|Blocks the calling thread until all of the works terminates.|Task|
-|WaitAsync(string id)|Blocks the calling thread until the work terminates.|(Task) Return false if the work isn't running|
-|WaitAsync(IEnumerable<string> idList)|Blocks the calling thread until the work terminates.|(Task) Return a list of ID for work that doesn't running|
-|Fetch<TResult>(string id, bool removeAfterFetch = false)|Fetch the work result.|Work result|
-|Fetch(string id, bool removeAfterFetch = false)|Fetch the work result.|Work result|
-|Fetch<TResult>(IEnumerable<string> idList, bool removeAfterFetch = false)|Fetch the work result.|Work result|
-|Fetch(IEnumerable<string> idList, bool removeAfterFetch = false)|Fetch the work result.|Work result|
-|Fetch<TResult>(Func<ExecuteResult<TResult>, bool> predicate, bool removeAfterFetch = false)|Fetch the work result.|Return a list of work result|
-|FetchAsync<TResult>(string id, bool removeAfterFetch = false)|Fetch the work result.|(Task) Work result|
-|FetchAsync(string id, bool removeAfterFetch = false)|Fetch the work result.|(Task) Work result|
-|FetchAsync<TResult>(IEnumerable<string> idList, bool removeAfterFetch = false)|Fetch the work result.|(Task) Work result|
-|FetchAsync(IEnumerable<string> idList, bool removeAfterFetch = false)|Fetch the work result.|(Task) Work result|
+|Wait(bool helpWhileWaiting = false)|Blocks the calling thread until all of the works terminates.|-|
+|Wait(string id, bool helpWhileWaiting = false)|Blocks the calling thread until the work terminates.|Return false if the work isn't running|
+|Wait(IEnumerable<string> idList, bool helpWhileWaiting = false)|Blocks the calling thread until the work terminates.|Return a list of ID for work that doesn't running|
+|WaitAsync(bool helpWhileWaiting = false)|Blocks the calling thread until all of the works terminates.|Task|
+|WaitAsync(string id, bool helpWhileWaiting = false)|Blocks the calling thread until the work terminates.|(Task) Return false if the work isn't running|
+|WaitAsync(IEnumerable<string> idList, bool helpWhileWaiting = false)|Blocks the calling thread until the work terminates.|(Task) Return a list of ID for work that doesn't running|
+|Fetch<TResult>(string id, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Work result|
+|Fetch(string id, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Work result|
+|Fetch<TResult>(IEnumerable<string> idList, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Work result|
+|Fetch(IEnumerable<string> idList, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Work result|
+|Fetch<TResult>(Func<ExecuteResult<TResult>, bool> predicate, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Return a list of work result|
+|FetchAsync<TResult>(string id, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|(Task) Work result|
+|FetchAsync(string id, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|(Task) Work result|
+|FetchAsync<TResult>(IEnumerable<string> idList, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|(Task) Work result|
+|FetchAsync(IEnumerable<string> idList, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|(Task) Work result|
 |Stop(bool forceStop = false)|Stop all works. If forceStop is true, Thread.Interrupt() will be called.|Return false if no thread running|
 |Stop(string id, bool forceStop = false)|Stop work by id. If forceStop is true, Thread.Interrupt() will be called.|Return false if the work does not exist or has been done|
 |Stop(IEnumerable<string> idList, bool forceStop = false)|Stop works by id list. If forceStop is true, Thread.Interrupt() will be called.|Return a list of ID for work that either doesn't exist or hasn't been done|
