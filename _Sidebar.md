@@ -10,6 +10,7 @@
     - [Wait](Work-Control#wait)
     - [Fetch](Work-Control#fetch)
     - [Cancel](Work-Control#cancel)
+- [Divide And Conquer](Divide-And-Conquer)
 - [Thread Pool Sizing](Thread-Pool-Sizing)
     - [Idle Thread Scheduled Destruction](DestroyThreadOption)
     - [Thread Starvation Countermeasures (Long-running Work Support)](Thread-Pool-Sizing#thread-starvation)
