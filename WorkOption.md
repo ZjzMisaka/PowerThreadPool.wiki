@@ -43,3 +43,12 @@ RetryOption RetryOption;
 ```csharp
 bool StorageResult;
 ```
+**Indicates whether the work should be placed in the local worker's queue if possible.**
+```csharp
+WorkPlacementPolicy WorkPlacementPolicy;
+```
+
+## Enums
+```csharp
+enum WorkPlacementPolicy { PreferLocalWorker, PreferIdleThenLocal, PreferIdleThenLeastLoaded };
+```
