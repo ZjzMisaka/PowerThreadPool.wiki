@@ -27,13 +27,13 @@ The group object has the following functions for group control, similar to the [
 |---|---|---|
 |Add(string workID)|Add work to group.|Returns false if the work does not exist. <br />Modifies WorkOption.Group.|
 |Remove(string workID)|Remove work from group.|Returns false if work does not exist, or if the work does not belong to the group|
-|Wait()|Wait until all the work belonging to the group is done.||
-|WaitAsync()|Wait until all the work belonging to the group is done.||
-|Fetch<TResult>(bool removeAfterFetch = false)|Fetch the work result.|Return a list of work result|
-|Fetch(bool removeAfterFetch = false)|Fetch the work result.|Return a list of work result|
-|Fetch<TResult>(Func<ExecuteResult<TResult>, bool> predicate, bool removeAfterFetch = false)|Fetch the work result.|Return a list of work result|
-|FetchAsync<TResult>(bool removeAfterFetch = false)|Fetch the work result.|Return a list of work result|
-|FetchAsync(bool removeAfterFetch = false)|Fetch the work result.|Return a list of work result|
+|Wait(bool helpWhileWaiting = false)|Wait until all the work belonging to the group is done.||
+|WaitAsync(bool helpWhileWaiting = false)|Wait until all the work belonging to the group is done.||
+|Fetch<TResult>(bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Return a list of work result|
+|Fetch(bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Return a list of work result|
+|Fetch<TResult>(Func<ExecuteResult<TResult>, bool> predicate, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Return a list of work result|
+|FetchAsync<TResult>(bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Return a list of work result|
+|FetchAsync(bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Return a list of work result|
 |Stop(bool forceStop = false)|Stop all the work belonging to the group.|Return false if no thread running|
 |Pause()|Pause all the work belonging to the group.|Return a list of IDs for work that doesn't exist|
 |Resume()|Resume all the work belonging to the group.|Return a list of IDs for work that doesn't exist|
