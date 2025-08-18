@@ -59,7 +59,7 @@ var options = new PowerPoolOption
 
 ## Help while waiting: helpWhileWaiting
 
-When a caller is blocked waiting for results, they can "help" the pool progress by executing available work. This reduces idle time and minimizes overhead.
+When a caller is blocked waiting, they can "help" the pool progress by executing available work. This reduces idle time and minimizes overhead.
 
 Places to use it:
 - PowerPool.Wait(helpWhileWaiting: true)
