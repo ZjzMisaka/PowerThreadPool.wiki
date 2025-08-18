@@ -51,6 +51,10 @@ WorkIDType WorkIDType;
 ```csharp
 RejectOption RejectOption;
 ```
+**If true, the thread pool will only steal one work at a time.**
+```csharp
+boolStealOneWorkOnly;
+```
 
 ## Enums
 ```csharp
