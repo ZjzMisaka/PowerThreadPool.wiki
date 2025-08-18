@@ -7,6 +7,7 @@
 | Fetch | √ |  |  |  |
 | Cancel | √ | √ | √ |  |
 | Wait | √ | √ | √ |  |
+| Divide And Conquer | √ |  |  |  |
 | Idle Thread Destruction | √ | √ | √ | √ |
 | Thread Starvation Handling | √ |  |  |  |
 | Work/Default Callback | √ | √ | √ |  |
