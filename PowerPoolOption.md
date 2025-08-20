@@ -53,7 +53,7 @@ RejectOption RejectOption;
 ```
 **If true, the thread pool will only steal one work at a time.**
 ```csharp
-boolStealOneWorkOnly;
+bool StealOneWorkOnly;
 ```
 
 ## Enums
