@@ -21,7 +21,7 @@ void Set(T item, int priority);
 ```csharp
 T Get();
 ```
-**Steals and removes the lowest priority item from the collection.**  
+**Steals and removes the highest priority item from the collection.**  
 **This method is typically called by other threads to steal work from the owner thread.**  
 ```csharp
 T Steal();
