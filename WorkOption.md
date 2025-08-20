@@ -41,7 +41,7 @@ RetryOption RetryOption;
 ```
 **Should storage the work result.**
 ```csharp
-bool StorageResult;
+bool ShouldStoreResult;
 ```
 **Indicates whether the work should be placed in the local worker's queue if possible.**
 ```csharp
