@@ -9,11 +9,11 @@ DestroyThreadOption DestroyThreadOption;
 ```
 **The total maximum amount of time that all works in the thread pool are permitted to run collectively before they are terminated.**
 ```csharp
-TimeoutOption Timeout;
+TimeoutOption TimeoutOption;
 ```
 **The default maximum amount of time a work in the pool is allowed to run before it is terminated.**
 ```csharp
-TimeoutOption DefaultWorkTimeout;
+TimeoutOption DefaultWorkTimeoutOption;
 ```
 **After setting, it will be triggered regularly when the pool is in the running state.**
 ```csharp
