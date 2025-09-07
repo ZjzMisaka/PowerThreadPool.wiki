@@ -11,23 +11,37 @@
 
 A comprehensive and efficient lock-free thread pool with granular work control, flexible concurrency, robust error handling, and easy work management for both sync and async workloads.  
 
+## Pack
+```ps1
+powershell -File build.ps1 -Version {Version}
+```
+
 ## Installation
 If you want to include PowerThreadPool in your project, you can [install it directly from NuGet](https://www.nuget.org/packages/PowerThreadPool/).  
 Support: Net40+ | Net5.0+ | netstandard2.0+  
 
 ## Getting started
-### Simple example: run a work
+### Out-of-the-box: Run a simple work
+PowerThreadPool is designed to be out-of-the-box. For simple works, you can get started without any complex configuration.  
 ```csharp
 PowerPool powerPool = new PowerPool();
+// Sync
 powerPool.QueueWorkItem(() => 
 {
     // Do something
+});
+// Async
+powerPool.QueueWorkItemAsync(async () =>
+{
+    // Do something
+    // await ...;
 });
 ```
 
 ### With callback
 ```csharp
 PowerPool powerPool = new PowerPool(new PowerPoolOption() { /* Some options */ });
+// Sync
 powerPool.QueueWorkItem(() => 
 {
     // Do something
@@ -36,15 +50,34 @@ powerPool.QueueWorkItem(() =>
 {
     // Callback of the work
 });
+// Async
+powerPool.QueueWorkItemAsync(async () =>
+{
+    // Do something
+    // await ...;
+}, (res) =>
+{
+    // Callback of the work
+});
 ```
 
 ### With option
 ```csharp
 PowerPool powerPool = new PowerPool(new PowerPoolOption() { /* Some options */ });
+// Sync
 powerPool.QueueWorkItem(() => 
 {
     // Do something
     return result;
+}, new WorkOption()
+{
+    // Some options
+});
+// Async
+powerPool.QueueWorkItemAsync(async () =>
+{
+    // Do something
+    // await ...;
 }, new WorkOption()
 {
     // Some options
@@ -59,9 +92,14 @@ string QueueWorkItem(Action<object[]> action, object[] param, *);
 string QueueWorkItem<T1, ..., TResult>(Func<T1, ..., TResult> function, T1 param1, ..., *);
 string QueueWorkItem<TResult>(Func<TResult> function, *);
 string QueueWorkItem<TResult>(Func<object[], TResult> function, object[] param, *);
+string QueueWorkItemAsync(Func<Task> asyncFunc, *);
+string QueueWorkItemAsync<TResult>(Func<Task<TResult>> asyncFunc, *);
+string QueueWorkItemAsync(Func<Task> asyncFunc, out Task task, *);
+string QueueWorkItemAsync<TResult>(Func<Task<TResult>> asyncFunc, out Task<ExecuteResult<TResult>> task, *);
 ```
 - Asterisk (*) denotes an optional parameter, either a WorkOption or a delegate (`Action<ExecuteResult<object>>` or `Action<ExecuteResult<TResult>>`), depending on whether the first parameter is an Action or a Func. 
 - In places where you see ellipses (...), you can provide up to five generic type parameters. 
 
 ## More
-[Testing And Performance Analysis](Testing-And-Performance-Analysis) | [Feature Comparison](Feature-Comparison)
+[Testing And Performance Analysis](Testing-And-Performance-Analysis) | [Feature Comparison](Feature-Comparison)  
+**Get involved**: [Join our growing community](https://github.com/ZjzMisaka/PowerThreadPool/discussions/258)  
