@@ -9,7 +9,7 @@
 [![Codecov](https://img.shields.io/codecov/c/github/ZjzMisaka/PowerThreadPool?style=for-the-badge)](https://app.codecov.io/gh/ZjzMisaka/PowerThreadPool)
 [![CodeFactor](https://www.codefactor.io/repository/github/zjzmisaka/powerthreadpool/badge?style=for-the-badge)](https://www.codefactor.io/repository/github/zjzmisaka/powerthreadpool)
 
-A comprehensive and efficient low-contention thread pool with granular work control, flexible concurrency, robust error handling, and easy work management for both sync and async workloads.  
+A comprehensive and efficient low-contention thread pool for easily managing both sync and async workloads. It provides granular work control, flexible concurrency, and robust error handling.  
 
 ## Pack
 ```ps1
@@ -22,7 +22,7 @@ Support: Net40+ | Net5.0+ | netstandard2.0+
 
 ## Getting started
 ### Out-of-the-box: Run a simple work
-PowerThreadPool is designed to be out-of-the-box. For simple works, you can get started without any complex configuration.  
+PTP is designed to be out-of-the-box. For simple works, you can get started without any complex configuration.  
 ```csharp
 PowerPool powerPool = new PowerPool();
 // Sync
