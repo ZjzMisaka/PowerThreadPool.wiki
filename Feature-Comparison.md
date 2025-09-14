@@ -26,4 +26,3 @@
 | FIFO/LIFO Queue | √ | √ |  |  |
 | Custom Queue Type | √ |  |  |  |
 | Work Stealing | √ |  | √ | √ (Net40+) |
-| Lock-Free Algorithm | √ |  |  |  |
