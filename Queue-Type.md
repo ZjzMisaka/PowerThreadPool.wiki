@@ -10,7 +10,7 @@ powerPool.PowerPoolOption = new PowerPoolOption()
 
 ## Custom
 If PowerPoolOption.CustomQueueFactory is set, regardless of whether QueueType is set or not, PowerThreadPool will use instances of the custom queue type to manage work items.   
-The custom queue type must inherit from the `IStealablePriorityCollection<string>` interface, which includes three methods.  
+The custom queue type must inherit from the `IStealablePriorityCollection<WorkItemBase>` interface, which includes three methods.  
 ### Functions
 **Sets an item with a specified priority in the collection.**  
 ```csharp
