@@ -39,7 +39,7 @@ bool ClearResultStorageWhenPoolStart;
 ```csharp
 bool ClearFailedWorkRecordWhenPoolStart;
 ```
-**A factory function that creates instances of `IStealablePriorityCollection<T>` of type `string`.**
+**A factory function that creates instances of `IStealablePriorityCollection<T>` of type `WorkItemBase`.**
 ```csharp
 Func<IStealablePriorityCollection<WorkItemBase>> CustomQueueFactory;
 ```
