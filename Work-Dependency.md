@@ -1,11 +1,11 @@
 If WorkOption.Dependents is set, the work will not start until all dependent works have completed execution.  
 
 ```csharp
-string id0 = powerPool.QueueWorkItem(() =>
+WorkID id0 = powerPool.QueueWorkItem(() =>
 {
     //Do something
 });
-string id1 = powerPool.QueueWorkItem(() =>
+WorkID id1 = powerPool.QueueWorkItem(() =>
 {
     //Do something
 });
@@ -16,7 +16,7 @@ powerPool.QueueWorkItem(() =>
 },
 new WorkOption()
 {
-    Dependents = new ConcurrentSet<string>() { id0, id1 }
+    Dependents = new ConcurrentSet<WorkID>() { id0, id1 }
 });
 ```
 
