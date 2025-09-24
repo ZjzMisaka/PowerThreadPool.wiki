@@ -26,7 +26,7 @@ Insert a check point into the work logic to see if a stop has been requested by 
 ```csharp
 PowerPool powerPool = new PowerPool();
 
-string id0 = powerPool.QueueWorkItem(() =>
+WorkID id0 = powerPool.QueueWorkItem(() =>
 {
     while (true)
     {
@@ -45,7 +45,7 @@ powerPool.Stop();
 powerPool.Wait();
 ExecuteResult<bool> result = await resultTask;
 
-string id1 = powerPool.QueueWorkItem(() =>
+WorkID id1 = powerPool.QueueWorkItem(() =>
 {
     while (true)
     {
@@ -79,7 +79,7 @@ When returning true, you can perform some pre operations (such as releasing unma
 Stopping the work in this manner will not trigger the `WorkStopped` event, but will instead be regarded as the work having been completed normally.
 
 ```csharp
-string workID = powerPool.QueueWorkItem(() =>
+WorkID workID = powerPool.QueueWorkItem(() =>
 {
     while (true)
     {
@@ -90,7 +90,7 @@ string workID = powerPool.QueueWorkItem(() =>
 });
 ```
 ```csharp
-string workID = powerPool.QueueWorkItem(() =>
+WorkID workID = powerPool.QueueWorkItem(() =>
 {
     while (true)
     {
@@ -112,7 +112,7 @@ string workID = powerPool.QueueWorkItem(() =>
 });
 ```
 ```csharp
-string workID = powerPool.QueueWorkItem(() =>
+WorkID workID = powerPool.QueueWorkItem(() =>
 {
     while (true)
     {
@@ -143,7 +143,7 @@ Although this approach is safer than Thread.Abort, from the perspective of the b
 The threads stopped in this way will be destroyed and not preserved.  
 
 ```csharp
-string workID = powerPool.QueueWorkItem(() =>
+WorkID workID = powerPool.QueueWorkItem(() =>
 {
     while (true)
     {
