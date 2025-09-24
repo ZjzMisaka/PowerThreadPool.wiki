@@ -23,7 +23,7 @@ int WaitingWorkCount;
 [Get only]  
 **ID list of waiting works**
 ```csharp
-IEnumerable<string> WaitingWorkList;
+IEnumerable<WorkID> WaitingWorkList;
 ```
 [Get only]  
 **Failed work count**  
@@ -35,7 +35,7 @@ int FailedWorkCount;
 **ID list of failed works**  
 Will be cleared when the thread pool starts again
 ```csharp
-IEnumerable<string> FailedWorkList;
+IEnumerable<WorkID> FailedWorkList;
 ```
 [Get only]  
 **Running worker count**
