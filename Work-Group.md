@@ -34,7 +34,8 @@ The group object has the following functions for group control, similar to the [
 |Fetch<TResult>(Func<ExecuteResult<TResult>, bool> predicate, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Return a list of work result|
 |FetchAsync<TResult>(bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Return a list of work result|
 |FetchAsync(bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Return a list of work result|
-|Stop(bool forceStop = false)|Stop all the work belonging to the group.|Return false if no thread running|
+|Stop()|Stop all the work belonging to the group.|Return false if no thread running|
+|ForceStop()|Force stop all the work belonging to the group.|Return false if no thread running|
 |Pause()|Pause all the work belonging to the group.|Return a list of IDs for work that doesn't exist|
 |Resume()|Resume all the work belonging to the group.|Return a list of IDs for work that doesn't exist|
 |Cancel()|Cancel all the work belonging to the group.|Return a list of IDs for work that doesn't exist|
