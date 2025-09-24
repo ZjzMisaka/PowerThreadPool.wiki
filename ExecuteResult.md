@@ -1,7 +1,7 @@
 ## Properties
 [Get only] **Work id.**
 ```csharp
-string ID;
+WorkID ID;
 ```
 [Get only] **Result of the work.**
 ```csharp
