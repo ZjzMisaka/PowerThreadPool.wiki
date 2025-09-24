@@ -39,7 +39,7 @@ var opt = new WorkOption<long>
     WorkPlacementPolicy = WorkPlacementPolicy.PreferLocalWorker
 };
 
-string id = pool.QueueWorkItem<long>(() => /* compute */, opt);
+WorkID id = pool.QueueWorkItem<long>(() => /* compute */, opt);
 ```
 
 - In recursive methods running inside pool workers, PreferLocalWorker commonly yields the best performance and locality.
@@ -65,7 +65,7 @@ Places to use it:
 - PowerPool.Wait(helpWhileWaiting: true)
 - Work.Wait(helpWhileWaiting: true)
 - Fetch<TResult>(id, removeAfterFetch: ..., helpWhileWaiting: true)
-- Fetch<TResult>(IEnumerable<string>, ...)
+- Fetch<TResult>(IEnumerable<WorkID>, ...)
 - Group.Wait(helpWhileWaiting: true)
 - Group.Fetch(..., helpWhileWaiting: true)
 
@@ -101,7 +101,7 @@ long Solve(int l, int r)
     };
 
     // Enqueue one side
-    string rightId = pool.QueueWorkItem(() => Solve(m + 1, r), opt);
+    WorkID rightId = pool.QueueWorkItem(() => Solve(m + 1, r), opt);
 
     // Compute the other side inline
     long left = Solve(l, m);
@@ -115,7 +115,7 @@ long Solve(int l, int r)
 
 ### Fully in-pool: top-level work enqueues recursion and the main thread waits with help
 ```csharp
-string rootId = pool.QueueWorkItem<long>(() => Solve(0, n - 1), new WorkOption<long>
+WorkID rootId = pool.QueueWorkItem<long>(() => Solve(0, n - 1), new WorkOption<long>
 {
     ShouldStoreResult = true,
     WorkPlacementPolicy = WorkPlacementPolicy.PreferIdleThenLocal
@@ -148,7 +148,7 @@ var opt = new WorkOption<long>
     WorkPlacementPolicy = WorkPlacementPolicy.PreferLocalWorker
 };
 
-string id = pool.QueueWorkItem<long>(() => /* subproblem */, opt);
+WorkID id = pool.QueueWorkItem<long>(() => /* subproblem */, opt);
 
 // Later
 var grp = pool.GetGroup(groupName);
