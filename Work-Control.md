@@ -6,7 +6,9 @@ Pause the pool or works, `work id(s)` can be used as a parameter.
 **Resume(...)**  
 Resume the pool or works, `work id(s)` can be used as a parameter.  
 **Stop(...)**  
-Stop the pool or works, `work id(s)` and `force stop flag` can be used as parameters.  
+Stop the pool or works, `work id(s)` can be used as parameters.  
+**ForceStop(...)**  
+Force stop the pool or works, `work id(s)` can be used as parameters.  
 **Wait\[Async\](...)**  
 Block and wait for the pool or works to complete, `work id(s)`, `help while waiting flag` can be used as a parameter.  
 **Fetch\[Async\](...)**  
@@ -136,7 +138,7 @@ powerPool.Stop(workIDList);
 ```
 
 #### Force Stop
-When the `Stop` function accepts a boolean argument (i.e., forceStop) as true, it can stop the thread even if `StopIfRequested(...)` is not inserted into the work logic, because the `Thread.Interrupt()` will be called. The thread pool will immediately terminate the thread after catching a ThreadInterruptedException.  
+When the `ForceStop` function accepts a boolean argument (i.e., forceStop) as true, it can stop the thread even if `StopIfRequested(...)` is not inserted into the work logic, because the `Thread.Interrupt()` will be called. The thread pool will immediately terminate the thread after catching a ThreadInterruptedException.  
 Although this approach is safer than Thread.Abort, from the perspective of the business logic, it can still potentially lead to unpredictable results and cannot guarantee the time consumption of exiting the thread, therefore you should **avoid using force stop** as much as possible.  
 The threads stopped in this way will be destroyed and not preserved.  
 
@@ -150,9 +152,9 @@ string workID = powerPool.QueueWorkItem(() =>
 });
 ```
 ```csharp
-powerPool.Stop(true);
-powerPool.Stop(workID, true);
-powerPool.Stop(workIDList, true);
+powerPool.ForceStop();
+powerPool.ForceStop(workID);
+powerPool.ForceStop(workIDList);
 ```
 
 ### Wait
