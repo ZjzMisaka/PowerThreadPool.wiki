@@ -29,7 +29,7 @@ bool IsBackground;
 ```
 **A set of works that this work depends on. This work will not start until all dependent works have completed execution.**
 ```csharp
-ConcurrentSet<string> Dependents;
+ConcurrentSet<WorkID> Dependents;
 ```
 **Is [long running work](Thread-Pool-Sizing#thread-starvation).**
 ```csharp
