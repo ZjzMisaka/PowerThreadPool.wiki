@@ -25,8 +25,8 @@ string Name;
 The group object has the following functions for group control, similar to the [pool and work control](Work-Control).  
 |name|summary|result|
 |---|---|---|
-|Add(string workID)|Add work to group.|Returns false if the work does not exist. <br />Modifies WorkOption.Group.|
-|Remove(string workID)|Remove work from group.|Returns false if work does not exist, or if the work does not belong to the group|
+|Add(WorkID workID)|Add work to group.|Returns false if the work does not exist. <br />Modifies WorkOption.Group.|
+|Remove(WorkID workID)|Remove work from group.|Returns false if work does not exist, or if the work does not belong to the group|
 |Wait(bool helpWhileWaiting = false)|Wait until all the work belonging to the group is done.||
 |WaitAsync(bool helpWhileWaiting = false)|Wait until all the work belonging to the group is done.||
 |Fetch<TResult>(bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Return a list of work result|
