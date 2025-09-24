@@ -20,9 +20,12 @@
 |FetchAsync(string id, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|(Task) Work result|
 |FetchAsync<TResult>(IEnumerable<string> idList, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|(Task) Work result|
 |FetchAsync(IEnumerable<string> idList, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|(Task) Work result|
-|Stop(bool forceStop = false)|Stop all works. If forceStop is true, Thread.Interrupt() will be called.|Return false if no thread running|
-|Stop(string id, bool forceStop = false)|Stop work by id. If forceStop is true, Thread.Interrupt() will be called.|Return false if the work does not exist or has been done|
-|Stop(IEnumerable<string> idList, bool forceStop = false)|Stop works by id list. If forceStop is true, Thread.Interrupt() will be called.|Return a list of ID for work that either doesn't exist or hasn't been done|
+|Stop()|Stop all works.|Return false if no thread running|
+|ForceStop()|Force stop all works. Thread.Interrupt() will be called.|Return false if no thread running|
+|Stop(string id)|Stop work by id. |Return false if the work does not exist or has been done|
+|ForceStop(string id)|Force stop work by id. Thread.Interrupt() will be called.|Return false if the work does not exist or has been done|
+|Stop(IEnumerable<string> idList)|Stop works by id list. |Return a list of ID for work that either doesn't exist or hasn't been done|
+|ForceStop(IEnumerable<string> idList)|Stop works by id list. Thread.Interrupt() will be called.|Return a list of ID for work that either doesn't exist or hasn't been done|
 |Pause()|Pause all threads|-|
 |Pause(string id)|Pause thread by id|If the work id exists|
 |Pause(IEnumerable<string> idList)|Pause threads by id list|Return a list of IDs for work that doesn't exist|
