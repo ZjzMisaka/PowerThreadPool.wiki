@@ -41,7 +41,7 @@ bool ClearFailedWorkRecordWhenPoolStart;
 ```
 **A factory function that creates instances of `IStealablePriorityCollection<T>` of type `string`.**
 ```csharp
-Func<IStealablePriorityCollection<string>> CustomQueueFactory;
+Func<IStealablePriorityCollection<WorkItemBase>> CustomQueueFactory;
 ```
 **The type of work ID to be used.**
 ```csharp
