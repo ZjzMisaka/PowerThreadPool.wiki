@@ -55,6 +55,10 @@ RejectOption RejectOption;
 ```csharp
 bool StealOneWorkOnly;
 ```
+**Indicates whether collection of usage metrics is enabled, including counts and durations.**
+```csharp
+bool EnableStatisticsCollection;
+```
 
 ## Enums
 ```csharp
