@@ -98,14 +98,14 @@ When the collection changes, all elements within the collection will be extracte
 `StopWatching` stops monitoring an observable collection for changes. This method is useful when you no longer need to process updates to a collection or when the associated tasks should be halted.
 
 ### Overloads
-1. `StopWatching<TSource>(ConcurrentObservableCollection<TSource> source, bool keepRunning = false)`
+1. `StopWatching<TSource>(ConcurrentObservableCollection<TSource> source, bool keepRunning = false)`  
     Stops watching the observable collection for changes.
     ```csharp
     // After watching
     powerPool.StopWatching(collection);
     ```
 
-2. `ForceStopWatching<TSource>(ConcurrentObservableCollection<TSource> source, bool keepRunning = false)`
+2. `ForceStopWatching<TSource>(ConcurrentObservableCollection<TSource> source, bool keepRunning = false)`  
     Force stops watching the observable collection for changes.
     ```csharp
     // After watching
