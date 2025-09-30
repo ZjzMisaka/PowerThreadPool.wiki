@@ -11,9 +11,9 @@ TResult Result;
 ```csharp
 Status Status;
 ```
-[Get only] **Is result not found.**
+[Get only] **Is result found.**
 ```csharp
-bool IsNotFound;
+bool IsFound;
 ```
 [Get only] **If failed, the exception will be stored here.**
 ```csharp
