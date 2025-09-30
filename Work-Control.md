@@ -12,7 +12,7 @@ Force stop the pool or works, `work id(s)` can be used as parameters.
 **Wait\[Async\](...)**  
 Block and wait for the pool or works to complete, `work id(s)`, `help while waiting flag` can be used as a parameter.  
 **Fetch\[Async\](...)**  
-Block and get the result of work, `work id(s)` or `predicate function` and `remove result from storage after fetch flag` can be used as parameters.  
+Block and get the result of work, `work id(s)` or `predicate function` and `remove result from storage after fetch flag`, `help while waiting flag` can be used as parameters.  
 **Cancel(...)**  
 Cancel the works which hasn't been started, `work id(s)` can be used as a parameter.  
 **PauseIfRequested()**  
