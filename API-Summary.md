@@ -16,10 +16,10 @@
 |Fetch<TResult>(IEnumerable<WorkID> idList, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Work result|
 |Fetch(IEnumerable<WorkID> idList, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Work result|
 |Fetch<TResult>(Func<ExecuteResult<TResult>, bool> predicate, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Return a list of work result|
-|FetchAsync<TResult>(WorkID id, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|(Task) Work result|
-|FetchAsync(WorkID id, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|(Task) Work result|
-|FetchAsync<TResult>(IEnumerable<WorkID> idList, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|(Task) Work result|
-|FetchAsync(IEnumerable<WorkID> idList, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|(Task) Work result|
+|FetchAsync<TResult>(WorkID id, bool removeAfterFetch = false)|Fetch the work result.|(Task) Work result|
+|FetchAsync(WorkID id, bool removeAfterFetch = false)|Fetch the work result.|(Task) Work result|
+|FetchAsync<TResult>(IEnumerable<WorkID> idList, bool removeAfterFetch = false)|Fetch the work result.|(Task) Work result|
+|FetchAsync(IEnumerable<WorkID> idList, bool removeAfterFetch = false)|Fetch the work result.|(Task) Work result|
 |Stop()|Stop all works.|Return false if no thread running|
 |ForceStop()|Force stop all works. Thread.Interrupt() will be called.|Return false if no thread running|
 |Stop(WorkID id)|Stop work by id. |Return false if the work does not exist or has been done|
