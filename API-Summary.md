@@ -6,20 +6,34 @@
 |StopIfRequested(Func<bool> beforeStop = null)|Call this function inside the work logic where you want to stop when user call Stop(...)<br>To exit the logic, the function will throw a PowerThreadPool.Exceptions.WorkStopException. Do not catch it.<br>If you do not want to exit the logic in this way (for example, if you have some unmanaged resources that need to be released before exiting), it is recommended to use CheckIfRequestedStop.|-|
 |CheckIfRequestedStop()|Call this function inside the work logic where you want to check if requested stop (if user call Stop(...))<br>When returning true, you can perform some pre operations (such as releasing unmanaged resources) and then safely exit the logic.|Requested stop or not|
 |Wait(bool helpWhileWaiting = false)|Blocks the calling thread until all of the works terminates.|-|
+|Wait(CancellationToken cancellationToken, bool helpWhileWaiting = false)|Blocks the calling thread until all of the works terminates.|-|
 |Wait(WorkID id, bool helpWhileWaiting = false)|Blocks the calling thread until the work terminates.|Return false if the work isn't running|
+|Wait(WorkID id, CancellationToken cancellationToken, bool helpWhileWaiting = false)|Blocks the calling thread until the work terminates.|Return false if the work isn't running|
 |Wait(IEnumerable<WorkID> idList, bool helpWhileWaiting = false)|Blocks the calling thread until the work terminates.|Return a list of ID for work that doesn't running|
+|Wait(IEnumerable<WorkID> idList, CancellationToken cancellationToken, bool helpWhileWaiting = false)|Blocks the calling thread until the work terminates.|Return a list of ID for work that doesn't running|
 |WaitAsync(bool helpWhileWaiting = false)|Blocks the calling thread until all of the works terminates.|Task|
+|WaitAsync(CancellationToken cancellationToken, bool helpWhileWaiting = false)|Blocks the calling thread until all of the works terminates.|Task|
 |WaitAsync(WorkID id, bool helpWhileWaiting = false)|Blocks the calling thread until the work terminates.|(Task) Return false if the work isn't running|
+|WaitAsync(WorkID id, CancellationToken cancellationToken, bool helpWhileWaiting = false)|Blocks the calling thread until the work terminates.|(Task) Return false if the work isn't running|
 |WaitAsync(IEnumerable<WorkID> idList, bool helpWhileWaiting = false)|Blocks the calling thread until the work terminates.|(Task) Return a list of ID for work that doesn't running|
+|WaitAsync(IEnumerable<WorkID> idList, CancellationToken cancellationToken, bool helpWhileWaiting = false)|Blocks the calling thread until the work terminates.|(Task) Return a list of ID for work that doesn't running|
 |Fetch<TResult>(WorkID id, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Work result|
+|Fetch<TResult>(WorkID id, CancellationToken cancellationToken, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Work result|
 |Fetch(WorkID id, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Work result|
+|Fetch(WorkID id, CancellationToken cancellationToken, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Work result|
 |Fetch<TResult>(IEnumerable<WorkID> idList, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Work result|
+|Fetch<TResult>(IEnumerable<WorkID> idList, CancellationToken cancellationToken, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Work result|
 |Fetch(IEnumerable<WorkID> idList, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Work result|
+|Fetch(IEnumerable<WorkID> idList, CancellationToken cancellationToken, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Work result|
 |Fetch<TResult>(Func<ExecuteResult<TResult>, bool> predicate, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Return a list of work result|
 |FetchAsync<TResult>(WorkID id, bool removeAfterFetch = false)|Fetch the work result.|(Task) Work result|
+|FetchAsync<TResult>(WorkID id, CancellationToken cancellationToken, bool removeAfterFetch = false)|Fetch the work result.|(Task) Work result|
 |FetchAsync(WorkID id, bool removeAfterFetch = false)|Fetch the work result.|(Task) Work result|
+|FetchAsync(WorkID id, CancellationToken cancellationToken, bool removeAfterFetch = false)|Fetch the work result.|(Task) Work result|
 |FetchAsync<TResult>(IEnumerable<WorkID> idList, bool removeAfterFetch = false)|Fetch the work result.|(Task) Work result|
+|FetchAsync<TResult>(IEnumerable<WorkID> idList, CancellationToken cancellationToken, bool removeAfterFetch = false)|Fetch the work result.|(Task) Work result|
 |FetchAsync(IEnumerable<WorkID> idList, bool removeAfterFetch = false)|Fetch the work result.|(Task) Work result|
+|FetchAsync(IEnumerable<WorkID> idList, CancellationToken cancellationToken, bool removeAfterFetch = false)|Fetch the work result.|(Task) Work result|
 |Stop()|Stop all works.|Return false if no thread running|
 |ForceStop()|Force stop all works. Thread.Interrupt() will be called.|Return false if no thread running|
 |Stop(WorkID id)|Stop work by id. |Return false if the work does not exist or has been done|
