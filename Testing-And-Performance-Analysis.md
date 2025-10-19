@@ -63,7 +63,7 @@ Unknown processor
 | TestPowerThreadPoolSync | 315.74 ms | 0.530 ms | 0.443 ms |  57.37 KB |
 
 ### BenchmarkAsyncShortWork
-Run 10000 tasks, each task contains 10 `await Task.Delay(10);`  
+Run 10,000 tasks, each task contains 10 `await Task.Delay(0);`  
 ```
 
 BenchmarkDotNet v0.14.0, Windows 11 (10.0.26100.6899)
