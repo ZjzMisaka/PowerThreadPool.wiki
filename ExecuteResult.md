@@ -31,6 +31,12 @@ public DateTime StartDateTime;
 ```csharp
 public DateTime EndDateTime;
 ```
+[Get only]  
+**Measures the total wall-clock time that the work’s code runs on workers,**  
+**excluding time spent awaiting external I/O or being suspended off-thread.**  
+```csharp
+public long Duration;
+```
 [Get only] **Retry information.**
 ```csharp
 public RetryInfo RetryInfo;
