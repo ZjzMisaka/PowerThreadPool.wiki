@@ -1,19 +1,19 @@
 ## Minimal configuration for D&C
 
 For most D&C workloads, use:
-- LIFO queueing (work closer to the recursion frontier executes first)
+- Deque queueing (work closer to the recursion frontier executes first)
 - Single-item stealing (reduces cache thrash and mitigates task ping-pong)
 
 Example:
 ```csharp
 PowerPoolOption options = new PowerPoolOption
 {
-    QueueType = QueueType.LIFO,
+    QueueType = QueueType.Deque,
     StealOneWorkOnly = true,
 };
 ```
 
-- QueueType = LIFO favors depth-first execution, which is typically beneficial for D&C recursion trees.
+- QueueType = Deque favors depth-first execution, which is typically beneficial for D&C recursion trees.
 - StealOneWorkOnly = true encourages narrow, predictable stealing steps that align with recursive splits.
 
 ## Scheduling per work: WorkPlacementPolicy
@@ -161,7 +161,7 @@ var results = grp.Fetch<long>(removeAfterFetch: false, helpWhileWaiting: true);
 
 ## Practical recipes
 
-- Use QueueType.LIFO + PreferLocalWorker for recursion-heavy tasks.
+- Use QueueType.Deque + PreferLocalWorker for recursion-heavy tasks.
 - Enqueue at most one side of a split, compute the other inline to limit enqueued volume.
 - Always set helpWhileWaiting: true on blocking waits and fetches in D&C flows.
 - Use StealOneWorkOnly = true to avoid moving too many tasks between workers.
@@ -178,5 +178,5 @@ Do:
 
 Don't:
 - Don't enqueue both branches indiscriminately at every level; prefer "one branch inline + one branch queued."
-- Don't set QueueType = FIFO for deep-recursion D&C unless you have a specific reason; LIFO is usually better.
+- Don't set QueueType = FIFO for deep-recursion D&C unless you have a specific reason; Deque is usually better.
 - Don't forget to pass helpWhileWaiting: true; otherwise you miss out on cooperative progress.
