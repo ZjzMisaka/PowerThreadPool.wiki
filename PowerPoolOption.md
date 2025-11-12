@@ -27,7 +27,7 @@ Action<ExecuteResult<object>> DefaultCallback;
 ```csharp
 bool StartSuspended;
 ```
-**FIFO or LIFO.**
+**FIFO or LIFO or Deque.**
 ```csharp
 QueueType QueueType;
 ```
@@ -66,6 +66,6 @@ bool EnforceDequeOwnership;
 
 ## Enums
 ```csharp
-enum QueueType { FIFO, LIFO };
+enum QueueType { FIFO, LIFO, Deque };
 enum WorkIDType { LongIncrement, Guid };
 ```
