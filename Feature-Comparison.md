@@ -24,5 +24,6 @@
 | Runtime Status | √ | √ |  | Limited |
 | Running Timer | √ |  |  |  |
 | FIFO/LIFO Queue | √ | √ |  |  |
+| Deque | √ |  |  |  |
 | Custom Queue Type | √ |  |  |  |
 | Work Stealing | √ |  | √ | √ (Net40+) |
