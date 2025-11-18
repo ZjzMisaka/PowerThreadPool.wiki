@@ -47,6 +47,10 @@ bool ShouldStoreResult;
 ```csharp
 WorkPlacementPolicy WorkPlacementPolicy;
 ```
+**Indicates whether to automatically check for task stop when posting an async continuation.**
+```csharp
+bool AutoCheckStopOnAsyncTask;
+```
 
 ## Enums
 ```csharp
