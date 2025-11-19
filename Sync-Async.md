@@ -10,7 +10,7 @@ powerPool.QueueWorkItem(() =>
 ```
 
 ### Asynchronous Tasks
-PowerThreadPool natively supports asynchronous tasks of type `Task` or `Task<TResult>`, which can be submitted via the [QueueWorkItemAsync function](PowerPool#queueworkitem).  
+PowerThreadPool natively supports asynchronous tasks of type `Task` or `Task<TResult>`, which can be submitted via the [QueueWorkItemAsync function](PowerPool#queueworkitemasync).  
 ```csharp
 powerPool.QueueWorkItemAsync(async () =>
 {
