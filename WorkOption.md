@@ -9,7 +9,7 @@ string Group;
 ```
 **The maximum amount of time the work is allowed to run before it is terminated.**
 ```csharp
-TimeoutOption Timeout;
+TimeoutOption TimeoutOption;
 ```
 **The callback function that is called when the work finishes execution.**
 ```csharp
