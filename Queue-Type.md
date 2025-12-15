@@ -1,5 +1,5 @@
-## FIFO | LIFO
-By setting the QueueType, you can determine whether the thread pool will operate in a first-in-first-out (FIFO) or last-in-first-out (LIFO) manner to meet various business requirements.  
+## FIFO | LIFO | Deque
+By setting the QueueType, you can determine whether the thread pool will operate in a first-in-first-out (FIFO) or last-in-first-out (LIFO) or Deque manner to meet various business requirements.  
 Default is FIFO.  
 ```csharp
 powerPool.PowerPoolOption = new PowerPoolOption()
@@ -30,3 +30,8 @@ T Steal();
 ```csharp
 T Discard();
 ```
+
+## EnforceDequeOwnership
+If you use `QueueType.Deque` or a similar custom queue that follows the convention of having an owner thread for the deque, set `PowerPoolOption.EnforceDequeOwnership` to `true`.  
+This property indicates whether the pool enforces the deque ownership discipline (owner-only bottom ops, others steal from top).  
+Because custom queues are unpredictable, PTP does not attempt to automatically determine whether `EnforceDequeOwnership` has been set correctly. Users must decide for themselves whether to enable this option (even if you select QueueType.Deque, PTP will not auto-detect it or set it for you).  
