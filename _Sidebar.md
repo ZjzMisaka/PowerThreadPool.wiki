@@ -31,7 +31,7 @@
 - [Events](Events)
 - [Runtime Status](Runtime-Status)
 - [Running Timer](Running-Timer)
-- [Queue Type (FIFO | LIFO | Custom | Deque)](Queue-Type)
+- [Queue Type (FIFO | LIFO | Deque | Custom)](Queue-Type)
 - [Load Balancing](https://en.wikipedia.org/wiki/Work_stealing)
 - [Low-Contention Design](https://en.wikipedia.org/wiki/Non-blocking_algorithm)
  
