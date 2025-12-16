@@ -11,6 +11,14 @@ powerPool.PowerPoolOption = new PowerPoolOption()
 ## Custom
 If PowerPoolOption.CustomQueueFactory is set, regardless of whether QueueType is set or not, PowerThreadPool will use instances of the custom queue type to manage work items.   
 The custom queue type must inherit from the `IStealablePriorityCollection<WorkItemBase>` interface, which includes three methods.  
+
+### Properties
+**Indicates whether the pool enforces the deque ownership discipline (owner-only bottom ops, others steal from top).**  
+If you use a custom queue that follows the convention of having an owner thread for the deque, set `EnforceDequeOwnership` to `true` during constructor initialization.  
+```csharp
+bool EnforceDequeOwnership { get; }
+```
+
 ### Functions
 **Sets an item with a specified priority in the collection.**  
 ```csharp
