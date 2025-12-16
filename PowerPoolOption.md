@@ -59,10 +59,6 @@ bool StealOneWorkOnly;
 ```csharp
 bool EnableStatisticsCollection;
 ```
-**Indicates whether the pool enforces the deque ownership discipline (owner-only bottom ops, others steal from top).**
-```csharp
-bool EnforceDequeOwnership;
-```
 
 ## Enums
 ```csharp
