@@ -15,7 +15,7 @@ TimeoutOption TimeoutOption;
 ```csharp
 Action<ExecuteResult<TResult>> Callback;
 ```
-**The priority level of the work. Higher priority works are executed before lower priority works.**
+**The priority level of the work. Works with higher priority (represented by lower numerical values) are executed first.**
 ```csharp
 int WorkPriority;
 ```
