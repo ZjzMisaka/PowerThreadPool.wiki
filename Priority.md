@@ -1,6 +1,6 @@
 ### WorkPriority
 WorkPriority signifies the priority level of the works that needs to be undertaken.  
-Works with a higher WorkPriority are executed earlier than those with a lower priority. This facilitates a more efficient and organized execution of works, particularly in situations where certain works are more critical or time-sensitive than others. By setting the WorkPriority, the order and speed of work execution in the applications can be effectively controlled.  
+Works with higher priority (represented by lower numerical values) are executed first. This facilitates a more efficient and organized execution of works, particularly in situations where certain works are more critical or time-sensitive than others. By setting the WorkPriority, the order and speed of work execution in the applications can be effectively controlled.  
 
 ```csharp
 powerPool.QueueWorkItem(() =>
