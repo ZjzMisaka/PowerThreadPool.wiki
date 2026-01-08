@@ -9,7 +9,7 @@ The following rejection policies are supported:
 | **AbortPolicy**           | The pool rejects the new work and throws an `WorkRejectedException`.                                   |
 | **CallerRunsPolicy**      | The calling thread runs the work synchronously.                                          |
 | **DiscardPolicy**         | The new work is simply discarded and lost.                                               |
-| **DiscardOldestPolicy**   | The oldest task in the thread queue is discarded to make space for the new task.         |
+| **DiscardQueuedPolicy**   | The queued task in the thread queue is discarded to make space for the new task.         |
 
 ---
 
@@ -42,14 +42,14 @@ The following rejection policies are supported:
 - **Effect:**  
   The task is lost; the caller is **not notified**.
 
-### 4. DiscardOldestPolicy
+### 4. DiscardQueuedPolicy
 
 - **Behavior:**  
-  The oldest work item in the thread queue is removed (discarded), and the new work is inserted in its place.
+  The queued work item in the thread queue is removed (discarded), and the new work is inserted in its place.
 - **Typical Use Case:**  
   Useful when newer tasks are more relevant than older ones, such as updating UI state or the latest sensor values.
 - **Effect:**  
-  The oldest queued task is dropped; the new task is queued.
+  The queued task is dropped; the new task is queued. The discarding rules depend on the queue implementation, such as priority-based rules.  
 
 ---
 
@@ -60,7 +60,7 @@ It includes:
 
 - `ThreadQueueLimit` (int):  
   The maximum number of queued tasks per thread before the rejection policy is triggered.
-- `RejectType` (`AbortPolicy`, `CallerRunsPolicy`, `DiscardPolicy`, `DiscardOldestPolicy`):  
+- `RejectType` (`AbortPolicy`, `CallerRunsPolicy`, `DiscardPolicy`, `DiscardQueuedPolicy`):  
   Specifies which rejection policy to apply.
 
 **Example:**  
@@ -80,12 +80,12 @@ var pool = new PowerPool(options);
 
 ## Summary Table
 
-| Policy Name         | Exception Thrown | Silent?   | Work Executed by Caller? | Oldest Discarded? | Submission Blocks? |
+| Policy Name         | Exception Thrown | Silent?   | Work Executed by Caller? | Queued Discarded? | Submission Blocks? |
 |---------------------|:---------------:|:---------:|:-----------------------:|:-----------------:|:------------------:|
 | AbortPolicy         | Yes              | No        | No                      | No                | No                 |
 | CallerRunsPolicy    | No               | No        | Yes                     | No                | Yes                |
 | DiscardPolicy       | No               | Yes       | No                      | No                | No                 |
-| DiscardOldestPolicy | No               | No        | No                      | Yes               | No                 |
+| DiscardQueuedPolicy | No               | No        | No                      | Yes               | No                 |
 
 ---
 
@@ -94,7 +94,7 @@ var pool = new PowerPool(options);
 - Use **AbortPolicy** for critical workloads where silent loss of tasks is unacceptable.
 - Use **CallerRunsPolicy** to provide backpressure and avoid unlimited queuing.
 - Use **DiscardPolicy** only for non-essential or redundant tasks.
-- Use **DiscardOldestPolicy** when the most recent tasks are the most important.
+- Use **DiscardQueuedPolicy** when you want to retain the current task.
 
 ---
 
