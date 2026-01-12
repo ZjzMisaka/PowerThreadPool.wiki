@@ -11,7 +11,7 @@ powerPool.QueueWorkItem(() =>
 This way, the execution of works can be controlled in batches through the already set group.  
 ```csharp
 powerPool.GetGroup("GroupName").Wait();
-powerPool.Wait(powerPool.GetGroupMemberList("GroupName"));
+powerPool.Wait(powerPool.GetGroupMemberSet("GroupName"));
 ```
 ### Group Object
 `PowerPool.GetGroup(string groupName)` will return a group object, which have funcions for control the works belonging to the group.  
