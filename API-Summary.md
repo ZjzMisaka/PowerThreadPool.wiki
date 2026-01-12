@@ -49,7 +49,7 @@
 |Cancel()|Cancel all works that have not started running|-|
 |Cancel(WorkID id)|Cancel the work by id if the work has not started running|is succeed|
 |GetGroup()|Get group object|Group object|
-|GetGroupMemberList()|Get all members of a group|Work id list|
+|GetGroupMemberSet()|Get all members of a group|Work id list|
 |AddWorkToGroup(string groupName, WorkID workID)|Add work to group|Returns false if the work does not exist.<br />Modifies WorkOption.Group.|
 |RemoveWorkFromGroup(string groupName, WorkID workID)|Remove work from group|Returns false if either the work or the group does not exist, or if the work does not belong to the group.|
 |SetGroupRelation(string parentGroup, string childGroup)|Set group relation||
