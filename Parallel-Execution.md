@@ -5,30 +5,30 @@ Allows for the efficient execution of loops in parallel using multiple threads. 
 
 ### Overloads
 1. `For(int start, int end, Action<int> body, int step = 1, string groupName = null)`  
-    `For(int start, int end, Func<int, Task> body, int step = 1, string groupName = null)`  
+    `ForAsync(int start, int end, Func<int, Task> body, int step = 1, string groupName = null)`  
     Executes a loop from `start` to `end` with the specified action to be performed on each index.  
     ```csharp
     // Do something before loop
     powerPool.For(0, 10, (i) => DoSomething(i)).Wait();
-    powerPool.For(0, 10, async (i) => await DoSomething(i)).Wait();
+    powerPool.ForAsync(0, 10, async (i) => await DoSomething(i)).Wait();
     // Do something after loop
     ```
 2. `For<TSource>(int start, int end, IList<TSource> source, Action<TSource> body, int step = 1, string groupName = null)`  
-    `For<TSource>(int start, int end, IList<TSource> source, Func<TSource, Task> body, int step = 1, string groupName = null)`  
+    `ForAsync<TSource>(int start, int end, IList<TSource> source, Func<TSource, Task> body, int step = 1, string groupName = null)`  
     Executes a loop over a collection from `start` to `end`, performing the specified action on each element.
     ```csharp
     // Do something before loop
     powerPool.For(0, 10, list, (item) => DoSomething(item)).Wait();
-    powerPool.For(0, 10, list, async (item) => await DoSomething(item)).Wait();
+    powerPool.ForAsync(0, 10, list, async (item) => await DoSomething(item)).Wait();
     // Do something after loop
     ```
 3. `For<TSource>(int start, int end, IList<TSource> source, Action<TSource, int> body, int step = 1, string groupName = null)`  
-    `For<TSource>(int start, int end, IList<TSource> source, Func<TSource, int, Task> body, int step = 1, string groupName = null)`  
+    `ForAsync<TSource>(int start, int end, IList<TSource> source, Func<TSource, int, Task> body, int step = 1, string groupName = null)`  
     Executes a loop over a collection from `start` to `end`, performing the specified action on each element and its index.
     ```csharp
     // Do something before loop
     powerPool.For(0, 10, list, (item, i) => DoSomething(item, i)).Wait();
-    powerPool.For(0, 10, list, async(item, i) => await DoSomething(item, i)).Wait();
+    powerPool.ForAsync(0, 10, list, async(item, i) => await DoSomething(item, i)).Wait();
     // Do something after loop
     ```
 
@@ -48,21 +48,21 @@ Allows for the efficient execution of loops in parallel using multiple threads. 
 
 ### Overloads
 1. `ForEach<TSource>(IEnumerable<TSource> source, Action<TSource> body, string groupName = null)`  
-    `ForEach<TSource>(IEnumerable<TSource> source, Func<TSource, Task> body, string groupName = null)`  
+    `ForEachAsync<TSource>(IEnumerable<TSource> source, Func<TSource, Task> body, string groupName = null)`  
     Executes a loop over a collection, performing the specified action on each element.
     ```csharp
     // Do something before loop
     powerPool.ForEach(list, (item) => DoSomething(item)).Wait();
-    powerPool.ForEach(list, async (item) => await DoSomething(item)).Wait();
+    powerPool.ForEachAsync(list, async (item) => await DoSomething(item)).Wait();
     // Do something after loop
     ```
 2. `ForEach<TSource>(IEnumerable<TSource> source, Action<TSource, int> body, string groupName = null)`  
-    `ForEach<TSource>(IEnumerable<TSource> source, Func<TSource, int, Task> body, string groupName = null)`  
+    `ForEachAsync<TSource>(IEnumerable<TSource> source, Func<TSource, int, Task> body, string groupName = null)`  
     Executes a loop over a collection, performing the specified action on each element and its index.
     ```csharp
     // Do something before loop
     powerPool.ForEach(list, (item, i) => DoSomething(item, i)).Wait();
-    powerPool.ForEach(list, async (item, i) => await DoSomething(item, i)).Wait();
+    powerPool.ForEachAsync(list, async (item, i) => await DoSomething(item, i)).Wait();
     // Do something after loop
     ```
 
@@ -80,12 +80,12 @@ When the collection changes, all elements within the collection will be extracte
 
 ### Overloads
 1. `Watch<TSource>(ConcurrentObservableCollection<TSource> source, Action<TSource> body, bool addBackWhenWorkCanceled = true, bool addBackWhenWorkStopped = true, bool addBackWhenWorkFailed = true, string groupName = null)`  
-    `Watch<TSource>(ConcurrentObservableCollection<TSource> source, Func<TSource, Task> body, bool addBackWhenWorkCanceled = true, bool addBackWhenWorkStopped = true, bool addBackWhenWorkFailed = true, string groupName = null)`  
+    `WatchAsync<TSource>(ConcurrentObservableCollection<TSource> source, Func<TSource, Task> body, bool addBackWhenWorkCanceled = true, bool addBackWhenWorkStopped = true, bool addBackWhenWorkFailed = true, string groupName = null)`  
     Watches an observable collection for changes and processes each element in the collection using the specified action. 
     ```csharp
     // Do something before watch
     powerPool.Watch(collection, (i) => Dosomething(i));
-    powerPool.Watch(collection, async (i) => await Dosomething(i));
+    powerPool.WatchAsync(collection, async (i) => await Dosomething(i));
     // Do something after watch
     ```
 

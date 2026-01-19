@@ -10,9 +10,9 @@ powerPool.QueueWorkItem(() =>
 ```
 
 ### Asynchronous Tasks
-PowerThreadPool natively supports asynchronous tasks of type `Task` or `Task<TResult>`, which can be submitted via the [QueueWorkItem function](PowerPool#queueworkitemasync).  
+PowerThreadPool natively supports asynchronous tasks of type `Task` or `Task<TResult>`, which can be submitted via the [QueueWorkItemAsync function](PowerPool#queueworkitemasync).  
 ```csharp
-powerPool.QueueWorkItem(async () =>
+powerPool.QueueWorkItemAsync(async () =>
 {
     await Task.Delay(1000);
 });
@@ -25,7 +25,7 @@ All features available to synchronous tasks are also fully supported for asynchr
 PowerThreadPool supports mixing synchronous and asynchronous tasks for unified management. For example:  
 ```csharp
 powerPool.QueueWorkItem(() => {/* synchronous task */});
-powerPool.QueueWorkItem(async () => {/* asynchronous task */});
+powerPool.QueueWorkItemAsync(async () => {/* asynchronous task */});
 ```
 All tasks can be paused, resumed, canceled, grouped, and have their results collected through a consistent interface.
   

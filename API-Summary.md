@@ -1,7 +1,7 @@
 |name|summary|result|
 |---|---|---|
 |QueueWorkItem<...>(...)|Queues a work for execution.|work id|
-|QueueWorkItem<...>(...)|Queues a async work for execution.|work id|
+|QueueWorkItemAsync<...>(...)|Queues a async work for execution.|work id|
 |PauseIfRequested()|Call this function inside the work logic where you want to pause when user call Pause(...)|-|
 |StopIfRequested(Func<bool> beforeStop = null)|Call this function inside the work logic where you want to stop when user call Stop(...)<br>To exit the logic, the function will throw a PowerThreadPool.Exceptions.WorkStopException. Do not catch it.<br>If you do not want to exit the logic in this way (for example, if you have some unmanaged resources that need to be released before exiting), it is recommended to use CheckIfRequestedStop.|-|
 |CheckIfRequestedStop()|Call this function inside the work logic where you want to check if requested stop (if user call Stop(...))<br>When returning true, you can perform some pre operations (such as releasing unmanaged resources) and then safely exit the logic.|Requested stop or not|
@@ -56,17 +56,17 @@
 |RemoveGroupRelation(string parentGroup, string childGroup = null)|Remove group relation|is succeed|
 |ResetGroupRelation()|Reset group relation||
 |For(int start, int end, Action<int> body, int step = 1, string groupName = null)|Creates a parallel loop that executes iterations from start to end.|Group object|
-|For(int start, int end, Func<int, Task> body, int step = 1, string groupName = null)|Creates a parallel loop that executes iterations from start to end.|Group object|
+|ForAsync(int start, int end, Func<int, Task> body, int step = 1, string groupName = null)|Creates a parallel loop that executes iterations from start to end.|Group object|
 |For<TSource>(int start, int end, IList<TSource> source, Action<TSource> body, int step = 1, string groupName = null)|Creates a parallel loop that executes iterations from start to end.|Group object|
-|For<TSource>(int start, int end, IList<TSource> source, Func<TSource, Task> body, int step = 1, string groupName = null)|Group object|
+|ForAsync<TSource>(int start, int end, IList<TSource> source, Func<TSource, Task> body, int step = 1, string groupName = null)|Group object|
 |For<TSource>(int start, int end, IList<TSource> source, Action<TSource, int> body, int step = 1, string groupName = null)|Creates a parallel loop that executes iterations from start to end.|Group object|
-|For<TSource>(int start, int end, IList<TSource> source, Func<TSource, int, Task> body, int step = 1, string groupName = null)|Creates a parallel loop that executes iterations from start to end.|Group object|
+|ForAsync<TSource>(int start, int end, IList<TSource> source, Func<TSource, int, Task> body, int step = 1, string groupName = null)|Creates a parallel loop that executes iterations from start to end.|Group object|
 |ForEach<TSource>(IEnumerable<TSource> source, Action<TSource> body, string groupName = null)|Creates a parallel loop that executes a specified action for each element in the source collection.|Group object|
-|ForEach<TSource>(IEnumerable<TSource> source, Func<TSource, Task> body, string groupName = null)|Creates a parallel loop that executes a specified action for each element in the source collection.|Group object|
+|ForEachAsync<TSource>(IEnumerable<TSource> source, Func<TSource, Task> body, string groupName = null)|Creates a parallel loop that executes a specified action for each element in the source collection.|Group object|
 |ForEach<TSource>(IEnumerable<TSource> source, Action<TSource, int> body, string groupName = null)|Creates a parallel loop that executes a specified action for each element in the source collection.|Group object|
-|ForEach<TSource>(IEnumerable<TSource> source, Func<TSource, int, Task> body, string groupName = null)|Creates a parallel loop that executes a specified action for each element in the source collection.|Group object|
+|ForEachAsync<TSource>(IEnumerable<TSource> source, Func<TSource, int, Task> body, string groupName = null)|Creates a parallel loop that executes a specified action for each element in the source collection.|Group object|
 |Watch<TSource>(ConcurrentObservableCollection<TSource> source, Action<TSource> body, bool addBackWhenWorkCanceled = true, bool addBackWhenWorkStopped = true, bool addBackWhenWorkFailed = true, string groupName = null)|Watches an observable collection for changes and processes each element in the collection using the specified action.|Group object|
-|Watch<TSource>(ConcurrentObservableCollection<TSource> source, Func<TSource, Task> body, bool addBackWhenWorkCanceled = true, bool addBackWhenWorkStopped = true, bool addBackWhenWorkFailed = true, string groupName = null)|Watches an observable collection for changes and processes each element in the collection using the specified action.|Group object|
+|WatchAsync<TSource>(ConcurrentObservableCollection<TSource> source, Func<TSource, Task> body, bool addBackWhenWorkCanceled = true, bool addBackWhenWorkStopped = true, bool addBackWhenWorkFailed = true, string groupName = null)|Watches an observable collection for changes and processes each element in the collection using the specified action.|Group object|
 |StopWatching<TSource>(ConcurrentObservableCollection<TSource> source, bool keepRunning = false)|Stops watching the observable collection for changes.||
 |ForceStopWatching<TSource>(ConcurrentObservableCollection<TSource> source, bool keepRunning = false)|Force stops watching the observable collection for changes.||
 |Start()|Start the pool, but only if PowerPoolOption.StartSuspended is set to true||
