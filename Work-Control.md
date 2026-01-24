@@ -68,7 +68,8 @@ Due to the unpredictable behavior caused by Thread.Abort, Thread.Suspend and Thr
 PowerThreadPool encapsulates operations of `CancellationTokenSource` and `ManualResetEvent`, implementing cooperative thread pool and work control.  
 
 #### Cooperative control
-`PauseIfRequested\[Async\]()`, `StopIfRequested(...)`, or `CheckIfRequestedStop()` can be inserted into work logic (for example, in loops or at nodes of time-consuming logic) to manage execution flow. When Pause, Resume, or Stop functions are called, the logic will pause, resume, or stop at the desired position. Specifying the work ID as the argument for these functions ensures that other works are not affected.   
+`PauseIfRequested[Async]()`, `StopIfRequested(...)`, or `CheckIfRequestedStop()` can be inserted into work logic (for example, in loops or at nodes of time-consuming logic) to manage execution flow. When Pause, Resume, or Stop functions are called, the logic will pause, resume, or stop at the desired position. Specifying the work ID as the argument for these functions ensures that other works are not affected.   
+If you do not insert these statements into your logic, there will naturally be no performance overhead from any checking or control. This is another advantage of cooperative control: for users who do not need it, this feature effectively does not exist.  
 - **PauseIfRequested\[Async\]()**: Call this function inside the work logic where you want to pause when user call Pause(...)
 - **StopIfRequested(Func\<bool\> beforeStop = null)**: Call this function inside the work logic where you want to stop when user call Stop(...)  
 To exit the logic, the function will throw a `PowerThreadPool.Exceptions.WorkStopException`. WorkStopException is only used to stop the work, do not catch it because PowerThreadPool will handle it.  
