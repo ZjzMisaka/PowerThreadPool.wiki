@@ -26,7 +26,7 @@ This project is currently a Seed Project within the .NET Foundation. This means 
 If you want to include PowerThreadPool in your project, you can [install it directly from NuGet](https://www.nuget.org/packages/PowerThreadPool/).  
 Support: Net40+ | Net5.0+ | netstandard2.0+  
 
-## Getting started
+## Getting Started
 ### Out-of-the-box: Run a simple work
 PTP is designed to be out-of-the-box. For simple works, you can get started without any complex configuration.  
 ```csharp
