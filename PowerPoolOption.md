@@ -27,7 +27,7 @@ Action<ExecuteResult<object>> DefaultCallback;
 ```csharp
 bool StartSuspended;
 ```
-**FIFO or LIFO or Deque.**
+**FIFO, LIFO or Deque.**
 ```csharp
 QueueType QueueType;
 ```
