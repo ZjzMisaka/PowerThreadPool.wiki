@@ -1,4 +1,4 @@
-```
+```plantuml
 @startuml
 !theme plain
 skinparam defaultTextAlignment center
