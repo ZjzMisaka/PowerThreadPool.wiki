@@ -26,7 +26,7 @@ PowerThreadPool integrates asynchronous tasks into the unified management system
 All features available to synchronous tasks are also fully supported for asynchronous tasks. PowerThreadPool’s unified management of asynchronous tasks does not sacrifice the essential characteristics of asynchrony; instead, it brings their scheduling and lifecycle under unified thread pool management, achieving "unified entry and control." However, under this unified management, the "thread-independence" of async tasks is preserved—they will not be executed synchronously nor forcibly placed into thread pool threads.  
 
 <a href="https://github.com/ZjzMisaka/PowerThreadPool/wiki/Async-Swimlane-Diagram" title="Async Swimlane Diagram">
-<img alt="image" src="https://github.com/user-attachments/assets/6962867f-3f46-4160-a0d9-2388407fe2c6" />
+<img src="https://github.com/user-attachments/assets/f1ee50e1-555c-49f1-bb82-f57deaaeba13" />
 </a>
 
 ### Mixed Execution
