@@ -11,7 +11,7 @@ start
 |#E1F5FE|PTP Layer|
 :Custom SynchronizationContext;
 :Unified Execution Engine;
-note right
+note left
   * Native Async
   * Sync/Async Interleaving
 end note
