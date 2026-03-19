@@ -50,7 +50,7 @@ PTP state machines basically (in fact, all of them) only care about their final 
 |----|----|----|----|
 |When a new task is enqueued|Running (CAS)|CAS is used to check the previous state; failure has no impact. If the state before CAS is Idle, initialize; otherwise just enqueue or put into DAC Inbox.||
 |When the thread needs to be naturally disposed|ToBeDisposed (CAS)|Restore CanGetWork state and skip|CanGetWork=Disabled|
-|When the thread needs to be destroyed due to exceeding the thread count limit|ToBeDisposed||CanDeleteRedundantWorker=NotAllowed&&CanGetWork=Disabled|
+|When the thread needs to be destroyed due to exceeding the thread count limit|ToBeDisposed||CanDeleteRedundantWorker=NotAllowed<br>&<br>CanGetWork=Disabled|
 |When actually entering the Idle state|Idle||CanGetWork=ToBeDisabled|
 |When a temporary helper Worker is created|Running|||
 |When the temporary helper Worker finishes|Idle|||
