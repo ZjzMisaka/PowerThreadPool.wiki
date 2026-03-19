@@ -34,8 +34,8 @@
 - [Queue Type (FIFO | LIFO | Deque | Custom)](Queue-Type)
 
 ### Internal Design
-- [Heuristic Debounce Algorithm](Heuristic-Debounce-Algorithm)
 - [State Machine](State-Machine)
+- [Heuristic Debounce Algorithm](Heuristic-Debounce-Algorithm)
 - [Load Balancing](https://en.wikipedia.org/wiki/Work_stealing)
 - [Low-Contention Design](https://en.wikipedia.org/wiki/Non-blocking_algorithm)
  
