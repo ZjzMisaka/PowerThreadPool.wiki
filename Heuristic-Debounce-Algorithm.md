@@ -19,3 +19,9 @@ To avoid blind spinning when tasks are not dense, the algorithm introduces `HitC
 After each spin, the algorithm dynamically adjusts the threshold based on the historical hit rate:  
 1. High failure rate (`MissCount > 2`): The algorithm shrinks the time threshold, making the condition for triggering spins more stringent, until it determines that "no ping-pong is occurring" and spinning is no longer triggered.
 2. High success rate (`MissCount <= 1`): The algorithm increases the time threshold (up to a maximum of 1/2000 second), encouraging workers to use spinning more often to take over tasks and improve throughput.
+
+----
+
+Most of the numbers that appear in this article actually come from repeatedly running benchmarks and tuning them based on experience, and the chosen values are quite conservative. In fact, if we were more aggressive, the benchmark results would look better. However, I dislike the idea of Workers eventually turning into "always spin for a while before going idle." That feels inelegant and undermines the heuristic’s purpose.
+
+A large portion of tasks are coarse-grained, and for PTP, a thread pool that advertises "control" as its selling point—this is even more true for the tasks it receives. Once the lifetime of an instance is over, it should simply end; after that, it should be settled and retired. Keeping it in a half-alive limbo right before retirement is rather ugly and is also the source of some bugs.
