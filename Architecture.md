@@ -1,108 +1,95 @@
 ```plantuml
 @startuml
+skinparam BackgroundColor #F5F7FA
 !theme plain
+
 skinparam defaultTextAlignment center
 skinparam linetype ortho
-skinparam nodesep 20
-skinparam ranksep 20
-skinparam padding 1
+skinparam nodesep 30
+skinparam ranksep 40
+
+skinparam ArrowColor #666666
+skinparam ArrowThickness 1.5
 
 skinparam rectangle {
     BackgroundColor #FFFFFF
-    BorderColor #B0B0B0
-    RoundCorner 0
+    BorderColor #37474F
+    RoundCorner 10
+    Shadowing false
+    FontColor #263238
+    FontSize 13
 }
+
 skinparam package {
-    BackgroundColor #F4F4F4
-    BorderColor #DDDDDD
-    FontColor #555555
-}
-skinparam arrowColor #888888
-
-' --- Packages & Components ---
-
-package "Client Code" {
-    rectangle "Client Application" as ClientApp
+    BackgroundColor #EBF5FB
+    BorderColor #90A4AE
+    FontColor #263238
+    FontSize 14
+    Style rectangle
+    RoundCorner 12
 }
 
-package "Core Orchestration" {
-    rectangle "**PowerPool**\n<size:12>(Core/PowerThreadPool*.cs)</size>\nMain orchestrator and public API" as PowerPool
-    rectangle "**PowerPoolOption**\n<size:12>(Options/PowerPoolOption.cs)</size>\nPool-level configuration" as PowerPoolOption
+skinparam note {
+    BorderColor #9E9E9E
+    BackgroundColor #FFFDE7
+    FontColor #424242
+    FontSize 12
+    RoundCorner 10
 }
 
-package "Execution Layer" {
-    rectangle "**Worker**\n<size:12>(Core/Worker.cs)</size>\nDedicated thread with local work queue" as Worker
-    rectangle "**WaitingWorkQueue**\n<size:12>(Collections/IStealablePriorityCollection.cs)</size>\nPer-worker stealable priority queue\n(IStealablePriorityCollection<WorkItemBase>)" as WaitingWorkQueue
+skinparam shadowing false
+
+package "API & Client Layer" as L1 #E3F2FD {
+    rectangle "**Client Application**" as Client #FFFFFF
 }
 
-package "Work Management" {
-    rectangle "**WorkBase**\n<size:12>(Works/WorkBase.cs)</size>\nAbstract scheduled work item" as WorkBase
-    rectangle "**Work<T>**\n<size:12>(Works/Work*.cs)</size>\nTyped work item with result\n(func/action)" as WorkT
-    rectangle "**WorkOption**\n**WorkOption<T>**\n<size:12>(Options/WorkOption*.cs)</size>\nWork-level configuration" as WorkOption
+package "Core Orchestration Layer" as L2 #E3F2FD {
+    rectangle "**PowerPool**\n(Main API)" as Pool #FFFFFF
+    rectangle "**PowerPoolOption**\n(Global Config)" as PoolOpt #FFFFFF
+    rectangle "**Group**\n(Batch Control)" as Group #FFFFFF
+    rectangle "**Dependency Controller**\n(Work Relations)" as DepCtrl #FFFFFF
 }
 
-package "Coordination Systems" {
-    rectangle "**WorkDependencyController**\n<size:12>(Helpers/Dependency/WorkDependencyController.cs)</size>\nManages work dependencies" as WorkDependencyController
-    rectangle "**Group**\n<size:12>(Groups/Group.cs)</size>\nLogical grouping &\nbulk operations on works" as Group
+package "Execution & Work Layer" as L3 #E3F2FD {
+    rectangle "**Worker**\n(Execution Thread)" as Worker #FFFFFF
+    rectangle "**Work / WorkBase**\n(Task Item)" as Work #FFFFFF
+    rectangle "**WorkOption**\n(Task Config)" as WorkOpt #FFFFFF
+    rectangle "**Custom SyncContext**\n(Async Support)" as SyncCtx #FFFFFF
 }
 
-package "Helpers" {
-    rectangle "**StatusPingPongChecker**\n<size:12>(Helpers/StatusPingPongChecker.cs)</size>\nDetects worker idle/ping-pong patterns\nHeuristic idle/ping-pong detection" as StatusPingPongChecker
-    rectangle "**PowerPoolSynchronizationContext**\n**PowerPoolSynchronizationContext<T>**\n<size:12>(Helpers/Asynchronous/PowerPoolSynchronizationContext*.cs)</size>\nCaptures async continuations\nonto the pool" as PowerPoolSyncContext
-    rectangle "**InterlockedFlag<TEnum>**\n<size:12>(Helpers/LockFree/InterlockedFlag.cs)</size>\nLock-free enum state machine" as InterlockedFlag
-    rectangle "**WorkGuard**\n<size:12>(Helpers/LockFree/WorkGuard.cs)</size>\nEnsures worker/Work consistency\nFreezes worker while\nstopping/canceling a work" as WorkGuard
+package "Infrastructure & Collections Layer" as L4 #E3F2FD {
+    rectangle "**Stealable Queues**\n(FIFO / LIFO / Deque / Custom)" as Queues #FFFFFF
+    rectangle "**IStealablePriorityCollection**\n(Deque Ownership: Enforced / Not Enforced)" as ISPCollection #FFFFFF
+    rectangle "**Lock-Free Helpers**\n(Atomic State Machine / WorkGuard)" as LockFree #FFFFFF
+    rectangle "**StatusPingPong Checker**\n(Heuristic Debounce)" as PingPong #FFFFFF
+    rectangle "**Concurrent Collections**\n(Set / Observable)" as Collections #FFFFFF
 }
 
-package "Collections Infrastructure" {
-    rectangle "**Priority Queues**\n<size:12>(Collections/ConcurrentStealablePriority*.cs)</size>\nQueue / Stack / Deque\nimplementations" as PriorityQueues
-    rectangle "**ConcurrentSet<T>**\n<size:12>(Collections/ConcurrentSet.cs)</size>\nThread-safe set" as ConcurrentSet
-    rectangle "**ConcurrentObservableCollection<T>**\n<size:12>(Collections/ConcurrentObservableCollection.cs)</size>\nObservable, thread-safe source\nfor Watch(...)" as ConcurrentObservableCollection
-}
+Client -down-> Pool : Submits Work
 
-' --- Layout helpers (no semantic meaning) ---
+Pool -right-> PoolOpt : Reads
+Pool -down-> Worker : Orchestrates
+Pool -down-> Work : Creates
+Pool -down-> Group : Manages
+Pool -down-> DepCtrl : Manages
 
-WorkT -[hidden]down-> WorkOption
-WorkDependencyController -[hidden]down-> Group
-StatusPingPongChecker -[hidden]down-> PowerPoolSyncContext
-PowerPoolSyncContext -[hidden]down-> InterlockedFlag
-InterlockedFlag -[hidden]down-> WorkGuard
-PriorityQueues -[hidden]down-> ConcurrentSet
-ConcurrentSet -[hidden]down-> ConcurrentObservableCollection
-PowerPoolSyncContext -[hidden]right-> ConcurrentSet
+Worker -right-> Queues : Polls / Steals
+Worker -right-> PingPong : Checks State
+Worker -down-> Work : Executes
+Worker .down.> LockFree : Uses
 
-' --- Relationships ---
+Work -right-> WorkOpt : Reads
+Work -right-> SyncCtx : Installs
+Work .down.> LockFree : Uses
 
-ClientApp --> PowerPool
+Group .down.> Collections : Uses
+DepCtrl .down.> Collections : Uses
 
-PowerPool -left-> PowerPoolOption
+Queues -down-|> ISPCollection : Implements
 
-PowerPool *-- Worker
-PowerPool --> WorkBase
-PowerPool --> WorkDependencyController
-PowerPool -- Group
-
-Worker o--> WaitingWorkQueue
-Worker --> StatusPingPongChecker
-WaitingWorkQueue <|.. PriorityQueues
-
-WorkT --|> WorkBase
-WorkBase ..> WorkOption
-WorkT ..> WorkOption
-
-PowerPool --> ConcurrentObservableCollection
-ConcurrentObservableCollection --> Group
-WorkDependencyController --> ConcurrentSet
-Group --> ConcurrentSet
-
-PowerPool ..> PowerPoolSyncContext
-
-Worker ..> InterlockedFlag
-WorkBase ..> InterlockedFlag
-WorkT ..> InterlockedFlag
-ConcurrentObservableCollection .left.> InterlockedFlag
-PowerPool ..> InterlockedFlag
-
-WorkT ..> WorkGuard
+L1 -[hidden]down-> L2
+L2 -[hidden]down-> L3
+L3 -[hidden]down-> L4
 
 @enduml
 ```
