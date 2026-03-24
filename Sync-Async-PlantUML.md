@@ -76,7 +76,7 @@ Workers .right.> PPSC : Sets Context\n(If Async)
 PPSC -up-> WB : Posts 'await' as\nNew WorkBase
 
 ' Result Handling
-Workers --> ER : Saves Result/State
+Workers -right-> ER : Saves Result/State
 Fetch --> ER : Reads via WorkID
 
 @enduml
