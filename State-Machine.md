@@ -54,7 +54,7 @@ PTP state machines basically (in fact, all of them) only care about their final 
 |When actually entering the Idle state|Idle||CanGetWork=ToBeDisabled|
 |When a temporary helper Worker is created|Running|||
 |When the temporary helper Worker finishes|Idle|||
-|When forced stop begins|ToBeDisposed (CAS)|||
+|When forced stop begins|ToBeDisposed (CAS)|Restore CanGetWork state and skip|CanGetWork=Disabled|
 
 ### CanDispose
 
