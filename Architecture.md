@@ -61,7 +61,7 @@ package "Infrastructure & Collections Layer" as L4 #E3F2FD {
     rectangle "**Stealable Queues**\n(FIFO / LIFO / Deque / Custom)" as Queues #FFFFFF
     rectangle "**IStealablePriorityCollection**\n(Deque Ownership: Enforced / Not Enforced)" as ISPCollection #FFFFFF
     rectangle "**Lock-Free Helpers**\n(Atomic State Machine / WorkGuard)" as LockFree #FFFFFF
-    rectangle "**StatusPingPong Checker**\n(Heuristic Debounce)" as PingPong #FFFFFF
+    rectangle "**Status PingPong Checker**\n(Heuristic Debounce)" as PingPong #FFFFFF
     rectangle "**Concurrent Collections**\n(Set / Observable)" as Collections #FFFFFF
 }
 
