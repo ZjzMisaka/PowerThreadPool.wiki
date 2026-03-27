@@ -49,10 +49,6 @@ rectangle "Execution Engine" as EE #E8F5E9 {
     [PowerPool\nSynchronizationContext] as PPSC
 }
 
-database "Result Storage" as Results #FFF8E1 {
-    [ExecuteResult] as ER
-}
-
 ' User Interactions
 User --> QSync
 User --> QAsync
@@ -71,13 +67,9 @@ QAsync .right.> AWI : Attaches
 AWI -left-> WB : Links Continuations\n(BaseAsyncWorkID)
 
 ' Execution Flow
-WB --> Workers : Dispatched to
-Workers .right.> PPSC : Sets Context\n(If Async)
-PPSC -up-> WB : Posts 'await' as\nNew WorkBase
-
-' Result Handling
-Workers -right-> ER : Saves Result/State
-Fetch --> ER : Reads via WorkID
+WB -left-> Workers : Dispatched to
+Workers .up.> PPSC : Sets Context\n(If Async)
+PPSC -right-> WB : Posts 'await' as\nNew WorkBase
 
 @enduml
 ```
