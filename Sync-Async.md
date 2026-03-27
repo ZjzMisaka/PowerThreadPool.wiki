@@ -1,7 +1,7 @@
 PowerThreadPool natively supports both synchronous and asynchronous tasks, enabling seamless mixing of sync and async tasks. It provides consistent lifecycle control and result retrieval mechanisms for both synchronous and asynchronous tasks.
 
 <a href="https://github.com/ZjzMisaka/PowerThreadPool/wiki/Sync-Async-PlantUML" title="Sync Async PlantUML">
-<img src="https://github.com/user-attachments/assets/37266939-7d9b-4378-8331-c34763ea18a6" />
+<img alt="image" src="https://github.com/user-attachments/assets/37266939-7d9b-4378-8331-c34763ea18a6" />
 </a>
 
 ### Synchronous Tasks
