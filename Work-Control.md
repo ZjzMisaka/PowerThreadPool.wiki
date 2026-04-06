@@ -78,7 +78,7 @@ If you do not want to exit the logic in this way , it is you can also use `Check
 - **CheckIfRequestedStop()**: Call this function inside the work logic where you want to check if requested stop (if user call Stop(...))  
 When returning true, you can perform some pre operations (such as releasing unmanaged resources) and then safely exit the logic. You can even choose to ignore the stop request depending on the situation.  
 Stopping the work in this manner will not trigger the `WorkStopped` event, but will instead be regarded as the work having been completed normally.
-- **CancellationToken**: By using the overload that returns a `CancellationToken`, you can use it in your own logic or pass the `CancellationToken` to third-party code.  
+- **CancellationToken**: By using the overload that accepts a `CancellationToken`, you can use it in your own logic or pass the `CancellationToken` to third-party code.  
   When calling the pool-wide `Stop`, or calling the `Stop` function with the current Work’s ID as a parameter, the notification will be correctly propagated to this `CancellationToken`.  
 
 ```csharp
