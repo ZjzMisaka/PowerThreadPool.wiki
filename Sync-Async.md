@@ -30,6 +30,11 @@ PowerThreadPool integrates asynchronous tasks into the unified management system
 
 All features available to synchronous tasks are also fully supported for asynchronous tasks. PowerThreadPool’s unified management of asynchronous tasks does not sacrifice the essential characteristics of asynchrony; instead, it brings their scheduling and lifecycle under unified thread pool management, achieving "unified entry and control." However, under this unified management, the "thread-independence" of async tasks is preserved—they will not be executed synchronously nor forcibly placed into thread pool threads.  
 
+For third-party libraries that do *not* use `ConfigureAwait(false)`: Although we cannot change their code logic, PTP by default will insert interruption checks between continuations, so `Stop(...)` will still be honored when execution reaches an `await`.  
+For third-party libraries that *do* use `ConfigureAwait(false)`:
+- If you need control: You can use the overload that accepts a `CancellationToken` and pass it through to the third-party library. When you call a pool-wide `Stop`, or call `Stop` with the current Work’s id as a parameter, the notification will be correctly propagated to this `CancellationToken`.  
+- If you don’t need control: You can simply leave it as is, because PTP does not directly manage its continuations, and the third-party library itself does not rely on PTP’s advanced features, so it does not need to be managed.  
+
 <a href="https://github.com/ZjzMisaka/PowerThreadPool/wiki/Async-Swimlane-Diagram" title="Async Swimlane Diagram">
 <img src="https://github.com/user-attachments/assets/f1ee50e1-555c-49f1-bb82-f57deaaeba13" />
 </a>
