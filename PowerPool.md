@@ -135,6 +135,17 @@ event EventHandler<ErrorOccurredEventArgs> ErrorOccurred;
 ```
 ## Methods
 **Read the [API Summary](API-Summary) here.**
+
+There are a great many overloads of QueueWorkItem, but this is the conventional .NET approach.  
+I want to keep the API strongly typed without introducing a source generator, 
+so I’m trading space for ease of use.  
+Considering that:  
+- [Tuple](https://github.com/dotnet/runtime/blob/main/src/libraries/System.Private.CoreLib/src/System/Tuple.cs)
+- [Action](https://github.com/dotnet/runtime/blob/main/src/libraries/System.Private.CoreLib/src/System/Action.cs)
+- [Function](https://github.com/dotnet/runtime/blob/main/src/libraries/System.Private.CoreLib/src/System/Function.cs)
+
+all use a similar brute-force overloading pattern, I think this is unavoidable.  
+
 ### QueueWorkItem (Sync work)
 ```csharp
 WorkID QueueWorkItem<T1>(Action<T1> action, T1 param1, Action<ExecuteResultBase> callBack = null);
