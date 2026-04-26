@@ -57,7 +57,7 @@ If you simply wrap logic with `Task`, you are usually forced to choose between t
 Once an async task is split into multiple segments that each run on a `Worker`, PTP can accumulate the actual CPU time spent by these segments on the Worker, rather than including the time spent awaiting external I/O.  
 This allows both async and sync tasks to use the same `ExecuteResult` / `WorkEndedEventArgs` to inspect execution statistics, while still preserving the async behavior of *not* occupying threads while waiting on I/O.  
 
-### third party Code
+### Third party Code
 
 Although third party code does not rely on PTP’s advanced features, the standard in the .NET ecosystem is still to use `CancellationToken` for basic control and management. In other words, passing a `CancellationToken` when calling third party code is both common and often necessary.  
 
