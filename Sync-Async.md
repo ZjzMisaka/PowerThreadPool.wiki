@@ -51,7 +51,7 @@ By managing continuations, users can call these primitives anywhere inside their
 With PTP, a task as a whole can be governed by priority and be scheduled correctly.  
 If you simply wrap logic with `Task`, you are usually forced to choose between two unsatisfactory strategies:  
 - **"Priority only affects the start"**: this is the most common naive wrapper, where priority only determines the start order of async tasks, but does not affect the execution order of their continuations.  
-- **"Lower priority tasks cannot run until all higher priority tasks finish"**: during this time, even if higher priority tasks are awaiting I/O and there are free thread slots, Lower priority tasks still cannot interleave. This wastes resources and hurts the concurrency benefits of `async`.  
+- **"Lower priority tasks cannot run until all higher priority tasks finish"**: during this time, even if higher priority tasks are awaiting I/O and there are free thread slots, lower priority tasks still cannot interleave. This wastes resources and hurts the concurrency benefits of `async`.  
 
 **Example 3. Execution time statistics:**  
 Once an async task is split into multiple segments that each run on a `Worker`, PTP can accumulate the actual CPU time spent by these segments on the Worker, rather than including the time spent awaiting external I/O.  
