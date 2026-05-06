@@ -22,10 +22,14 @@ This project is currently a Seed Project within the .NET Foundation. This means 
 </a>
 
 ## Why PTP
-1. Provides rich, ultra-fine-grained control primitives spanning the entire work lifecycle.  
-2. Offers native async support, managing continuations of asynchronous work without compromising the essence of asynchrony, rather than merely wrapping `Task.Run`, so that the scheduling semantics provided by PTP also hold for continuations.  
-3. Grants asynchronous works the exact same control features as synchronous ones via a unified interface, allowing transparent and seamless interleaving of synchronous and asynchronous workloads.  
-4. Leverages optimizations like CAS, work-stealing, and heuristic debounce slgorithms. This maintains performance close to the native thread pool while implementing advanced functionality, thereby minimizing the overhead caused by secondary encapsulation.  
+1. Provides rich, fine-grained, and easy-to-use control primitives.  
+2. Pool/Worker/Work have explicit states and are managed throughout their lifecycle, preventing orphaned work.  
+3. Natively supports async instead of directly wrapping `Task.Run`, [allowing PTP's advanced features to be applied to continuations](Sync-Async#why-this-design).  
+4. Provides a unified external interface for synchronous and asynchronous features.  
+5. Leverages optimizations such as CAS, work-stealing, and heuristic debounce algorithms to balance functionality and performance.  
+
+PTP is suitable for scenarios that require complex control and management of synchronous/asynchronous work, such as batch-processing/data-processing pipeline tools, game-engine extension tools, and desktop applications that depend on user interaction.  
+However, if your product runs on very low-performance devices, mainly consists of transient "fire-and-forget" work, needs to optimize every nanosecond, or you and your team already have a comfortable workflow and framework, then there is no need to introduce it.  
 
 ## Installation
 If you want to include PowerThreadPool in your project, you can [install it directly from NuGet](https://www.nuget.org/packages/PowerThreadPool/).  
