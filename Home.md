@@ -28,8 +28,8 @@ This project is currently a Seed Project within the .NET Foundation. This means 
 4. Unifies the external interface for synchronous and asynchronous features.  
 5. Leverages optimizations like CAS, work stealing, and heuristic debounce algorithms to balance functionality and performance.  
 
-PTP is suitable for scenarios with complex synchronous/asynchronous task control and management needs, such as batch/data processing pipeline tools, game engine extension tools, and desktop applications relying on user interaction.  
-However, if your product runs on very low performance devices, consists mainly of transient "fire and forget" tasks, requires optimizing every nanosecond, or if you and your team already have a comfortable workflow and framework, there is no need to introduce it.  
+PTP is suitable for scenarios with complex synchronous/asynchronous work control and management needs, such as batch/data processing pipeline tools, game engine extension tools, and desktop applications relying on user interaction.  
+However, if your product runs on very low performance devices, consists mainly of transient "fire and forget" works, requires optimizing every nanosecond, or if you and your team already have a comfortable workflow and framework, there is no need to introduce it.  
 
 ## Installation
 If you want to include PowerThreadPool in your project, you can [install it directly from NuGet](https://www.nuget.org/packages/PowerThreadPool/).  
