@@ -21,6 +21,16 @@ powerPool.Wait(powerPool.GetGroupMemberSet("GroupName"));
 ```csharp
 string Name;
 ```
+[Get only]  
+**Gets the set of work IDs that are current members of the group identified by this instance.**
+```csharp
+ConcurrentSet<WorkID> MemberSet;
+```
+[Get only]  
+**Gets the total number of members.**
+```csharp
+int MemberCount;
+```
 ### Group Control
 The group object has the following functions for group control, similar to the [pool and work control](Work-Control).  
 |name|summary|result|
