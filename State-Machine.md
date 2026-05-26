@@ -99,6 +99,7 @@ PTP state machines basically (in fact, all of them) only care about their final 
 |When tasks are stolen from this Worker and the steal succeeds|Allowed|||
 |When the relationship between the Worker and its currently held work needs to be frozen (during force stop or cancellation)|NotAllowed (CAS)|Spin until the state changes. Both force stop and cancellation are non-blocking operations; freezing will always complete immediately, so the spinning will certainly be short-spin||
 |When the relationship between the Worker and its currently held work needs to be unfrozen|Allowed|||
+|When thread count exceeds the limit and the Worker is attempted to be destroyed|Disabled (CAS)|Directly skip|CanDeleteRedundantWorker=NotAllowed&&CanGetWork=Disabled|
 
 ### WorkHeldState
 
