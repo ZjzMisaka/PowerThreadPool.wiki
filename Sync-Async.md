@@ -41,6 +41,50 @@ If you simply wrap logic with `Task`, you are usually forced to choose between t
 - **"Priority only affects the start"**: this is the most common naive wrapper, where priority only determines the start order of async tasks, but does not affect the execution order of their continuations.  
 - **"Lower priority tasks cannot run until all higher priority tasks finish"**: during this time, even if higher priority tasks are awaiting I/O and there are free thread slots, lower priority tasks still cannot interleave. This wastes resources and hurts the concurrency benefits of `async`.  
 
+Looking at the benchmarks: I built several simple, common thread pool instances that support priority-based scheduling, and compared them with PTP by feeding in tasks of varying priorities, then observing the total execution time and the total execution time of high-priority tasks.  
+It can be seen that the total execution times are equal, but PTP's total execution time for high-priority tasks is only about one-half to one-third of that of the other implementations.  
+
+**BenchmarkTotalExecutionTimeOfAllPriorityWork*
+First enqueue 50 low priority tasks, then use a loop to enqueue 200 low, medium, and high priority tasks, and compute the total completion time of these 600 tasks.  
+```
+
+BenchmarkDotNet v0.14.0, Windows 11 (10.0.26100.32995) (Hyper-V)
+Unknown processor
+.NET SDK 10.0.302
+  [Host]     : .NET 8.0.28 (8.0.2826.26413), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+  Job-VBUYPT : .NET 8.0.28 (8.0.2826.26413), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+
+InvocationCount=1  UnrollFactor=1  
+
+```
+| Method                                    | Mean     | Error   | StdDev  | Ratio | Allocated | Alloc Ratio |
+|------------------------------------------ |---------:|--------:|--------:|------:|----------:|------------:|
+| TestPriorityNotPropagatedThreadStaticSeed | 980.9 ms | 0.42 ms | 0.35 ms |  1.00 |    1.7 MB |        0.52 |
+| TestPriorityPropagatedViaPerPriorityLane  | 981.4 ms | 0.95 ms | 0.84 ms |  1.00 |   1.77 MB |        0.54 |
+| TestPriorityPropagatedViaSyncContext      | 980.9 ms | 0.57 ms | 0.48 ms |  1.00 |    1.5 MB |        0.46 |
+| TestPowerThreadPool                       | 982.9 ms | 1.55 ms | 1.37 ms |  1.00 |   3.28 MB |        1.00 |
+
+**BenchmarkTotalExecutionTimeOfHighPriorityWork**
+First enqueue 50 low priority tasks, then use a loop to enqueue 200 low, medium, and high priority tasks, and compute the total completion time of the 200 high priority tasks.  
+```
+
+BenchmarkDotNet v0.14.0, Windows 11 (10.0.26100.32995) (Hyper-V)
+Unknown processor
+.NET SDK 10.0.302
+  [Host]     : .NET 8.0.28 (8.0.2826.26413), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+  Job-VBUYPT : .NET 8.0.28 (8.0.2826.26413), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+
+InvocationCount=1  UnrollFactor=1  
+
+```
+| Method                                    | Mean     | Error    | StdDev    | Ratio | RatioSD | Allocated | Alloc Ratio |
+|------------------------------------------ |---------:|---------:|----------:|------:|--------:|----------:|------------:|
+| TestPriorityNotPropagatedThreadStaticSeed | 969.3 ms | 18.64 ms |  26.13 ms |  2.94 |    0.08 |   1.68 MB |        0.88 |
+| TestPriorityPropagatedViaPerPriorityLane  | 672.2 ms | 51.09 ms | 150.65 ms |  2.04 |    0.45 |   1.32 MB |        0.69 |
+| TestPriorityPropagatedViaSyncContext      | 722.5 ms | 44.80 ms | 132.10 ms |  2.19 |    0.40 |   1.72 MB |        0.90 |
+| TestPowerThreadPool                       | 330.2 ms |  1.24 ms |   1.04 ms |  1.00 |    0.00 |   1.91 MB |        1.00 |
+
+
 **Example 2. Control primitives:**  
 Control APIs like `PauseIfRequested` and `StopIfRequested`, which require the current `Worker` context, are generally expected to be called from within a PTP worker.  
 For example, `PauseIfRequested` will throw an `InvalidOperationException` if the current `Worker` cannot be obtained.  
