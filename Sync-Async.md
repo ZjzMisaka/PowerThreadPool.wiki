@@ -44,7 +44,7 @@ If you simply wrap logic with `Task`, you are usually forced to choose between t
 Looking at the benchmarks: I built several simple, common thread pool instances that support priority-based scheduling, and compared them with PTP by feeding in tasks of varying priorities, then observing the total execution time and the total execution time of high-priority tasks.  
 It can be seen that the total execution times are equal, but PTP's total execution time for high-priority tasks is only about one-half to one-third of that of the other implementations.  
 
-**BenchmarkTotalExecutionTimeOfAllPriorityWork*  
+**BenchmarkTotalExecutionTimeOfAllPriorityWork**  
 First enqueue 50 low priority tasks, then use a loop to enqueue 200 low, medium, and high priority tasks, and compute the total completion time of these 600 tasks.  
 ```
 
