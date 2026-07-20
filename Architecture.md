@@ -26,13 +26,11 @@ package "Work Model" as WM {
   [PowerPoolSynchronizationContext] as SyncCtx
 }
 
-
 package "Concurrency Primitives" as CP {
   [InterlockedFlag] as Flag
   [Spinner] as Spin
   [WorkGuard] as Guard
 }
-
 
 Pool ---> Wkr : dispatch work
 Pool --> Grp : group management
