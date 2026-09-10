@@ -89,7 +89,7 @@ InvocationCount=1  UnrollFactor=1
 | TestPowerThreadPool | 14.788 ms | 2.1516 ms | 6.3439 ms | 11.714 ms |  4.54 |    1.94 | 1000.0000 |  15.98 MB |        6.54 |
 
 ### BenchmarkTotalExecutionTimeOfAllPriorityWork
-First enqueue 50 low priority tasks, then use a loop to enqueue 200 low, medium, and high priority tasks, and compute the total completion time of these 600 tasks.  
+First enqueue 50 low priority tasks, then use a loop to enqueue 200 low, medium, and high priority tasks, and compute the total completion time of these 650 tasks.  
 ```
 
 BenchmarkDotNet v0.14.0, Windows 11 (10.0.26100.33296) (Hyper-V)
