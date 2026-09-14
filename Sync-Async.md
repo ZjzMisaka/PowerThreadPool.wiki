@@ -33,7 +33,7 @@ Under this unified management, async operations still preserve their thread-inde
 
 ### Why This Design
 
-What PTP essentially does is treat async continuations as `Work` units as well, bringing them back under PTP’s scheduling, control, and statistics system. This enables tasks to benefit from features like pause, stop, etc., and ensures `WorkOption` configurations continue to apply to each managed continuation in an async task.  
+What PTP essentially does is treat async continuations as `Work` units as well, bringing them back under PTP’s scheduling, control, and statistics system. This enables tasks to benefit from features like pause, stop, etc., and ensures `WorkOption` configurations continue to apply to each managed continuation in an async task (e.g., WorkPriority, ThreadPriority, IsBackground, LongRunning, etc.).  
 
 **Example 1. Settings in `WorkOption`:**  
 With PTP, a task as a whole can be governed by priority and be scheduled correctly.  
