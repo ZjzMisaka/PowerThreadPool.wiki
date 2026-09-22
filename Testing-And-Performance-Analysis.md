@@ -9,8 +9,7 @@ PowerThreadPool has been [meticulously tested](https://app.codecov.io/gh/ZjzMisa
 
 to ensure robustness and reliability in various scenarios.
 
-
-## [Benchmark](https://github.com/ZjzMisaka/PowerThreadPool/actions/runs/34751039818)
+## [Benchmark](https://github.com/ZjzMisaka/PowerThreadPool/actions/runs/35727057498)
 
 ### BenchmarkSyncWork
 Run 1,000 tasks, each task performs 100,000 square root calculations  
