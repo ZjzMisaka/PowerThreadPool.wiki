@@ -11,6 +11,8 @@ to ensure robustness and reliability in various scenarios.
 
 ## [Benchmark](https://github.com/ZjzMisaka/PowerThreadPool/actions/runs/35727057498)
 
+> self-hosted runner (i5-14600KF)
+
 ### BenchmarkSyncWork
 Run 1,000 tasks, each task performs 100,000 square root calculations  
 ```
