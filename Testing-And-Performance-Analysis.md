@@ -81,17 +81,17 @@ BenchmarkDotNet v0.14.0, Windows 11 (10.0.26200.9457)
 Unknown processor
 .NET SDK 10.0.401
   [Host]     : .NET 8.0.31 (8.0.3126.42015), X64 RyuJIT AVX2
-  Job-SOTFRD : .NET 8.0.31 (8.0.3126.42015), X64 RyuJIT AVX2
+  Job-FJAJRE : .NET 8.0.31 (8.0.3126.42015), X64 RyuJIT AVX2
 
 InvocationCount=1  UnrollFactor=1  
 
 ```
 | Method                                          | Mean      | Error    | StdDev   | Ratio | RatioSD | Gen0       | Gen1      | Allocated | Alloc Ratio |
 |------------------------------------------------ |----------:|---------:|---------:|------:|--------:|-----------:|----------:|----------:|------------:|
-| TestTask                                        | 196.65 ms | 3.569 ms | 3.338 ms |  1.00 |    0.02 |  2000.0000 | 1000.0000 |  24.41 MB |        1.00 |
-| TestPowerThreadPool                             |  55.90 ms | 0.535 ms | 0.447 ms |  0.28 |    0.01 | 14000.0000 | 1000.0000 | 177.01 MB |        7.25 |
-| TestPowerThreadPoolWaitAsync                    |  56.39 ms | 1.005 ms | 0.891 ms |  0.29 |    0.01 | 14000.0000 | 1000.0000 | 177.01 MB |        7.25 |
-| TestPowerThreadPoolWaitAsyncDisableWorkTracking |  52.59 ms | 0.795 ms | 0.664 ms |  0.27 |    0.01 | 14000.0000 | 1000.0000 | 172.43 MB |        7.06 |
+| TestTask                                        | 193.80 ms | 3.009 ms | 2.349 ms |  1.00 |    0.02 |  1000.0000 |         - |  24.41 MB |        1.00 |
+| TestPowerThreadPool                             |  44.23 ms | 0.578 ms | 0.512 ms |  0.23 |    0.00 | 15000.0000 | 1000.0000 | 183.11 MB |        7.50 |
+| TestPowerThreadPoolWaitAsync                    |  44.90 ms | 0.832 ms | 0.779 ms |  0.23 |    0.00 | 15000.0000 | 1000.0000 | 183.11 MB |        7.50 |
+| TestPowerThreadPoolWaitAsyncDisableWorkTracking |  41.93 ms | 0.791 ms | 0.740 ms |  0.22 |    0.00 | 15000.0000 | 1000.0000 | 178.53 MB |        7.31 |
 
 ### BenchmarkTotalExecutionTimeOfAllPriorityWork
 First enqueue 50 low priority tasks, then use a loop to enqueue 200 low, medium, and high priority tasks, and compute the total completion time of these 600 tasks.  
