@@ -51,6 +51,11 @@ WorkPlacementPolicy WorkPlacementPolicy;
 ```csharp
 bool AutoCheckStopOnAsyncTask;
 ```
+**Enable work tracking.**  
+If true, Work can be controlled via WorkID.  
+```csharp
+bool EnableWorkTracking;
+```
 
 ## Enums
 ```csharp
