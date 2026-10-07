@@ -27,13 +27,13 @@ Action<ExecuteResult<object>> DefaultCallback;
 ```csharp
 bool StartSuspended;
 ```
+**Should store the work result.**
+```csharp
+bool ShouldStoreResult;
+```
 **FIFO, LIFO or Deque.**
 ```csharp
 QueueType QueueType;
-```
-**Determines whether to clear the result storage when the pool starts.**
-```csharp
-bool ClearResultStorageWhenPoolStart;
 ```
 **Determines whether to clear the records of failed work when the pool starts.**
 ```csharp
@@ -58,6 +58,11 @@ bool StealOneWorkOnly;
 **Indicates whether collection of usage metrics is enabled, including counts and durations.**
 ```csharp
 bool EnableStatisticsCollection;
+```
+**Enable work tracking.**  
+If true, Work can be controlled via WorkID.  
+```csharp
+bool EnableWorkTracking;
 ```
 
 ## Enums
