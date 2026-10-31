@@ -13,7 +13,6 @@
 | Work/Default Callback | √ | √ | √ |  |
 | Rejection Policy | √ |   |   |  |
 | Parallel For/ForEach | √ |  | √ |  |
-| Parallel Watch | √ |  |  |  |
 | Work Priority | √ | √ |  |  |
 | Thread Priority | √ | √ |  | √ |
 | Retry on Error | √ |  |  |  |

@@ -1,4 +1,4 @@
-Allows for the efficient execution of loops in parallel using multiple threads. This functionality supports indexed loops (`For`), collection-based loops (`ForEach`), and monitoring of the `ConcurrentObservableCollection` (`Watch`).
+Allows for the efficient execution of loops in parallel using multiple threads. This functionality supports indexed loops (`For`) and collection-based loops (`ForEach`).
 
 ## For
 `For` designed to execute a loop in parallel, iterating over a specified range of indices. It can handle different types of collections and provides flexibility with various overloads.
@@ -73,61 +73,3 @@ Allows for the efficient execution of loops in parallel using multiple threads. 
 
 ### Returns
 - [Group object](Work-Group#group-control)
-
-## Watch
-`Watch` monitors an observable collection for changes and processes each element using a specified action. This method is particularly useful when you need to handle dynamic collections and perform operations on their elements as changes occur.  
-When the collection changes, all elements within the collection will be extracted and passed to the user's action for processing. If the work is canceled, stopped, or an exception occurs, the elements will be added back to the collection.  
-
-### Overloads
-1. `Watch<TSource>(ConcurrentObservableCollection<TSource> source, Action<TSource> body, bool addBackWhenWorkCanceled = true, bool addBackWhenWorkStopped = true, bool addBackWhenWorkFailed = true, string groupName = null)`  
-    `Watch<TSource>(ConcurrentObservableCollection<TSource> source, Func<TSource, Task> body, bool addBackWhenWorkCanceled = true, bool addBackWhenWorkStopped = true, bool addBackWhenWorkFailed = true, string groupName = null)`  
-    Watches an observable collection for changes and processes each element in the collection using the specified action. 
-    ```csharp
-    // Do something before watch
-    powerPool.Watch(collection, (i) => Dosomething(i));
-    powerPool.Watch(collection, async (i) => await Dosomething(i));
-    // Do something after watch
-    ```
-
-### Parameters
-- `source`:  
-  The observable collection (`ConcurrentObservableCollection<TSource>`) of elements to be monitored and processed.
-- `body`:  
-  The action (`Action<TSource>`) to execute for each element in the collection. This function defines the logic to be applied to individual items.
-- `addBackWhenWorkCanceled` (optional):  
-  If the work is canceled, the elements will be added back to the collection. Default is `true`.
-- `addBackWhenWorkStopped` (optional):  
-  If the work is stopped, the elements will be added back to the collection. Default is `true`.
-- `addBackWhenWorkFailed` (optional):  
-  If an exception occurs, the elements will be added back to the collection. Default is `true`.
-- `groupName` (optional):  
-  A string representing the name of the group. If not provided, a unique identifier will be generated automatically. Default is `null`.
-
-### Returns
-- [Group object](Work-Group#group-control)
-
-## StopWatching
-`StopWatching` stops monitoring an observable collection for changes. This method is useful when you no longer need to process updates to a collection or when the associated tasks should be halted.
-
-### Overloads
-1. `StopWatching<TSource>(ConcurrentObservableCollection<TSource> source, bool keepRunning = false)`  
-    Stops watching the observable collection for changes.
-    ```csharp
-    // After watching
-    powerPool.StopWatching(collection);
-    ```
-
-2. `ForceStopWatching<TSource>(ConcurrentObservableCollection<TSource> source, bool keepRunning = false)`  
-    Force stops watching the observable collection for changes.
-    ```csharp
-    // After watching
-    powerPool.StopWatching(collection);
-    ```
-
-### Parameters
-- `source`:  
-  The observable collection (`ConcurrentObservableCollection<TSource>`) whose monitoring should be stopped.
-- `keepRunning` (optional):  
-  A boolean indicating whether to allow existing tasks to continue running. Default is `false`.
-- `forceStop` (optional):  
-  A boolean indicating whether to forcibly stop all ongoing tasks. Default is `false`.

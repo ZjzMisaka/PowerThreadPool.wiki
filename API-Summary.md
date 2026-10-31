@@ -64,10 +64,6 @@
 |ForEach<TSource>(IEnumerable<TSource> source, Func<TSource, Task> body, string groupName = null)|Creates a parallel loop that executes a specified action for each element in the source collection.|Group object|
 |ForEach<TSource>(IEnumerable<TSource> source, Action<TSource, int> body, string groupName = null)|Creates a parallel loop that executes a specified action for each element in the source collection.|Group object|
 |ForEach<TSource>(IEnumerable<TSource> source, Func<TSource, int, Task> body, string groupName = null)|Creates a parallel loop that executes a specified action for each element in the source collection.|Group object|
-|Watch<TSource>(ConcurrentObservableCollection<TSource> source, Action<TSource> body, bool addBackWhenWorkCanceled = true, bool addBackWhenWorkStopped = true, bool addBackWhenWorkFailed = true, string groupName = null)|Watches an observable collection for changes and processes each element in the collection using the specified action.|Group object|
-|Watch<TSource>(ConcurrentObservableCollection<TSource> source, Func<TSource, Task> body, bool addBackWhenWorkCanceled = true, bool addBackWhenWorkStopped = true, bool addBackWhenWorkFailed = true, string groupName = null)|Watches an observable collection for changes and processes each element in the collection using the specified action.|Group object|
-|StopWatching<TSource>(ConcurrentObservableCollection<TSource> source, bool keepRunning = false)|Stops watching the observable collection for changes.||
-|ForceStopWatching<TSource>(ConcurrentObservableCollection<TSource> source, bool keepRunning = false)|Force stops watching the observable collection for changes.||
 |Start()|Start the pool, but only if PowerPoolOption.StartSuspended is set to true||
 |ClearResultStorage()|Clear result storage||
 |ClearResultStorage(WorkID workID)|Clear result storage||
