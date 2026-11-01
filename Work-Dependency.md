@@ -1,6 +1,8 @@
 If WorkOption.Dependencies is set, the work will not start until all preceding works have completed execution.  
 
 ```csharp
+PowerPool powerPool = new PowerPool(new PowerPoolOption { ShouldStoreResult = true });
+
 WorkID id0 = powerPool.QueueWorkItem(() =>
 {
     //Do something
