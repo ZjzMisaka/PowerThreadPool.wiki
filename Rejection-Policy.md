@@ -6,16 +6,16 @@ The following rejection policies are supported:
 
 | Policy                | Description                                                                                 |
 |-----------------------|---------------------------------------------------------------------------------------------|
-| **AbortPolicy**           | The pool rejects the new work and throws an `WorkRejectedException`.                                   |
-| **CallerRunsPolicy**      | The calling thread runs the work synchronously.                                          |
-| **DiscardPolicy**         | The new work is simply discarded and lost.                                               |
-| **DiscardQueuedPolicy**   | The queued task in the thread queue is discarded to make space for the new task.         |
+| **Abort**           | The pool rejects the new work and throws an `WorkRejectedException`.                                   |
+| **CallerRuns**      | The calling thread runs the work synchronously.                                          |
+| **Discard**         | The new work is simply discarded and lost.                                               |
+| **DiscardQueued**   | The queued task in the thread queue is discarded to make space for the new task.         |
 
 ---
 
 ## Supported Rejection Policies
 
-### 1. AbortPolicy
+### 1. Abort
 
 - **Behavior:**  
   When the pool is full, any new work submission is rejected by throwing a `WorkRejectedException`.
@@ -24,7 +24,7 @@ The following rejection policies are supported:
 - **Effect:**  
   The submitting code will receive an exception immediately.
 
-### 2. CallerRunsPolicy
+### 2. CallerRuns
 
 - **Behavior:**  
   Instead of queuing the new work, the thread that calls the submission method will execute the work itself, **synchronously**.
@@ -33,7 +33,7 @@ The following rejection policies are supported:
 - **Effect:**  
   The submitting thread blocks until the work completes.
 
-### 3. DiscardPolicy
+### 3. Discard
 
 - **Behavior:**  
   The new work is **silently discarded** and will not be executed or queued.
@@ -42,7 +42,7 @@ The following rejection policies are supported:
 - **Effect:**  
   The task is lost; the caller is **not notified**.
 
-### 4. DiscardQueuedPolicy
+### 4. DiscardQueued
 
 - **Behavior:**  
   The queued work item in the thread queue is removed (discarded), and the new work is inserted in its place.
@@ -60,7 +60,7 @@ It includes:
 
 - `ThreadQueueLimit` (int):  
   The maximum number of queued tasks per thread before the rejection policy is triggered.
-- `RejectType` (`AbortPolicy`, `CallerRunsPolicy`, `DiscardPolicy`, `DiscardQueuedPolicy`):  
+- `RejectType` (`Abort`, `CallerRuns`, `Discard`, `DiscardQueued`):  
   Specifies which rejection policy to apply.
 
 **Example:**  
@@ -70,7 +70,7 @@ var options = new PowerPoolOption
     RejectOption = new RejectOption
     {
         ThreadQueueLimit = 100,
-        RejectType = RejectType.AbortPolicy
+        RejectType = RejectType.Abort
     }
 };
 var pool = new PowerPool(options);
@@ -82,19 +82,19 @@ var pool = new PowerPool(options);
 
 | Policy Name         | Exception Thrown | Silent?   | Work Executed by Caller? | Queued Discarded? | Submission Blocks? |
 |---------------------|:---------------:|:---------:|:-----------------------:|:-----------------:|:------------------:|
-| AbortPolicy         | Yes              | No        | No                      | No                | No                 |
-| CallerRunsPolicy    | No               | No        | Yes                     | No                | Yes                |
-| DiscardPolicy       | No               | Yes       | No                      | No                | No                 |
-| DiscardQueuedPolicy | No               | No        | No                      | Yes               | No                 |
+| Abort         | Yes              | No        | No                      | No                | No                 |
+| CallerRuns    | No               | No        | Yes                     | No                | Yes                |
+| Discard       | No               | Yes       | No                      | No                | No                 |
+| DiscardQueued | No               | No        | No                      | Yes               | No                 |
 
 ---
 
 ## Best Practices
 
-- Use **AbortPolicy** for critical workloads where silent loss of tasks is unacceptable.
-- Use **CallerRunsPolicy** to provide backpressure and avoid unlimited queuing.
-- Use **DiscardPolicy** only for non-essential or redundant tasks.
-- Use **DiscardQueuedPolicy** when you want to retain the current task.
+- Use **Abort** for critical workloads where silent loss of tasks is unacceptable.
+- Use **CallerRuns** to provide backpressure and avoid unlimited queuing.
+- Use **Discard** only for non-essential or redundant tasks.
+- Use **DiscardQueued** when you want to retain the current task.
 
 ---
 

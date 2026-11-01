@@ -18,7 +18,7 @@ Will be invoked after the work has been executed. The event parameters include t
 ```csharp
 powerPool.WorkEnded += (s, e) =>
 {
-    if (!e.Succeed)
+    if (!e.IsSucceeded)
     {
         Console.WriteLine(e.Exception.Message);
     }
@@ -30,15 +30,15 @@ Just as there is no "recycle bin for the recycle bin", users must catch exceptio
 ```csharp
 powerPool.ErrorOccurred += (s, e) =>
 {
-    if (e.ErrorFrom == ErrorFrom.Callback)
+    if (e.ErrorSource == ErrorSource.Callback)
     {
         Console.WriteLine(e.Exception.Message);
     }
 };
 ```
-**ErrorFrom**
+**ErrorSource**
 ```csharp
-enum ErrorFrom
+enum ErrorSource
 {
     Callback,
     DefaultCallback,

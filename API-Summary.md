@@ -2,8 +2,8 @@
 |---|---|---|
 |QueueWorkItem<...>(...)|Queues a sync/async work for execution.|work id|
 |PauseIfRequested()|Call this function inside the work logic where you want to pause when user call Pause(...)|-|
-|StopIfRequested(Func<bool> beforeStop = null)|Call this function inside the work logic where you want to stop when user call Stop(...)<br>To exit the logic, the function will throw a PowerThreadPool.Exceptions.WorkStopException. Do not catch it.<br>If you do not want to exit the logic in this way (for example, if you have some unmanaged resources that need to be released before exiting), it is recommended to use CheckIfRequestedStop.|-|
-|CheckIfRequestedStop()|Call this function inside the work logic where you want to check if requested stop (if user call Stop(...))<br>When returning true, you can perform some pre operations (such as releasing unmanaged resources) and then safely exit the logic.|Requested stop or not|
+|StopIfRequested(Func<bool> beforeStop = null)|Call this function inside the work logic where you want to stop when user call Stop(...)<br>To exit the logic, the function will throw a PowerThreadPool.Exceptions.WorkStopException. Do not catch it.<br>If you do not want to exit the logic in this way (for example, if you have some unmanaged resources that need to be released before exiting), it is recommended to use IsStopRequested.|-|
+|IsStopRequested()|Call this function inside the work logic where you want to check if requested stop (if user call Stop(...))<br>When returning true, you can perform some pre operations (such as releasing unmanaged resources) and then safely exit the logic.|Requested stop or not|
 |Wait(bool helpWhileWaiting = false)|Blocks the calling thread until all of the works terminates.|-|
 |Wait(CancellationToken cancellationToken, bool helpWhileWaiting = false)|Blocks the calling thread until all of the works terminates.|-|
 |Wait(WorkID id, bool helpWhileWaiting = false)|Blocks the calling thread until the work terminates.|Return false if the work isn't running|

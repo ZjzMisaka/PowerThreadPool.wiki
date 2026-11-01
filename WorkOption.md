@@ -27,9 +27,9 @@ ThreadPriority ThreadPriority;
 ```csharp
 bool IsBackground;
 ```
-**A set of works that this work depends on. This work will not start until all dependent works have completed execution.**
+**A set of works that this work depends on. This work will not start until all preceding works have completed execution.**
 ```csharp
-ConcurrentSet<WorkID> Dependents;
+ConcurrentSet<WorkID> Dependencies;
 ```
 **Is [long running work](Thread-Pool-Sizing#thread-starvation).**
 ```csharp

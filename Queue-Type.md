@@ -4,7 +4,7 @@ Default is FIFO.
 ```csharp
 powerPool.PowerPoolOption = new PowerPoolOption()
 {
-    QueueType = QueueType.LIFO,
+    QueueType = QueueType.Stack,
 };
 ```
 

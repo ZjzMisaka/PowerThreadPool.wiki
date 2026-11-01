@@ -2,13 +2,13 @@ Many fields in the PowerPool class represent the current state of the thread poo
 [Get only]  
 **Thread pool is running or not**
 ```csharp
-bool PoolRunning;
+bool IsRunning;
 ```
 [Get only]  
 **Thread pool is stopping (when user call Stop(...)) or not.**  
-When thread pool idled, PoolStopping becomes false.  
+When thread pool idled, IsStopping becomes false.  
 ```csharp
-bool PoolStopping;
+bool IsStopping;
 ```
 [Get only]  
 **Idle worker count**
@@ -23,7 +23,7 @@ int WaitingWorkCount;
 [Get only]  
 **ID list of waiting works**
 ```csharp
-IEnumerable<WorkID> WaitingWorkList;
+IEnumerable<WorkID> WaitingWorkIds;
 ```
 [Get only]  
 **Failed work count**  
@@ -62,7 +62,7 @@ long TotalQueueTime;
 **The total time taken for execution (ms).**  
 Will be reset when the thread pool starts again.
 ```csharp
-long TotalExecuteTime;
+long TotalExecutionTime;
 ```
 [Get only]  
 **The average time spent in the queue (ms).**  
@@ -74,7 +74,7 @@ long AverageQueueTime;
 **The average time taken for execution (ms).**  
 Will be reset when the thread pool starts again.
 ```csharp
-long AverageExecuteTime;
+long AverageExecutionTime;
 ```
 [Get only]  
 **The average elapsed time from start queue to finish (ms).**  

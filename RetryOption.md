@@ -1,5 +1,5 @@
 ## Properties
-**ImmediateRetry or Requeue.**
+**Immediate or Requeue.**
 ```csharp
 RetryBehavior RetryBehavior;
 ```
@@ -14,7 +14,7 @@ int MaxRetryCount;
 ```
 ## Enums
 ```csharp
-enum RetryBehavior { ImmediateRetry, Requeue };
+enum RetryBehavior { Immediate, Requeue };
 ```
 ```csharp
 enum RetryPolicy { Limited, Unlimited };

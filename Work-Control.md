@@ -19,7 +19,7 @@ Cancel the works which hasn't been started, `work id(s)` can be used as a parame
 Insert a pause point into the work logic.  
 **StopIfRequested(...)**  
 Insert a stop point into the work logic, `function that is executed before the stop process` can be used as a parameter.  
-**CheckIfRequestedStop()**  
+**IsStopRequested()**  
 Insert a check point into the work logic to see if a stop has been requested by calling Stop(...).  
 
 ### Example Code
@@ -31,7 +31,7 @@ WorkID id0 = powerPool.QueueWorkItem(() =>
     while (true)
     {
         powerPool.PauseIfRequested();
-        if (powerPool.CheckIfRequestedStop())
+        if (powerPool.IsStopRequested())
         {
             return true;
         }
@@ -68,14 +68,14 @@ Due to the unpredictable behavior caused by Thread.Abort, Thread.Suspend and Thr
 PowerThreadPool encapsulates operations of `CancellationTokenSource` and `ManualResetEvent`, implementing cooperative thread pool and work control.  
 
 #### Cooperative control
-`PauseIfRequested[Async]()`, `StopIfRequested(...)`, or `CheckIfRequestedStop()` can be inserted into work logic (for example, in loops or at nodes of time-consuming logic) to manage execution flow. When Pause, Resume, or Stop functions are called, the logic will pause, resume, or stop at the desired position. Specifying the work ID as the argument for these functions ensures that other works are not affected.   
+`PauseIfRequested[Async]()`, `StopIfRequested(...)`, or `IsStopRequested()` can be inserted into work logic (for example, in loops or at nodes of time-consuming logic) to manage execution flow. When Pause, Resume, or Stop functions are called, the logic will pause, resume, or stop at the desired position. Specifying the work ID as the argument for these functions ensures that other works are not affected.   
 If you do not insert these statements into your logic, there will naturally be no performance overhead from any checking or control. This is another advantage of cooperative control: for users who do not need it, this feature effectively does not exist.  
 - **PauseIfRequested\[Async\]()**: Call this function inside the work logic where you want to pause when user call Pause(...)
 - **StopIfRequested(Func\<bool\> beforeStop = null)**: Call this function inside the work logic where you want to stop when user call Stop(...)  
 To exit the logic, the function will throw a `PowerThreadPool.Exceptions.WorkStopException`. WorkStopException is only used to stop the work, do not catch it because PowerThreadPool will handle it.  
 If you want to do something before stop (for example, if you have some unmanaged resources that need to be released before exiting) or prevent stopping in some case, it is recommended to use param `beforeStop`.  
-If you do not want to exit the logic in this way , it is you can also use `CheckIfRequestedStop`.  
-- **CheckIfRequestedStop()**: Call this function inside the work logic where you want to check if requested stop (if user call Stop(...))  
+If you do not want to exit the logic in this way , it is you can also use `IsStopRequested`.  
+- **IsStopRequested()**: Call this function inside the work logic where you want to check if requested stop (if user call Stop(...))  
 When returning true, you can perform some pre operations (such as releasing unmanaged resources) and then safely exit the logic. You can even choose to ignore the stop request depending on the situation.  
 Stopping the work in this manner will not trigger the `WorkStopped` event, but will instead be regarded as the work having been completed normally.
 - **CancellationToken**: By using the overload that accepts a `CancellationToken`, you can use it in your own logic or pass the `CancellationToken` to third-party code.  
@@ -119,7 +119,7 @@ WorkID workID = powerPool.QueueWorkItem(() =>
 {
     while (true)
     {
-        if (powerPool.CheckIfRequestedStop())
+        if (powerPool.IsStopRequested())
         {
             // Do something before return
             return;
@@ -196,9 +196,9 @@ By default, to prevent memory leak, the thread pool does not store the results o
 
 #### Clear the saved execution results
 There are three ways to clear saved execution results.  
-- Set `PowerPoolOption.ClearResultStorageWhenPoolStart` to true. This will clear the saved execution results when the thread pool enters the running state again.  
+- Set `PowerPoolOption.ClearResultStorageWhenPoolStarts` to true. This will clear the saved execution results when the thread pool enters the running state again.  
 ```csharp
-PowerPool powerPool = new PowerPool(new PowerPoolOption() { ClearResultStorageWhenPoolStart = true });
+PowerPool powerPool = new PowerPool(new PowerPoolOption() { ClearResultStorageWhenPoolStarts = true });
 ```
 - Set the optional parameter of `Fetch` function to true (`Fetch(workID, true)`), then the execution result of the work corresponding to the workID will be cleared when `Fetch` is called.  
 ```csharp
