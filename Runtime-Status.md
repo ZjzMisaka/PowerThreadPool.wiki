@@ -26,6 +26,12 @@ int WaitingWorkCount;
 IEnumerable<WorkID> WaitingWorkIds;
 ```
 [Get only]  
+**Async work count**  
+The number of async works that are currently queued or executing.
+```csharp
+int AsyncWorkCount;
+```
+[Get only]  
 **Running worker count**
 ```csharp
 int RunningWorkerCount;
