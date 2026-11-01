@@ -20,8 +20,7 @@ new WorkOption()
 });
 ```
 
-The thread pool will only save the information of works that have failed, and the record of failed works will be cleared when the thread pool enters the Idle state and is restarted, unless the `PowerPoolOption.ClearFailedWorkRecordWhenPoolStart` is set to false.  
-Normally, if a work begins execution but the work it depends on fail to complete, then it should not be allowed to execute.  
-If `PowerPoolOption.ClearFailedWorkRecordWhenPoolStart` is true, to prevent the loss of failure informations leading to the thread pool erroneously allowing the work to start, one can use [PowerPool.EnablePoolIdleCheck](PowerPool#properties) to temporarily halt the thread pool's idle check until this work has been added to the thread pool.  
+Using `WorkOption.Dependencies` requires `PowerPoolOption.ShouldStoreResult` to be enabled (`true`); otherwise an `InvalidOperationException` is thrown when the work is queued, because a dependency whose preceding work has already finished can never be resolved without the stored results.  
+If a preceding work has already finished with a failed status, the dependent work fails immediately and its result is stored with `WorkStatus.Failed`.  
 
 If a circular dependency is detected when submitting the task, a `CycleDetectedException` will be thrown.  

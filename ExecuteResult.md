@@ -9,7 +9,7 @@ TResult Result;
 ```
 [Get only] **Status of the work.**
 ```csharp
-Status Status;
+WorkStatus Status;
 ```
 [Get only] **Is result found.**
 ```csharp

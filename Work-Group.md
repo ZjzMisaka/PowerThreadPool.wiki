@@ -39,17 +39,17 @@ The group object has the following functions for group control, similar to the [
 |Remove(WorkID workID)|Remove work from group.|Returns false if work does not exist, or if the work does not belong to the group|
 |Wait(bool helpWhileWaiting = false)|Wait until all the work belonging to the group is done.||
 |Wait(CancellationToken cancellationToken, bool helpWhileWaiting = false)|Wait until all the work belonging to the group is done.||
-|WaitAsync(bool helpWhileWaiting = false)|Wait until all the work belonging to the group is done.||
-|WaitAsync(CancellationToken cancellationToken, bool helpWhileWaiting = false)|Wait until all the work belonging to the group is done.||
+|WaitAsync()|Wait until all the work belonging to the group is done.||
+|WaitAsync(CancellationToken cancellationToken)|Wait until all the work belonging to the group is done.||
 |Fetch<TResult>(bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Return a list of work result|
 |Fetch<TResult>(CancellationToken cancellationToken, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Return a list of work result|
 |Fetch(bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Return a list of work result|
 |Fetch(CancellationToken cancellationToken, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Return a list of work result|
 |Fetch<TResult>(Func<ExecuteResult<TResult>, bool> predicate, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Return a list of work result|
-|FetchAsync<TResult>(bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Return a list of work result|
-|FetchAsync<TResult>(CancellationToken cancellationToken, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Return a list of work result|
-|FetchAsync(bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Return a list of work result|
-|FetchAsync(CancellationToken cancellationToken, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Return a list of work result|
+|FetchAsync<TResult>(bool removeAfterFetch = false)|Fetch the work result.|Return a list of work result|
+|FetchAsync<TResult>(CancellationToken cancellationToken, bool removeAfterFetch = false)|Fetch the work result.|Return a list of work result|
+|FetchAsync(bool removeAfterFetch = false)|Fetch the work result.|Return a list of work result|
+|FetchAsync(CancellationToken cancellationToken, bool removeAfterFetch = false)|Fetch the work result.|Return a list of work result|
 |Stop()|Stop all the work belonging to the group.|Return false if no thread running|
 |ForceStop()|Force stop all the work belonging to the group.|Return false if no thread running|
 |Pause()|Pause all the work belonging to the group.|Return a list of IDs for work that doesn't exist|

@@ -26,18 +26,6 @@ int WaitingWorkCount;
 IEnumerable<WorkID> WaitingWorkIds;
 ```
 [Get only]  
-**Failed work count**  
-Will be reset to zero when the thread pool starts again
-```csharp
-int FailedWorkCount;
-```
-[Get only]  
-**ID list of failed works**  
-Will be cleared when the thread pool starts again
-```csharp
-IEnumerable<WorkID> FailedWorkList;
-```
-[Get only]  
 **Running worker count**
 ```csharp
 int RunningWorkerCount;

@@ -35,10 +35,6 @@ bool ShouldStoreResult;
 ```csharp
 QueueType QueueType;
 ```
-**Determines whether to clear the records of failed work when the pool starts.**
-```csharp
-bool ClearFailedWorkRecordWhenPoolStart;
-```
 **A factory function that creates instances of `IStealablePriorityCollection<T>` of type `WorkItemBase`.**
 ```csharp
 Func<IStealablePriorityCollection<WorkItemBase>> CustomQueueFactory;

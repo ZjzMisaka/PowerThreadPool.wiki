@@ -10,12 +10,6 @@
 |Wait(WorkID id, CancellationToken cancellationToken, bool helpWhileWaiting = false)|Blocks the calling thread until the work terminates.|Return false if the work isn't running|
 |Wait(IEnumerable<WorkID> idList, bool helpWhileWaiting = false)|Blocks the calling thread until the work terminates.|Return a list of ID for work that doesn't running|
 |Wait(IEnumerable<WorkID> idList, CancellationToken cancellationToken, bool helpWhileWaiting = false)|Blocks the calling thread until the work terminates.|Return a list of ID for work that doesn't running|
-|WaitAsync(bool helpWhileWaiting = false)|Blocks the calling thread until all of the works terminates.|Task|
-|WaitAsync(CancellationToken cancellationToken, bool helpWhileWaiting = false)|Blocks the calling thread until all of the works terminates.|Task|
-|WaitAsync(WorkID id, bool helpWhileWaiting = false)|Blocks the calling thread until the work terminates.|(Task) Return false if the work isn't running|
-|WaitAsync(WorkID id, CancellationToken cancellationToken, bool helpWhileWaiting = false)|Blocks the calling thread until the work terminates.|(Task) Return false if the work isn't running|
-|WaitAsync(IEnumerable<WorkID> idList, bool helpWhileWaiting = false)|Blocks the calling thread until the work terminates.|(Task) Return a list of ID for work that doesn't running|
-|WaitAsync(IEnumerable<WorkID> idList, CancellationToken cancellationToken, bool helpWhileWaiting = false)|Blocks the calling thread until the work terminates.|(Task) Return a list of ID for work that doesn't running|
 |Fetch<TResult>(WorkID id, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Work result|
 |Fetch<TResult>(WorkID id, CancellationToken cancellationToken, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Work result|
 |Fetch(WorkID id, bool removeAfterFetch = false, bool helpWhileWaiting = false)|Fetch the work result.|Work result|
@@ -42,7 +36,7 @@
 |Pause()|Pause all threads|-|
 |Pause(WorkID id)|Pause thread by id|If the work id exists|
 |Pause(IEnumerable<WorkID> idList)|Pause threads by id list|Return a list of IDs for work that doesn't exist|
-|Resume(bool resumeThreadPausedById = false)|Resume all threads|-|
+|Resume(bool resumeWorkPausedByID = false)|Resume all threads|-|
 |Resume(WorkID id)|Resume thread by id|If the work id exists|
 |Resume(IEnumerable<WorkID> idList)|Resume threads by id list|Return a list of IDs for work that doesn't exist|
 |Cancel()|Cancel all works that have not started running|-|
@@ -68,5 +62,4 @@
 |ClearResultStorage()|Clear result storage||
 |ClearResultStorage(WorkID workID)|Clear result storage||
 |ClearResultStorage(IEnumerable<WorkID> workIDList)|Clear result storage||
-|ClearFailedWorkRecord()|Clear failed work record||
 |Dispose()|Will try stop, force stop and kill all of the workers.||

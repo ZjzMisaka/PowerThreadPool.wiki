@@ -1,5 +1,5 @@
 ## Properties
-**The custom work ID. If set to null, the thread pool will use a Guid as the work ID.**
+**The custom work ID. If set to null, the thread pool generates the work ID according to [PowerPoolOption.WorkIDType](PowerPoolOption) (Long increment by default).**
 ```csharp
 string CustomWorkID;
 ```
