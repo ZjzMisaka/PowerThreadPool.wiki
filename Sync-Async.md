@@ -86,8 +86,8 @@ InvocationCount=1  UnrollFactor=1
 
 
 **Example 2. Control primitives:**  
-Control APIs like `PauseIfRequested` and `StopIfRequested`, which require the current `Worker` context, are generally expected to be called from within a PTP worker.  
-For example, `PauseIfRequested` will throw an `InvalidOperationException` if the current `Worker` cannot be obtained.  
+Control APIs like `PauseIfRequestedAsync` and `StopIfRequested`, which require the current `Worker` context, are generally expected to be called from within a PTP worker.  
+For example, `PauseIfRequestedAsync` will throw an `InvalidOperationException` if the current `Worker` cannot be obtained.  
 ```csharp
 // Directly get current thread worker since it is guaranteed to exist
 // If not, just let Work execute failed
@@ -96,7 +96,7 @@ if (!GetCurrentThreadWorker(out worker))
     throw new InvalidOperationException("PauseIfRequested must be called on a PowerPool worker thread.");
 }
 ```
-By managing continuations, users can call these primitives anywhere inside their async tasks, without having to wonder why calling `PauseIfRequested` *inside* the function passed to `QueueWorkItem` results in an `InvalidOperationException`.  
+By managing continuations, users can call these primitives anywhere inside their async tasks, without having to wonder why calling `PauseIfRequestedAsync` *inside* the function passed to `QueueWorkItem` results in an `InvalidOperationException`.  
 
 **Example 3. Execution time statistics:**  
 Once an async task is split into multiple segments that each run on a `Worker`, PTP can accumulate the actual CPU time spent by these segments on the Worker, rather than including the time spent awaiting external I/O.  
